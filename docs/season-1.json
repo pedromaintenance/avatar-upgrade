@@ -418,34 +418,29 @@
       "id": "s1-treino-forca",
       "titulo": "Força — Agachamentos e Flexões",
       "atributo": "FOR",
-      "descricao": "Dois exercícios com o peso do corpo: pernas e empurrar. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Agachamentos livres e flexões no chão. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
-          "title": "Agachamento assistido (sentar e levantar)",
-          "instruction": "Em cadeira firme, pés apoiados; sente e levante de forma controlada, usando apoio quando necessário. Registre as repetições efetivamente realizadas, sem buscar um máximo.",
+          "title": "Agachamento livre",
+          "instruction": "Agachamento convencional com o peso do corpo, sem cadeira ou apoio. Registre as repetições realizadas na sua rotina liberada.",
           "domain": "physical",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Sentar e levantar",
-              "diagram": "squat"
-            },
-            {
               "type": "link",
-              "title": "Guia ilustrado de força — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+              "title": "Agachamento livre — ACE (ilustrado)",
+              "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
@@ -456,31 +451,26 @@
           "shareTitle": false
         },
         {
-          "title": "Flexão na parede",
-          "instruction": "Mãos na parede à altura do peito e pés firmes. Dobre e estenda os braços, mantendo a respiração regular. Registre o número realizado, sem aumentar esforço por XP.",
+          "title": "Flexão de braço no chão",
+          "instruction": "Flexão convencional no chão, com apoio das mãos e dos pés. Registre as repetições efetivamente realizadas.",
           "domain": "physical",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Flexão na parede",
-              "diagram": "wall_push"
-            },
-            {
               "type": "link",
-              "title": "Guia ilustrado de força — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+              "title": "Flexão convencional — ACE (ilustrado)",
+              "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
@@ -497,65 +487,65 @@
     },
     {
       "id": "s1-caminhada",
-      "titulo": "Aeróbica — Caminhada e Polichinelos",
+      "titulo": "Aeróbica — Polichinelos e Pulos",
       "atributo": "CON",
-      "descricao": "Caminhada e polichinelos na variante sem salto. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Polichinelos e pulos convencionais, conforme solicitado. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
-          "title": "Caminhada habitual",
-          "instruction": "Caminhe em ritmo confortável, no trajeto habitual. Registre os minutos efetivamente realizados.",
+          "title": "Polichinelos tradicionais",
+          "instruction": "Polichinelo convencional com salto e abertura simultânea de braços e pernas. Registre as repetições realizadas quando estiver liberado para impacto.",
           "domain": "physical",
           "materials": [
             {
               "type": "link",
-              "title": "Guia de atividade física — Ministério da Saúde",
-              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+              "title": "Guia de Atividade Física",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "CON",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "aerobica",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
-            "duration"
+            "reps-realizadas"
           ],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
         },
         {
-          "title": "Polichinelo sem salto",
-          "instruction": "Alterne passos laterais, com os braços em amplitude confortável, mantendo um pé apoiado. Registre o tempo real, sem meta de velocidade.",
+          "title": "Pulos verticais no lugar",
+          "instruction": "Pulos convencionais no lugar, com os dois pés. Registre somente os pulos efetivamente realizados após liberação para exercício com impacto; não há meta de altura ou velocidade.",
           "domain": "physical",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Polichinelo sem salto",
-              "diagram": "step_jack"
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "DES",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "aerobica",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
-            "duration"
+            "reps-realizadas"
           ],
           "sets": 0,
           "reps": 0,
@@ -568,35 +558,35 @@
     },
     {
       "id": "s1-cardio",
-      "titulo": "Ritmo do Guerreiro — Polichinelos sem salto",
+      "titulo": "Ritmo do Guerreiro — Polichinelos",
       "atributo": "CON",
-      "descricao": "Prática específica de polichinelo adaptado. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Polichinelo convencional. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
-          "title": "Polichinelos de baixo impacto",
-          "instruction": "Alterne passos para os lados e movimentos dos braços, sem saltar. Registre os minutos reais.",
+          "title": "Polichinelos tradicionais",
+          "instruction": "Polichinelo convencional com salto e abertura simultânea de braços e pernas. Registre as repetições realizadas quando estiver liberado para impacto.",
           "domain": "physical",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Polichinelo sem salto",
-              "diagram": "step_jack"
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "CON",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "aerobica",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
-            "duration"
+            "reps-realizadas"
           ],
           "sets": 0,
           "reps": 0,
@@ -611,21 +601,16 @@
       "id": "s1-mobilidade-registro",
       "titulo": "Mobilidade — Alongamentos do corpo",
       "atributo": "DES",
-      "descricao": "Sequência de mobilidade e alongamentos específicos. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Alongamentos específicos de diferentes grupos musculares. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
           "title": "Alongamento de ombros e peitoral",
-          "instruction": "Sentado ou em pé, mova suavemente os ombros e abra os braços em amplitude confortável.",
+          "instruction": "Alongue os ombros e o peitoral em amplitude confortável.",
           "domain": "physical",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Mobilidade de ombros",
-              "diagram": "shoulders"
-            },
-            {
               "type": "link",
-              "title": "Exercícios de flexibilidade ilustrados — NHS",
+              "title": "Flexibilidade — NHS",
               "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
             }
           ],
@@ -633,12 +618,12 @@
             {
               "type": "attribute",
               "id": "DES",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "mobilidade",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [],
@@ -648,30 +633,63 @@
         },
         {
           "title": "Alongamento de panturrilhas",
-          "instruction": "Com apoio firme, alongue suavemente uma panturrilha de cada vez. Não force a amplitude.",
+          "instruction": "Alongue as panturrilhas, uma perna por vez.",
           "domain": "physical",
-          "materials": [
-            {
-              "type": "diagram",
-              "title": "Alongamento com apoio",
-              "diagram": "calf"
-            },
-            {
-              "type": "link",
-              "title": "Exercícios de flexibilidade — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
-            }
-          ],
+          "materials": [],
           "effects": [
             {
               "type": "attribute",
               "id": "DES",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "mobilidade",
-              "difficulty": "F"
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Alongamento de quadríceps",
+          "instruction": "Alongamento da parte anterior das coxas, sem forçar a amplitude.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Alongamento de posterior de coxa",
+          "instruction": "Alongamento da parte posterior das coxas, em amplitude confortável.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "M"
             }
           ],
           "measurements": [],
@@ -681,25 +699,25 @@
         },
         {
           "title": "Mobilidade de quadril e tornozelos",
-          "instruction": "Sentado ou apoiado, faça movimentos controlados de quadril e tornozelos, sem movimentos bruscos.",
+          "instruction": "Movimentos controlados de quadril e tornozelos.",
           "domain": "physical",
           "materials": [
             {
               "type": "link",
-              "title": "Exercícios sentados — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/sitting-exercises/"
+              "title": "Flexibilidade — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "DES",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "mobilidade",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [],
@@ -3380,16 +3398,21 @@
       "id": "core-base",
       "titulo": "Centro de Equilíbrio — Abdominais",
       "atributo": "FOR",
-      "descricao": "Abdominal adaptado e mobilidade de pelve. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Abdominal no chão na versão convencional. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
-          "title": "Abdominal de amplitude curta",
-          "instruction": "Quando liberado para esta variante: deitado, joelhos dobrados, eleve levemente cabeça e ombros, sem puxar o pescoço nem prender o ar. Registre apenas as repetições realizadas.",
+          "title": "Abdominal tradicional (crunch)",
+          "instruction": "Abdominal convencional deitado no chão, joelhos dobrados, usando a musculatura abdominal para elevar cabeça e ombros. Registre as repetições efetivamente realizadas.",
           "domain": "physical",
           "materials": [
             {
+              "type": "link",
+              "title": "Abdominal convencional — demonstração Mayo Clinic",
+              "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
+            },
+            {
               "type": "diagram",
-              "title": "Abdominal de amplitude curta",
+              "title": "Abdominal no chão",
               "diagram": "crunch"
             }
           ],
@@ -3397,39 +3420,17 @@
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
             "reps-realizadas"
           ],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Mobilidade pélvica suave",
-          "instruction": "Em posição confortável, movimente a pelve suavemente e sem sustentar esforço. Não force amplitudes.",
-          "domain": "physical",
-          "materials": [],
-          "effects": [
-            {
-              "type": "attribute",
-              "id": "DES",
-              "difficulty": "F"
-            },
-            {
-              "type": "skill",
-              "id": "mobilidade",
-              "difficulty": "F"
-            }
-          ],
-          "measurements": [],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
@@ -3832,18 +3833,13 @@
       "tasks": [
         {
           "title": "Agachamento: joelhos e quadril",
-          "instruction": "Observe o diagrama e identifique as articulações de quadril, joelho e tornozelo. Explique o que ocorre ao sentar e ao levantar.",
+          "instruction": "Observe o agachamento livre demonstrado na referência. Identifique quadril, joelhos e tornozelos e explique o que acontece na descida e subida.",
           "domain": "study",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Agachamento assistido",
-              "diagram": "squat"
-            },
-            {
               "type": "link",
-              "title": "Exercícios de força — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+              "title": "Agachamento livre — ACE",
+              "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
             }
           ],
           "effects": [
@@ -3865,18 +3861,13 @@
         },
         {
           "title": "Flexão: ombro e cotovelo",
-          "instruction": "Observe a flexão na parede e identifique a flexão e extensão do cotovelo; compare a posição das mãos e do tronco.",
+          "instruction": "Observe a flexão convencional no chão. Identifique a flexão e extensão dos cotovelos e a função dos ombros.",
           "domain": "study",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Flexão na parede",
-              "diagram": "wall_push"
-            },
-            {
               "type": "link",
-              "title": "Guia ilustrado — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+              "title": "Flexão no chão — ACE",
+              "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
             }
           ],
           "effects": [
@@ -3898,13 +3889,13 @@
         },
         {
           "title": "Abdominal: movimento do tronco",
-          "instruction": "Observe o diagrama e identifique a flexão do tronco. Explique a diferença entre movimentar o tronco e puxar a cabeça; o estudo não exige realizar o exercício.",
+          "instruction": "Observe o abdominal convencional. Identifique a flexão do tronco e explique por que não se deve puxar a cabeça.",
           "domain": "study",
           "materials": [
             {
-              "type": "diagram",
-              "title": "Abdominal de amplitude curta",
-              "diagram": "crunch"
+              "type": "link",
+              "title": "Abdominal — Mayo Clinic",
+              "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
             }
           ],
           "effects": [
@@ -4042,7 +4033,7 @@
       "atributo": "FOR",
       "tipo": "open",
       "intervalo_dias": 7,
-      "descricao": "Quatro missões práticas com exercícios definidos: agachamento, flexão, caminhada, polichinelo sem salto, mobilidade e abdômen. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Agachamentos livres, flexões no chão, abdominais tradicionais, polichinelos, pulos e alongamentos variados. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "missions": [
         "s1-treino-forca",
         "s1-caminhada",

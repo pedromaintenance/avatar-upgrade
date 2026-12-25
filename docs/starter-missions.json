@@ -328,16 +328,21 @@
       "id": "core-base",
       "titulo": "Centro de Equilíbrio — Abdominais",
       "atributo": "FOR",
-      "descricao": "Abdominal adaptado e mobilidade de pelve. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "descricao": "Abdominal no chão na versão convencional. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.",
       "tasks": [
         {
-          "title": "Abdominal de amplitude curta",
-          "instruction": "Quando liberado para esta variante: deitado, joelhos dobrados, eleve levemente cabeça e ombros, sem puxar o pescoço nem prender o ar. Registre apenas as repetições realizadas.",
+          "title": "Abdominal tradicional (crunch)",
+          "instruction": "Abdominal convencional deitado no chão, joelhos dobrados, usando a musculatura abdominal para elevar cabeça e ombros. Registre as repetições efetivamente realizadas.",
           "domain": "physical",
           "materials": [
             {
+              "type": "link",
+              "title": "Abdominal convencional — demonstração Mayo Clinic",
+              "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
+            },
+            {
               "type": "diagram",
-              "title": "Abdominal de amplitude curta",
+              "title": "Abdominal no chão",
               "diagram": "crunch"
             }
           ],
@@ -345,39 +350,17 @@
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "F"
+              "difficulty": "M"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "F"
+              "difficulty": "M"
             }
           ],
           "measurements": [
             "reps-realizadas"
           ],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Mobilidade pélvica suave",
-          "instruction": "Em posição confortável, movimente a pelve suavemente e sem sustentar esforço. Não force amplitudes.",
-          "domain": "physical",
-          "materials": [],
-          "effects": [
-            {
-              "type": "attribute",
-              "id": "DES",
-              "difficulty": "F"
-            },
-            {
-              "type": "skill",
-              "id": "mobilidade",
-              "difficulty": "F"
-            }
-          ],
-          "measurements": [],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
