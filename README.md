@@ -1,4 +1,4 @@
-# AvatarUpgrade · v0.4
+# AvatarUpgrade · v0.5
 
 RPG cooperativo de desenvolvimento pessoal. Google Sheets é o banco privado; Apps Script é o jogo; GitHub Pages é a oficina pública de criação de conteúdo.
 
@@ -71,3 +71,13 @@ Testes: `node tests/engine.test.js`, `node tests/appearance.test.js`, `node test
 - Pausar sessão registra a tentativa sem eliminar XP já recebido, sem completar ou reiniciar a missão. Mentores originais reagem à conclusão ou pausa voluntária de treino físico/mágico; sem humilhação, sem penalidade, sem incentivo a ultrapassar limites médicos. Os nomes e retratos são personagens originais.
 - Companhia agora agrega eventos de início, conclusão de subitens/missões, pausas e criação/edição de registros, ordenados com as interações. Os títulos só aparecem se a missão explicitamente habilitou o compartilhamento; não há valores de medições, nomes de metas ou notas clínicas. Resumos do dia, semana corrente (segunda-feira) e mês corrente são recalculados ao abrir/atualizar a aba. Não há ainda cron agendado.
 - A planilha mantém o esquema existente. Eventos adicionais usam tipos activity e attempt, sem XP. Preserve o histórico ao publicar; não é necessário recriar abas.
+
+## v0.5 — Mobile, portal instalável e análises
+
+- **Portal PWA no GitHub Pages:** https://pedromaintenance.github.io/avatar-upgrade/app/ . O endereço do Apps Script é centralizado em `docs/app/config.json`. Ao trocar a implantação, edite apenas `appUrl` e faça commit; o portal busca a configuração pela rede ao abrir, voltar ao primeiro plano ou tocar em Atualizar conexão. O link /exec é um localizador, não uma credencial; o acesso ao jogo continua protegido pela allowlist no servidor. A oficina pública permanece na raiz de Pages.
+- Instale pelo Chrome (Android: Instalar app / Adicionar à tela inicial) ou Safari (iOS: Compartilhar → Adicionar à Tela de Início). O portal tem manifesto, ícones PNG de 192 e 512 px e service worker restrito a /app/. Somente os arquivos públicos do portal são armazenados offline. O jogo abre no navegador autenticado, NÃO dentro do PWA; login, registros e alterações exigem conexão. Nenhum token, medição ou dado do jogador é salvo no cache do portal.
+- Navegação inferior no celular: Ficha, Missões, Desempenho, Companhia e Mais. Áreas de toque ampliadas, diálogos adaptados ao viewport, margens seguras, formulários e avatares responsivos, sem alteração de dados. Desktop mantém as oito abas.
+- Desempenho: Chart.js 4.4.9 (MIT, CDN HTTPS com integridade SHA-384, carregamento sob demanda), ferramentas de toque e valores em tabelas acessíveis (inclusive se a biblioteca falhar). XP acumulado, barras de tarefas com média móvel de 7 dias, radar de XP por atributo, rosca por domínio, missões por dia, horário dos registros, calendário de atividade, ranking de habilidades, séries e histórico privado de medidas numéricas e pressão. Períodos de 7/30/90 dias e comparação com intervalo anterior de igual duração. Horário fixado em America/Sao_Paulo. Não há classificação clínica, metas automáticas de peso/pressão ou recomendação de intensidade. Nenhum dado é enviado a um serviço de análise.
+- Testes adicionais: `node tests/analytics.test.js` e `node tests/pwa.test.js`.
+
+Validação local v0.5: Chromium headless, dados simulados e Chart.js com o mesmo arquivo e hash do CDN, oito abas em larguras 320/360/390/430/768/1280 px; sem overflow horizontal da página. Portal testado com service worker online/offline e destino /exec configurado. Instalação real no Android/iOS e login na implantação Google precisam de homologação no dispositivo após publicação.
