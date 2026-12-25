@@ -326,36 +326,13 @@
     },
     {
       "id": "core-base",
-      "titulo": "Centro de Equilíbrio",
+      "titulo": "Centro de Equilíbrio — Abdominais",
       "atributo": "FOR",
-      "descricao": "Atividade opcional para adultos sem restrições, já liberados para esse esforço. Se houver suspeita de hipertensão, sintomas ou outra condição não avaliada, adie o treino e procure avaliação. Pare se sentir mal; respire normalmente, sem prender o ar. O objetivo é aprender, não exaurir. Introdução à estabilidade do tronco, sem prender a respiração.",
+      "descricao": "Abdominal adaptado e mobilidade de pelve. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "tasks": [
         {
-          "title": "Aprender o papel do abdômen",
-          "instruction": "Leia sobre força, flexibilidade e estabilidade. Abdominais fortalecem musculatura, mas não são um método de redução localizada de gordura.",
-          "domain": "study",
-          "materials": [
-            {
-              "type": "link",
-              "title": "Força e flexibilidade — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/"
-            }
-          ],
-          "effects": [
-            {
-              "type": "attribute",
-              "id": "INT",
-              "difficulty": "MF"
-            }
-          ],
-          "measurements": [],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": true
-        },
-        {
-          "title": "Abdominal adaptado",
-          "instruction": "Somente se liberado e confortável: deitado, joelhos dobrados, eleve levemente a cabeça e os ombros. Evite puxar a cabeça ou prender o ar. Pare quando quiser.",
+          "title": "Abdominal de amplitude curta",
+          "instruction": "Quando liberado para esta variante: deitado, joelhos dobrados, eleve levemente cabeça e ombros, sem puxar o pescoço nem prender o ar. Registre apenas as repetições realizadas.",
           "domain": "physical",
           "materials": [
             {
@@ -368,42 +345,47 @@
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "MF"
+              "difficulty": "F"
             }
           ],
-          "measurements": [],
+          "measurements": [
+            "reps-realizadas"
+          ],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
-          "title": "Movimento de quadril suave",
-          "instruction": "Em posição confortável, movimente suavemente a pelve sem sustentar o esforço.",
+          "title": "Mobilidade pélvica suave",
+          "instruction": "Em posição confortável, movimente a pelve suavemente e sem sustentar esforço. Não force amplitudes.",
           "domain": "physical",
           "materials": [],
           "effects": [
             {
               "type": "attribute",
               "id": "DES",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
               "id": "mobilidade",
-              "difficulty": "MF"
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         }
-      ]
+      ],
+      "school": "Guerreiro",
+      "measurements": [],
+      "references": ""
     },
     {
       "id": "cardio-base",
@@ -521,18 +503,18 @@
     },
     {
       "id": "alimentos",
-      "titulo": "Alquimia dos Alimentos I",
+      "titulo": "Alquimia I — Entender os alimentos",
       "atributo": "INT",
-      "descricao": "Mini curso: compreender os alimentos sem dietas restritivas nem metas de peso.",
+      "descricao": "Aprenda a classificação por processamento usando exemplos do cotidiano.",
       "tasks": [
         {
-          "title": "Conhecer o Guia Alimentar",
-          "instruction": "Leia a seção sobre escolhas alimentares. Escreva três aprendizados úteis para a sua rotina.",
+          "title": "Os quatro grupos do Guia Alimentar",
+          "instruction": "Leia a seção de classificação. Distinga alimentos in natura ou minimamente processados, ingredientes culinários, processados e ultraprocessados. Classifique arroz, óleo, queijo e biscoito recheado.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "Guia Alimentar para a População Brasileira — Ministério da Saúde",
+              "title": "Guia Alimentar — Ministério da Saúde",
               "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
             }
           ],
@@ -540,237 +522,274 @@
             {
               "type": "attribute",
               "id": "INT",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "nutricao",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
-          "title": "Identificar grupos de processamento",
-          "instruction": "Assista ao vídeo da Secretaria de Atenção Primária e diferencie alimentos in natura, processados e ultraprocessados.",
+          "title": "Aula em vídeo: ultraprocessados",
+          "instruction": "Assista ao vídeo. Explique o que diferencia um alimento ultraprocessado de um alimento apenas processado.",
           "domain": "study",
           "materials": [
             {
               "type": "youtube",
-              "title": "Alimentos ultraprocessados — Ministério da Saúde",
+              "title": "Alimentos ultraprocessados — SAPS",
               "videoId": "36F0fwY3VCk"
-            },
-            {
-              "type": "link",
-              "title": "Guia Alimentar",
-              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "INT",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "nutricao",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
-          "title": "Montar uma ideia de refeição",
-          "instruction": "Imagine uma refeição variada, culturalmente familiar, acessível e saborosa; sem contar calorias ou compensar refeições.",
+          "title": "Desafio prático: classificar a despensa",
+          "instruction": "Classifique cinco alimentos ou ingredientes que vocês realmente usam. Consulte o Guia para corrigir os exemplos; não precisa mudar o que vai comer hoje.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "Guia Alimentar",
-              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+              "title": "Classificação e exemplos",
+              "url": "https://linhasdecuidado.saude.gov.br/portal/obesidade-no-adulto/sou-paciente/processamento-alimentos-profissional/"
             }
           ],
           "effects": [
             {
               "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
+              "id": "INT",
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "culinaria",
-              "difficulty": "MF"
+              "id": "nutricao",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         }
-      ]
+      ],
+      "school": "Nutrição",
+      "measurements": [],
+      "references": ""
     },
     {
       "id": "rotulos",
-      "titulo": "Alquimia dos Alimentos II — Rótulos",
+      "titulo": "Alquimia II — Ler rótulos e reconhecer sódio",
       "atributo": "INT",
-      "descricao": "Aprender rotulagem e fazer escolhas informadas sem demonizar alimentos.",
+      "descricao": "Aula sobre rotulagem nutricional e comparação de embalagens.",
       "tasks": [
         {
-          "title": "Comparar rótulos",
-          "instruction": "Escolha dois produtos da mesma categoria e observe ingredientes, porções e informação de sódio por 100 g ou 100 ml.",
+          "title": "Entender a lupa da Anvisa",
+          "instruction": "Estude o significado de alto em sódio, açúcares adicionados e gordura saturada. Diferencie a lupa frontal da tabela nutricional.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "Orientações nutricionais — Ministério da Saúde",
-              "url": "https://www.gov.br/saude/pt-br/composicao/saps/ecv/publicacoes/orientacao-nutricional-para-controle-e-prevencao-da-hipertensao-arterial-sistemica"
+              "title": "Rotulagem nutricional — Anvisa",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+            },
+            {
+              "type": "youtube",
+              "title": "Novas regras de rotulagem — Anvisa",
+              "videoId": "yVa9roRKbho"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "INT",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "nutricao",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
-          "title": "Planejar uma compra",
-          "instruction": "Liste ingredientes acessíveis para preparar uma refeição em casa. Não é uma dieta ou prescrição.",
+          "title": "Comparar dois rótulos reais",
+          "instruction": "Pegue dois produtos da mesma categoria. Compare os valores por 100 g ou 100 ml, a lista de ingredientes e a porção; explique por que comparar porções diferentes pode confundir.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "Guia Alimentar",
-              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+              "title": "Como ler a rotulagem",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
             }
           ],
           "effects": [
             {
               "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
+              "id": "INT",
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "organizacao",
-              "difficulty": "MF"
+              "id": "nutricao",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
+        },
+        {
+          "title": "Mini simulado de rótulos",
+          "instruction": "Responda: o que significa a lupa? Qual denominador permite comparar dois produtos similares? Açúcares totais e adicionados são a mesma coisa? Confira as respostas na Anvisa.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Gabarito de consulta — Anvisa",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
         }
-      ]
+      ],
+      "school": "Nutrição",
+      "measurements": [],
+      "references": ""
     },
     {
       "id": "educacao-fisica",
-      "titulo": "Academia dos Heróis I — Teoria do Treino",
+      "titulo": "Academia I — Capacidades físicas",
       "atributo": "INT",
-      "descricao": "Mini curso de educação física: capacidades físicas, progressão e recuperação.",
+      "descricao": "Aula objetiva de educação física, sem exigir treino.",
       "tasks": [
         {
-          "title": "Atividade física versus exercício",
-          "instruction": "Leia a introdução do guia e explique a diferença com exemplos do seu cotidiano.",
+          "title": "Atividade física, exercício e sedentarismo",
+          "instruction": "Leia a introdução do Guia. Diferencie os termos e classifique caminhada para deslocamento, treino de força e tempo sentado.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
               "title": "Guia de Atividade Física — Ministério da Saúde",
-              "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "INT",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "educacao-fisica",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
           "title": "Força, resistência e mobilidade",
-          "instruction": "Compare as três capacidades e escreva um exemplo de cada; não é necessário executar.",
+          "instruction": "Associe agachamento, flexão, caminhada e alongamento às capacidades predominantes. Explique por que os exercícios não são equivalentes.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "Força e flexibilidade — NHS",
-              "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/"
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
             }
           ],
           "effects": [
             {
               "type": "attribute",
               "id": "INT",
-              "difficulty": "MF"
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "educacao-fisica",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         },
         {
-          "title": "Progressão e segurança",
-          "instruction": "Explique por que começar no nível adequado, recuperar-se, respirar durante os movimentos e aumentar gradualmente importa.",
+          "title": "Simulado: três capacidades",
+          "instruction": "Responda sem consulta: qual capacidade é central na flexão? O que muda entre resistência aeróbica e força? Como a mobilidade se relaciona com amplitude? Revise as respostas.",
           "domain": "study",
           "materials": [
             {
               "type": "link",
-              "title": "AHA — atividade física e pressão",
-              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
             }
           ],
           "effects": [
             {
               "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
+              "id": "INT",
+              "difficulty": "F"
             },
             {
               "type": "skill",
-              "id": "leitura",
-              "difficulty": "MF"
+              "id": "educacao-fisica",
+              "difficulty": "F"
             }
           ],
           "measurements": [],
           "sets": 0,
           "reps": 0,
-          "shareTitle": true
+          "shareTitle": false
         }
-      ]
+      ],
+      "school": "Educação Física",
+      "measurements": [],
+      "references": ""
     },
     {
       "id": "descanso",

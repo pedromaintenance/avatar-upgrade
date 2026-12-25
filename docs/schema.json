@@ -635,6 +635,24 @@
         "",
         "Cultivo e cuidado de plantas.",
         true
+      ],
+      [
+        "nutricao",
+        "Nutrição",
+        "Ciências",
+        "INT",
+        "autocuidado",
+        "Alimentação, composição e leitura de rótulos.",
+        true
+      ],
+      [
+        "educacao-fisica",
+        "Educação Física",
+        "Ciências",
+        "INT",
+        "autocuidado",
+        "Capacidades físicas, biomecânica e conhecimento sobre atividade física.",
+        true
       ]
     ],
     "Caracteristicas": [
@@ -821,6 +839,14 @@
         "number",
         "privado",
         true
+      ],
+      [
+        "reps-realizadas",
+        "Repetições realizadas",
+        "reps",
+        "number",
+        "privado",
+        true
       ]
     ],
     "Personagens": [
@@ -1000,7 +1026,7 @@
   },
   "season_1": {
     "file": "season-1.json",
-    "missions": 50,
-    "campaigns": 14
+    "missions": 57,
+    "campaigns": 16
   }
 }
