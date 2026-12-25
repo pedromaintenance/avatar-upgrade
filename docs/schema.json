@@ -365,6 +365,276 @@
         "",
         "",
         true
+      ],
+      [
+        "mecanica",
+        "Mecânica",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Princípios de sistemas mecânicos.",
+        true
+      ],
+      [
+        "termodinamica",
+        "Termodinâmica",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Energia, calor e transformações.",
+        true
+      ],
+      [
+        "tribologia",
+        "Tribologia",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Atrito, desgaste e lubrificação.",
+        true
+      ],
+      [
+        "engenharia-manutencao",
+        "Engenharia de Manutenção",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Planejamento e confiabilidade de ativos.",
+        true
+      ],
+      [
+        "gestao-projetos",
+        "Gestão de Projetos",
+        "Vida prática",
+        "SAB",
+        "engenharia",
+        "Concepção, execução e avaliação de projetos.",
+        true
+      ],
+      [
+        "mecanica-fluidos",
+        "Mecânica dos Fluidos",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Comportamento de fluidos.",
+        true
+      ],
+      [
+        "resistencia-materiais",
+        "Resistência dos Materiais",
+        "Ciências",
+        "INT",
+        "engenharia",
+        "Comportamento mecânico de materiais e estruturas.",
+        true
+      ],
+      [
+        "arqueologia-campo",
+        "Arqueologia de Campo",
+        "Humanidades",
+        "DES",
+        "arqueologia",
+        "Práticas de observação e registro de campo.",
+        true
+      ],
+      [
+        "cultura-material",
+        "Cultura Material",
+        "Humanidades",
+        "INT",
+        "arqueologia",
+        "Interpretação de objetos e contextos.",
+        true
+      ],
+      [
+        "documentacao-arqueologica",
+        "Documentação Arqueológica",
+        "Humanidades",
+        "INT",
+        "arqueologia",
+        "Registro e organização de evidências.",
+        true
+      ],
+      [
+        "patrimonio-cultural",
+        "Patrimônio Cultural",
+        "Humanidades",
+        "SAB",
+        "arqueologia",
+        "Preservação e interpretação do patrimônio.",
+        true
+      ],
+      [
+        "composicao",
+        "Composição",
+        "Arte",
+        "CAR",
+        "musica",
+        "Criação de obras musicais originais.",
+        true
+      ],
+      [
+        "teoria-musical",
+        "Teoria Musical",
+        "Arte",
+        "INT",
+        "musica",
+        "Ritmo, harmonia e estrutura musical.",
+        true
+      ],
+      [
+        "producao-musical",
+        "Produção Musical",
+        "Arte",
+        "INT",
+        "musica",
+        "Arranjos, captação e edição.",
+        true
+      ],
+      [
+        "tecnica-vocal",
+        "Técnica Vocal",
+        "Arte",
+        "CAR",
+        "canto",
+        "Desenvolvimento da expressão vocal.",
+        true
+      ],
+      [
+        "sigilizacao",
+        "Sigilização",
+        "Magia",
+        "SAB",
+        "magia-do-caos",
+        "Experimentação simbólica pessoal.",
+        true
+      ],
+      [
+        "simbolismo",
+        "Simbolismo",
+        "Magia",
+        "INT",
+        "magia-do-caos",
+        "Estudo e interpretação de símbolos.",
+        true
+      ],
+      [
+        "pratica-ritualistica",
+        "Prática Ritualística",
+        "Magia",
+        "SAB",
+        "magia-do-caos",
+        "Práticas simbólicas e contemplativas.",
+        true
+      ],
+      [
+        "mitologia",
+        "Mitologia",
+        "Humanidades",
+        "INT",
+        "historia",
+        "Estudo de narrativas míticas.",
+        true
+      ],
+      [
+        "desenvolvimento-web",
+        "Desenvolvimento Web",
+        "Tecnologia",
+        "INT",
+        "programacao",
+        "Interfaces e aplicações web.",
+        true
+      ],
+      [
+        "automacao",
+        "Automação",
+        "Tecnologia",
+        "INT",
+        "programacao",
+        "Melhoria de processos com sistemas automáticos.",
+        true
+      ],
+      [
+        "desenvolvimento-jogos",
+        "Desenvolvimento de Jogos",
+        "Tecnologia",
+        "INT",
+        "programacao",
+        "Criação de jogos e experiências.",
+        true
+      ],
+      [
+        "pesquisa",
+        "Pesquisa Científica",
+        "Estudo",
+        "INT",
+        "",
+        "Método, fontes e análise de evidências.",
+        true
+      ],
+      [
+        "planejamento",
+        "Planejamento",
+        "Vida prática",
+        "SAB",
+        "organizacao",
+        "Priorização e estruturação de atividades.",
+        true
+      ],
+      [
+        "autocuidado",
+        "Autocuidado",
+        "Vida prática",
+        "SAB",
+        "",
+        "Cuidado pessoal e reconhecimento de limites.",
+        true
+      ],
+      [
+        "parentalidade",
+        "Parentalidade",
+        "Vida prática",
+        "SAB",
+        "",
+        "Presença, cuidado e aprendizado em família.",
+        true
+      ],
+      [
+        "relacionamento",
+        "Relacionamento",
+        "Comunicação",
+        "CAR",
+        "",
+        "Escuta, afeto e cooperação.",
+        true
+      ],
+      [
+        "manutencao-domestica",
+        "Manutenção Doméstica",
+        "Vida prática",
+        "DES",
+        "",
+        "Cuidado e organização do ambiente doméstico.",
+        true
+      ],
+      [
+        "fotografia",
+        "Fotografia",
+        "Arte",
+        "DES",
+        "",
+        "Composição e registro visual.",
+        true
+      ],
+      [
+        "jardinagem",
+        "Jardinagem",
+        "Vida prática",
+        "DES",
+        "",
+        "Cultivo e cuidado de plantas.",
+        true
       ]
     ],
     "Caracteristicas": [
@@ -435,6 +705,118 @@
       [
         "duration",
         "Duração da atividade",
+        "min",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "distance",
+        "Distância percorrida",
+        "km",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "load",
+        "Carga utilizada",
+        "kg",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "study-time",
+        "Tempo de estudo",
+        "min",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "pages",
+        "Páginas lidas",
+        "páginas",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "exercises",
+        "Exercícios resolvidos",
+        "unidades",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "assessment",
+        "Aproveitamento em avaliações",
+        "%",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "music-time",
+        "Tempo de prática musical",
+        "min",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "works",
+        "Obras concluídas",
+        "unidades",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "meditation-time",
+        "Tempo de meditação",
+        "min",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "projects",
+        "Projetos concluídos",
+        "unidades",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "energy",
+        "Disposição percebida",
+        "escala 1–5",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "mood",
+        "Humor percebido",
+        "escala 1–5",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "stress",
+        "Estresse percebido",
+        "escala 1–5",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "practice-time",
+        "Tempo de prática técnica",
         "min",
         "number",
         "privado",
@@ -597,5 +979,10 @@
       ],
       "measurements": []
     }
+  },
+  "season_1": {
+    "file": "season-1.json",
+    "missions": 50,
+    "campaigns": 14
   }
 }
