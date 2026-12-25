@@ -14,15 +14,16 @@ main{max-width:1050px;margin:auto;padding:28px 18px 60px}h1,h2,h3{font-family:Ge
 <main>
 <h1>Catálogos dos Mestres</h1>
 <p class="muted">Bibliotecas versionadas para criar campanhas personalizadas. Esta oficina apresenta somente material público do projeto; nenhum perfil ou progresso de jogador é acessado.</p>
+<label>Escolher trilha<select id="track-select" aria-label="Escolher trilha"></select></label>
 <section class="card" id="intro" aria-live="polite">Carregando o catálogo…</section>
 <div class="toolbar"><label>Buscar módulo ou conceito<input id="search" type="search" placeholder="Ex.: Chao, ética, padrões"></label><label>Exibir atividades<select id="mode"><option value="all">Estudo + prática</option><option value="study">Somente estudo</option><option value="practice">Somente prática</option></select></label></div>
 <div class="row space"><small id="results" role="status"></small><button id="expand" type="button">Expandir atividades</button></div>
 <section id="topics"></section>
-<noscript>Ative JavaScript para explorar os módulos, ou <a href="principia-discordia.json">acesse diretamente o JSON</a>.</noscript>
+<noscript>Ative JavaScript para explorar os módulos, ou <a href="catalog-index.json">acesse o índice JSON</a>.</noscript>
 </main>
 <script>
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-let track,expanded=false;
+let track,tracks=[],expanded=false,loadGeneration=0;
 function link(title,url){const a=el('a',title);a.href=url;if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}return a}
 function details(label,text){const d=el('details');d.open=expanded;d.append(el('summary',label),el('p',text));return d}
 function render(){
@@ -41,22 +42,38 @@ function render(){
   for(const source of e.sources){const li=el('li');li.append(link(source.title,source.url));list.append(li)}refs.append(list);card.append(refs);$('topics').append(card);
  }
 }
-async function load(){
+async function load(id){
+ const generation=++loadGeneration;
  try{
-  const res=await fetch('principia-discordia.json');if(!res.ok)throw Error('HTTP '+res.status);
-  track=await res.json();
+  const selection=tracks.find(t=>t.id===id);if(!selection)throw Error('Trilha não encontrada.');
+  track=null;$('topics').replaceChildren();$('results').textContent='';$('intro').textContent='Carregando…';
+  const res=await fetch(selection.file);if(!res.ok)throw Error('HTTP '+res.status);
+  const loaded=await res.json();if(generation!==loadGeneration)return;
+  track=loaded;
   const intro=$('intro'),links=el('div',undefined,'row'),stats=el('div',undefined,'stats');
   intro.replaceChildren(el('small',track.master+' · Revisão '+track.revision),el('h2',track.title),el('p',track.description));
   for(const [label,n] of [['Módulos',track.topics.length],['Tarefas possíveis',track.topics.length*4],['Referências por módulo',track.topics.reduce((a,t)=>a+t.sources.length,0)]]){
    const d=el('div',undefined,'stat');d.append(el('b',n),el('small',label));stats.append(d);
   }
-  links.append(link('Índice do livro',track.source),link('Catálogo JSON','principia-discordia.json'),link('Contrato do catálogo','README.md'));
+  links.append(link('Publicação original',track.source),link('Catálogo JSON',selection.file),link('Contrato do catálogo','README.md'));
+  if(track.previousTrack){const previous=tracks.find(x=>x.id===track.previousTrack);if(previous){const b=el('button','← Capítulo anterior');b.type='button';b.onclick=()=>choose(previous.id);links.append(b);}}
+  const next=tracks.find(x=>x.previousTrack===track.id);if(next){const b=el('button','Próximo capítulo →');b.type='button';b.onclick=()=>choose(next.id);links.append(b);}
   intro.append(stats,el('p',track.edition,'note'),links);
   render();
- }catch(e){$('intro').replaceChildren(el('p','Não foi possível carregar o catálogo. '+e.message),link('Abrir JSON','principia-discordia.json'));}
+ }catch(e){if(generation===loadGeneration)$('intro').replaceChildren(el('p','Não foi possível carregar o catálogo. '+e.message),link('Índice JSON','catalog-index.json'));}
 }
 $('search').addEventListener('input',render);$('mode').addEventListener('change',render);
 $('expand').addEventListener('click',()=>{expanded=!expanded;$('expand').textContent=expanded?'Recolher atividades':'Expandir atividades';render()});
-load();
+function choose(id){$('track-select').value=id;const url=new URL(location.href);url.searchParams.set('trilha',id);history.replaceState(null,'',url);load(id)}
+async function init(){
+ try{
+  const res=await fetch('catalog-index.json');if(!res.ok)throw Error('HTTP '+res.status);tracks=await res.json();
+  for(const t of tracks){const option=el('option',t.title);option.value=t.id;$('track-select').append(option)}
+  const selected=new URL(location.href).searchParams.get('trilha');
+  choose(tracks.some(t=>t.id===selected)?selected:tracks[0].id);
+  $('track-select').addEventListener('change',()=>choose($('track-select').value));
+ }catch(e){$('intro').replaceChildren(el('p','Não foi possível carregar o índice. '+e.message),link('Índice JSON','catalog-index.json'))}
+}
+init();
 </script>
 </body></html>
