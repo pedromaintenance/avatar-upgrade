@@ -135,6 +135,11 @@
               "type": "diagram",
               "title": "Alongamento com apoio",
               "diagram": "calf"
+            },
+            {
+              "type": "youtube",
+              "videoId": "WnZ8snlfNec",
+              "title": "Panturrilhas — Bupa Health"
             }
           ],
           "effects": [
@@ -158,7 +163,13 @@
           "title": "Mobilidade de quadril e tornozelos",
           "instruction": "Sentado ou com apoio, faça movimentos confortáveis de tornozelos e quadril, sem movimentos bruscos.",
           "domain": "physical",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "lDvft86j08E",
+              "title": "Mobilidade de quadril e tornozelos — Ademar Rodrigues Personal"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -248,6 +259,11 @@
               "type": "link",
               "title": "Exercícios de força — NHS",
               "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "JIXkf_i3kG0",
+              "title": "Sentar e levantar — Cleveland Clinic (1:55)"
             }
           ],
           "effects": [
@@ -281,6 +297,11 @@
               "type": "link",
               "title": "Exercícios de força — NHS",
               "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "JIXkf_i3kG0",
+              "title": "Flexão na parede — Cleveland Clinic (5:46)"
             }
           ],
           "effects": [
@@ -304,7 +325,13 @@
           "title": "Alongamento suave",
           "instruction": "Relaxe e alongue o peitoral e as pernas dentro de amplitude confortável.",
           "domain": "physical",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "WnZ8snlfNec",
+              "title": "Alongamentos — Bupa Health"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -344,6 +371,11 @@
               "type": "diagram",
               "title": "Abdominal no chão",
               "diagram": "crunch"
+            },
+            {
+              "type": "youtube",
+              "videoId": "shX_Ux6MxvI",
+              "title": "Abdominal tradicional — Joanna Soh"
             }
           ],
           "effects": [
@@ -385,6 +417,11 @@
               "type": "link",
               "title": "Guia de atividade física — Ministério da Saúde",
               "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+            },
+            {
+              "type": "youtube",
+              "videoId": "sDDr3et_Yjc",
+              "title": "Caminhada em casa — Henrich Lima"
             }
           ],
           "effects": [
@@ -413,6 +450,11 @@
               "type": "diagram",
               "title": "Polichinelo de baixo impacto",
               "diagram": "step_jack"
+            },
+            {
+              "type": "youtube",
+              "videoId": "tAxsjfzsfWc",
+              "title": "Step jack — Prime Fitness"
             }
           ],
           "effects": [
@@ -441,6 +483,11 @@
               "type": "link",
               "title": "Guia de atividade física",
               "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ApYcsiootU0",
+              "title": "Demonstração de salto e aterrissagem — Children’s Hospital Colorado"
             }
           ],
           "effects": [
