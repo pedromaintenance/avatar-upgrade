@@ -11,7 +11,7 @@ SpreadsheetApp={flush(){},openById:()=>({getSheetByName:n=>data[n]?sheet(n):null
 function sheet(n){return {getLastRow:()=>data[n].length,appendRow:r=>data[n].push(r),setFrozenRows(){},getRange:(r,c,h,w)=>({getValues:()=>data[n].slice(r-1,r-1+h).map(x=>x.slice(c-1,c-1+w)),setValues:rows=>rows.forEach((x,i)=>data[n][r-1+i]=x),setFontWeight(){return this},setBackground(){return this}})}}
 `;
 new Function('assert','catalog',fixture+'\n'+source+'\n'+`
-const t=STUDY_MASTER_CATALOG[0];
+const t=STUDY_MASTER_CATALOG.find(t=>t.id==='principia-discordia');
 assert.deepEqual(t,catalog,'catalog and versioned JSON match');
 assert.equal(t.topics.length,9);
 assert.equal(new Set(t.topics.map(x=>x.id)).size,t.topics.length);
@@ -56,6 +56,37 @@ assert.equal(other.created,7);assert.notEqual(other.campaignId,created.campaignI
 assert(getState().missions.every(m=>JSON.parse(m.tarefas_json).every(x=>x.domain==='study')));
 assert.throws(()=>start('campaign',created.campaignId),/indisponível/);
 email='p@example.test';assert.deepEqual(getStudyMasters().profiles[t.id],allNew);assert.equal(getState().campaigns.length,1);
+const psych=STUDY_MASTER_CATALOG.filter(t=>t.series==='Manual do Psiconauta');
+assert.deepEqual(psych.map(t=>t.topics.length),[5,4,5,6]);
+assert.deepEqual(psych.flatMap(t=>t.topics.map(e=>e.id)),Array.from({length:20},(_,i)=>'nivel-'+String(i+1).padStart(2,'0')));
+const canonical='https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584';
+let total=0;
+for(const chapter of psych){
+ assert.equal(chapter.source,canonical);
+ const all={track:chapter.id,mode:'practice',reviewApplied:false,answers:Object.fromEntries(chapter.topics.map(x=>[x.id,'new']))};
+ const plan=studyMasterPlan_(all); assert.equal(plan.missions.length,chapter.topics.length);
+ total+=plan.missions.reduce((a,m)=>a+m.parts.length,0);
+ const skipped=studyMasterPlan_({...all,answers:{...all.answers,[chapter.topics[0].id]:'applied'}});
+ assert.equal(skipped.missions.length,chapter.topics.length-1);
+ const res=installStudyMaster(all);assert.equal(res.created,chapter.topics.length);
+ assert.equal(installStudyMaster(all).created,0);
+ const group=start('campaign',res.campaignId);
+ const instances=getState().instances.filter(x=>x.id.startsWith(group+':'));
+ assert.equal(instances.length,chapter.topics.length);
+ for(const inst of instances){
+  assert(inst.snapshot.tasks.every(task=>task.materials.some(ref=>ref.url===canonical)));
+  assert(inst.snapshot.tasks.every(task=>task.effects.some(effect=>effect.type==='skill'&&effect.id==='magia-do-caos')));
+  assert(JSON.stringify(inst.snapshot).length<44000);
+ }
+ assert.deepEqual(getStudyMasters().profiles[chapter.id],all);
+}
+assert.equal(total,80);assert.equal(getState().xp.general,100);
+assert.equal(getState().campaigns.length,5);
+email='c@example.test';assert(!getStudyMasters().profiles[psych[0].id]);
+const allC={track:psych[0].id,mode:'study',reviewApplied:false,answers:Object.fromEntries(psych[0].topics.map(x=>[x.id,'new']))};
+assert.equal(installStudyMaster(allC).created,5);
+assert(getState().missions.filter(m=>m.id.includes('psiconauta')).every(m=>JSON.parse(m.tarefas_json).every(task=>task.domain==='study')));
+console.log('PASS: Manual completo, 4 campanhas, 20 níveis, 80 tarefas, referências em todas as tarefas, XP e isolamento.');
 email='x@example.test';assert.throws(()=>getStudyMasters(),/Acesso não autorizado/);
 console.log('PASS: 9 módulos, 36 tarefas; perfis, pré-requisitos, XP, campanha fechada, reimportação, isolamento e fontes.');
 `)(assert,catalog);
@@ -81,3 +112,5 @@ new Function('assert','catalog',`
  `)(assert,catalog);
 const panel=read('docs/masters/index.html');for(const x of panel.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(x[1]);
 console.log('PASS: questionário, prévia de 36/27 tarefas, links, ações e sintaxe da Oficina.');
+
+const manifest=JSON.parse(read('docs/masters/catalog-index.json'));assert.equal(manifest.length,5);for(const item of manifest)assert.equal(JSON.parse(read('docs/masters/'+item.file)).id,item.id);

@@ -52,7 +52,7 @@ function studyMasterTasks_(track,topic,parts,skillIds){
   return {title:labels[part]+' — '+topic.title,instruction:topic[part],
    domain:kind,shareTitle:false,effects,measurements:[],sets:0,reps:0,
    // Keep source references usable even when the diagnostic skips the reading task.
-   materials:i===0?topic.sources.map(s=>({type:'link',title:s.title,url:s.url})):[]};
+   materials:(i===0||track.referencesEveryTask===true)?topic.sources.map(s=>({type:'link',title:s.title,url:s.url})):[]};
  });
 }
 function studyMasterSheet_(){

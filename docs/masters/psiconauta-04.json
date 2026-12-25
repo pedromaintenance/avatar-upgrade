@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "psiconauta-04",
+  "revision": 1,
+  "master": "Mestre de Magia",
+  "title": "Manual do Psiconauta — Cap. 4: O laboratório do astral",
+  "missionPrefix": "Psiconauta",
+  "description": "Mapas do imaginário, projeção astral como estudo de tradição, sonhos, medo, cores e integração no diário. Trilha adaptada ao app; as práticas são autorais, opcionais e não exigem experiências extraordinárias. XP reconhece estudo e ação, não fenômenos. Estude primeiro o capítulo 3 ou retome este capítulo se já domina o anterior.",
+  "edition": "Bluefluke, The Psychonaut Field Manual, Fourth PDF Edition (DeviantArt). Os números indicam páginas do PDF original em inglês, contando a capa como 1; consulte a tradução pessoal em paralelo.",
+  "source": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584",
+  "attribute": "SAB",
+  "practiceLabel": "Prática do psiconauta",
+  "practiceDomain": "magic",
+  "referencesEveryTask": true,
+  "series": "Manual do Psiconauta",
+  "chapter": 4,
+  "topics": [
+    {
+      "id": "nivel-15",
+      "title": "Nível 15 · O astralonauta",
+      "summary": "Mapa astral e metáfora dos andares da consciência.",
+      "requires": [],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "filosofia"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 15, PDF original p. 34–35",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 34–35: Leia o nível 15 e observe a metáfora do edifício com seus andares, os circuitos e o mundo imaginado.",
+      "check": "Explique como a mesma imagem poderia receber interpretações diferentes em diferentes modelos mentais. Distinga o mapa do território.",
+      "apply": "Desenhe um edifício imaginário de quatro andares; dê a cada andar uma função simbólica como memória, emoção, linguagem e imaginação.",
+      "practice": "Escreva uma exploração ficcional breve por esse edifício em terceira pessoa. Ilustre uma cena e identifique referências de sua própria memória ou cultura presentes nela."
+    },
+    {
+      "id": "nivel-16",
+      "title": "Nível 16 · Projeção astral",
+      "summary": "Estudo das técnicas de projeção e experiências de sono; prática adaptada de imaginação narrativa.",
+      "requires": [
+        "nivel-15"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "meditacao"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 16, PDF original p. 35–37",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 35–37: Leia comparativamente os métodos apresentados, inclusive a discussão da paralisia do sono. Identifique o propósito no sistema sem realizar induções de dissociação ou interromper o sono.",
+      "check": "Distinga sonho, imagem voluntária, sensação corporal e alegação de saída do corpo. Explique por que um relato não determina sua causa.",
+      "apply": "Esquematize os métodos do texto por objetivo e risco, sem reproduzir instruções de indução. Escolha um cenário observável para a prática de imaginação.",
+      "practice": "Com os olhos abertos, faça um desenho de um lugar conhecido visto de outro ângulo, ou escreva uma visita imaginária em terceira pessoa. Compare depois com uma foto ou sua memória; encerre a atividade orientado ao ambiente real."
+    },
+    {
+      "id": "nivel-17",
+      "title": "Nível 17 · Sonhos lúcidos avançados",
+      "summary": "Memória onírica, diário de sonhos e distinções propostas pelo autor.",
+      "requires": [
+        "nivel-16"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "pesquisa"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 17, PDF original p. 38",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 38: Leia o nível 17 e compare as descrições de sonho lúcido e projeção. Encontre o papel atribuído ao diário de sonhos.",
+      "check": "Explique a diferença entre saber que se está sonhando e recordar um sonho após despertar. Identifique o que é observação e o que é hipótese do autor.",
+      "apply": "Prepare uma página de diário com data, lembrança, emoções, elementos reconhecíveis e interpretação opcional.",
+      "practice": "Ao acordar naturalmente, anote uma lembrança de sonho, se houver, ou registre que não lembrou. Acrescente uma associação possível, sem tratar o sonho como previsão. Mantenha seu horário normal de sono."
+    },
+    {
+      "id": "nivel-18",
+      "title": "Nível 18 · O próprio medo",
+      "summary": "Leitura das figuras do medo e das narrativas de sombra.",
+      "requires": [
+        "nivel-17"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "filosofia"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 18, PDF original p. 39–40",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 39–40: Leia a discussão sobre figuras do medo no nível 18 como narrativa esotérica e compare as imagens usadas pelo autor.",
+      "check": "Explique como medo, contexto e expectativas podem mudar a interpretação de um estímulo ambíguo. Não atribua experiências pessoais necessariamente a agentes externos.",
+      "apply": "Escolha um exemplo ficcional de sombra ou medo e descreva o que o torna ameaçador: forma, contexto, expectativa e história.",
+      "practice": "Reescreva a cena de forma neutra ou cômica, mudando o ambiente e a iluminação na descrição. Registre o contraste entre as duas versões. Não tente provocar medo intenso ou confrontar presenças."
+    },
+    {
+      "id": "nivel-19",
+      "title": "Nível 19 · Auras e correspondências",
+      "summary": "Cores, emoções e correspondências pessoais no sistema de auras.",
+      "requires": [
+        "nivel-18"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 19, PDF original p. 41–42",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 41–42: Leia o nível 19 e identifique a distinção feita entre auras locais e não locais e o papel atribuído às associações de cor.",
+      "check": "Explique por que uma cor pode ter interpretações diferentes em culturas e pessoas distintas. Distingua percepção, associação simbólica e inferência sobre outra pessoa.",
+      "apply": "Crie uma paleta de cinco cores e associe-as a estados emocionais ou qualidades de sua escolha; justifique cada associação.",
+      "practice": "Ilustre um personagem fictício com contornos coloridos de acordo com sua paleta. Compare sua interpretação com a de outro leitor ou com outra referência artística; não use cores para diagnosticar pessoas."
+    },
+    {
+      "id": "nivel-20",
+      "title": "Nível 20 · As fissuras entre os mundos",
+      "summary": "Eu superior, sincronicidade, diário e síntese crítica.",
+      "requires": [
+        "nivel-19"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "filosofia",
+        "pesquisa"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 20, PDF original p. 43–44",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 43–44: Leia a conclusão do capítulo e a discussão sobre diário, sincronicidades e aquilo que o autor chama de eu superior; trate as alegações neurológicas como hipóteses, não instruções.",
+      "check": "Explique a diferença entre coincidência significativa para alguém e evidência de causalidade externa. Localize a advertência do autor sobre conexões excessivas.",
+      "apply": "Reúna três registros das missões anteriores e compare observação, interpretação simbólica e explicação alternativa. Crie uma síntese de seu próprio método.",
+      "practice": "Escreva um diálogo claramente ficcional entre você e um personagem que representa seus valores; formule uma pergunta e responda você mesmo com duas perspectivas. Finalize o diário da campanha com um aprendizado e uma próxima ação concreta."
+    }
+  ],
+  "previousTrack": "psiconauta-03"
+}
