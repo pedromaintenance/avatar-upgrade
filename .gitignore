@@ -1,0 +1,7 @@
+.clasp.json
+.clasprc.json
+.env
+*.xlsx
+*.csv
+private/
+node_modules/

@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "tables": {
+    "Config": [
+      [
+        "chave",
+        "valor",
+        "descricao"
+      ],
+      [
+        "schema_version",
+        "1",
+        "Versão do banco"
+      ],
+      [
+        "xp_geral",
+        100,
+        "XP fixo por missão concluída"
+      ],
+      [
+        "xp_especifico",
+        20,
+        "Base por efeito concluído"
+      ],
+      [
+        "xp_nivel",
+        100,
+        "XP por nível"
+      ]
+    ],
+    "Atributos": [
+      [
+        "id",
+        "nome",
+        "icone",
+        "descricao"
+      ],
+      [
+        "FOR",
+        "Força",
+        "⚔️",
+        "Potência física"
+      ],
+      [
+        "DES",
+        "Destreza",
+        "🏹",
+        "Coordenação e precisão"
+      ],
+      [
+        "CON",
+        "Constituição",
+        "🛡️",
+        "Resistência e disposição"
+      ],
+      [
+        "INT",
+        "Inteligência",
+        "📚",
+        "Raciocínio e conhecimento"
+      ],
+      [
+        "SAB",
+        "Sabedoria",
+        "🔮",
+        "Discernimento e reflexão"
+      ],
+      [
+        "CAR",
+        "Carisma",
+        "🎭",
+        "Expressão e interação"
+      ]
+    ],
+    "Dificuldades": [
+      [
+        "id",
+        "nome",
+        "multiplicador"
+      ],
+      [
+        "MF",
+        "Muito Fácil",
+        0.25
+      ],
+      [
+        "F",
+        "Fácil",
+        0.5
+      ],
+      [
+        "M",
+        "Médio",
+        1
+      ],
+      [
+        "D",
+        "Difícil",
+        1.5
+      ],
+      [
+        "MD",
+        "Muito Difícil",
+        2
+      ]
+    ],
+    "Habilidades": [
+      [
+        "id",
+        "nome",
+        "categoria",
+        "atributo_sugerido",
+        "pai_id",
+        "descricao",
+        "ativo"
+      ],
+      [
+        "musculacao",
+        "Musculação",
+        "Físico",
+        "FOR",
+        "",
+        "",
+        true
+      ],
+      [
+        "aerobica",
+        "Aeróbica",
+        "Físico",
+        "CON",
+        "",
+        "",
+        true
+      ],
+      [
+        "artes-marciais",
+        "Artes Marciais",
+        "Físico",
+        "DES",
+        "",
+        "",
+        true
+      ],
+      [
+        "mobilidade",
+        "Mobilidade",
+        "Físico",
+        "DES",
+        "",
+        "",
+        true
+      ],
+      [
+        "engenharia",
+        "Engenharia",
+        "Ciências",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "matematica",
+        "Matemática",
+        "Ciências",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "fisica",
+        "Física",
+        "Ciências",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "arqueologia",
+        "Arqueologia",
+        "Humanidades",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "antropologia",
+        "Antropologia",
+        "Humanidades",
+        "SAB",
+        "",
+        "",
+        true
+      ],
+      [
+        "sociologia",
+        "Sociologia",
+        "Humanidades",
+        "SAB",
+        "",
+        "",
+        true
+      ],
+      [
+        "magia-do-caos",
+        "Magia do Caos",
+        "Filosofia e magia",
+        "SAB",
+        "",
+        "",
+        true
+      ],
+      [
+        "musica",
+        "Música",
+        "Arte",
+        "CAR",
+        "",
+        "",
+        true
+      ],
+      [
+        "guitarra",
+        "Guitarra",
+        "Arte",
+        "DES",
+        "musica",
+        "",
+        true
+      ],
+      [
+        "bateria",
+        "Bateria",
+        "Arte",
+        "DES",
+        "musica",
+        "",
+        true
+      ],
+      [
+        "contrabaixo",
+        "Contrabaixo",
+        "Arte",
+        "DES",
+        "musica",
+        "",
+        true
+      ],
+      [
+        "canto",
+        "Canto",
+        "Arte",
+        "CAR",
+        "musica",
+        "",
+        true
+      ],
+      [
+        "programacao",
+        "Programação",
+        "Tecnologia",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "analise-de-dados",
+        "Análise de Dados",
+        "Tecnologia",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "filosofia",
+        "Filosofia",
+        "Humanidades",
+        "SAB",
+        "",
+        "",
+        true
+      ],
+      [
+        "historia",
+        "História",
+        "Humanidades",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "escrita",
+        "Escrita",
+        "Arte",
+        "CAR",
+        "",
+        "",
+        true
+      ],
+      [
+        "desenho",
+        "Desenho",
+        "Arte",
+        "DES",
+        "",
+        "",
+        true
+      ],
+      [
+        "idiomas",
+        "Idiomas",
+        "Comunicação",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "oratoria",
+        "Oratória",
+        "Comunicação",
+        "CAR",
+        "",
+        "",
+        true
+      ],
+      [
+        "meditacao",
+        "Meditação",
+        "Filosofia e magia",
+        "SAB",
+        "",
+        "",
+        true
+      ],
+      [
+        "leitura",
+        "Leitura",
+        "Estudo",
+        "INT",
+        "",
+        "",
+        true
+      ],
+      [
+        "culinaria",
+        "Culinária",
+        "Vida prática",
+        "DES",
+        "",
+        "",
+        true
+      ],
+      [
+        "organizacao",
+        "Organização",
+        "Vida prática",
+        "SAB",
+        "",
+        "",
+        true
+      ]
+    ],
+    "Caracteristicas": [
+      [
+        "id",
+        "nome",
+        "unidade",
+        "tipo",
+        "privacidade",
+        "ativo"
+      ],
+      [
+        "birth",
+        "Data de nascimento",
+        "",
+        "date",
+        "privado",
+        true
+      ],
+      [
+        "weight",
+        "Peso",
+        "kg",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "height",
+        "Altura",
+        "cm",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "waist",
+        "Circunferência abdominal",
+        "cm",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "bp",
+        "Pressão arterial",
+        "mmHg",
+        "pressure",
+        "privado",
+        true
+      ],
+      [
+        "reps",
+        "Repetições máximas",
+        "reps",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "sleep",
+        "Sono",
+        "h",
+        "number",
+        "privado",
+        true
+      ],
+      [
+        "duration",
+        "Duração da atividade",
+        "min",
+        "number",
+        "privado",
+        true
+      ]
+    ],
+    "Personagens": [
+      [
+        "id",
+        "email",
+        "nome",
+        "classe",
+        "avatar",
+        "criado_em",
+        "ativo"
+      ]
+    ],
+    "Missoes": [
+      [
+        "id",
+        "owner",
+        "titulo",
+        "descricao",
+        "atributo",
+        "tarefas_json",
+        "medicoes_json",
+        "referencias",
+        "ativo",
+        "atualizado_em"
+      ]
+    ],
+    "Campanhas": [
+      [
+        "id",
+        "owner",
+        "titulo",
+        "descricao",
+        "atributo",
+        "tipo",
+        "intervalo_dias",
+        "missoes_json",
+        "medicoes_json",
+        "ativo",
+        "atualizado_em"
+      ]
+    ],
+    "Instancias": [
+      [
+        "id",
+        "personagem_id",
+        "campanha_id",
+        "missao_id",
+        "ordem",
+        "ciclo",
+        "disponivel_em",
+        "snapshot_json",
+        "criado_em"
+      ]
+    ],
+    "Eventos": [
+      [
+        "id",
+        "personagem_id",
+        "instancia_id",
+        "tipo",
+        "alvo_id",
+        "data_hora",
+        "payload_json"
+      ]
+    ],
+    "Metas": [
+      [
+        "id",
+        "personagem_id",
+        "caracteristica_id",
+        "valor_alvo",
+        "unidade",
+        "atualizado_em"
+      ]
+    ]
+  },
+  "examples": {
+    "mission": {
+      "titulo": "Estudar cálculo diferencial",
+      "descricao": "Sessão de estudo com prática e revisão.",
+      "atributo": "INT",
+      "referencias": "Material de estudo próprio",
+      "measurements": [
+        "duration"
+      ],
+      "tasks": [
+        {
+          "title": "Ler teoria",
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "matematica",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0
+        },
+        {
+          "title": "Resolver exercícios",
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "D"
+            },
+            {
+              "type": "skill",
+              "id": "matematica",
+              "difficulty": "D"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0
+        }
+      ]
+    },
+    "skill": {
+      "nome": "Termodinâmica",
+      "categoria": "Ciências",
+      "atributo_sugerido": "INT",
+      "pai_id": "engenharia",
+      "descricao": "Estudo da energia e seus processos."
+    },
+    "campaign": {
+      "titulo": "Trilha de aprendizagem",
+      "descricao": "Sequência de missões já cadastradas",
+      "atributo": "INT",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "missions": [
+        "ID_DA_MISSAO_1",
+        "ID_DA_MISSAO_2"
+      ],
+      "measurements": []
+    }
+  }
+}

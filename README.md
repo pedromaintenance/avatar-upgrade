@@ -1,4 +1,46 @@
-# AvatarUpgrade
-RPG cooperativo de desenvolvimento pessoal. Código no GitHub, dados privados no Google Sheets e aplicação no Apps Script.
+# AvatarUpgrade · v0.1
 
-A documentação e os geradores de conteúdo estarão em `docs/`.
+RPG cooperativo de desenvolvimento pessoal. Google Sheets é o banco privado; Apps Script é o jogo; GitHub Pages é a oficina pública de criação de conteúdo.
+
+## Entregáveis
+
+- `apps-script/Code.gs`: inicialização e motor de progresso, catálogos, personagens, missões, campanhas, instâncias, log de XP e medições.
+- `apps-script/Index.html`: ficha responsiva, missões, campanhas, habilidades, medições e importação JSON.
+- `docs/index.html`: oficina pública de edição, validação básica e prompt para ChatGPT.
+- `docs/schema.json`: esquema das tabelas e sementes de catálogo; sem dados reais.
+- `tests/engine.test.js`: teste simulado do motor, sem acesso ao Google.
+- `.github/workflows/pages.yml`: publicação exclusiva de docs.
+
+## Instalação no projeto Apps Script existente
+
+1. Clone este repositório: `git clone https://github.com/pedromaintenance/avatar-upgrade.git`.
+2. Na pasta raiz, crie **localmente** o arquivo `.clasp.json` contendo `{"scriptId":"ID_DO_SEU_SCRIPT","rootDir":"apps-script"}`. O ID está em Configurações do projeto.
+3. Com clasp autenticado na conta pessoal e a Apps Script API habilitada em https://script.google.com/home/usersettings, execute `clasp push`. Confirme que o projeto é o AvatarUpgrade antes de sobrescrever o código inicial.
+4. No editor do Apps Script, abra Configurações do projeto → Propriedades do script. Defina `SPREADSHEET_ID` com o ID da planilha privada e `ALLOWED_EMAILS` com os e-mails Google dos dois jogadores separados por vírgula. Nunca publique esses valores.
+5. Execute `initDatabase` no editor, autorize o acesso e confirme "Banco validado". O procedimento cria tabelas ausentes sem apagar registros; a base inicial já pode existir.
+6. Compartilhe a planilha **somente** com a outra pessoa autorizada como editora, após concordarem com acesso mútuo à base. Não é necessário compartilhar o projeto de código Apps Script.
+7. Implantar → Nova implantação → Aplicativo da Web → Executar como **usuário que acessa** → acesso **qualquer pessoa com conta Google**, nunca anônimo. A allowlist no servidor restringe as operações aos dois e-mails. Se a conta não expuser e-mail, o sistema nega acesso.
+8. Abra o link /exec, autorize como cada conta e crie os personagens. Para atualizações, faça `git pull`, `clasp push`, gerencie implantação e publique nova versão.
+
+**Privacidade:** os registros de cada jogador são separados na interface e nas chamadas do servidor, mas quem tem acesso de edição à planilha pode ver e alterar todos os dados diretamente. Não use a base como prontuário médico; não crie links públicos ou coloque informações pessoais no GitHub, nem no Pages. Pressão e peso são medições, não diagnóstico, avaliação ou prescrição. Metas são inseridas pelo jogador, sem sugestão automática.
+
+## Regras v0.1
+
+XP geral fixo de 100 ao concluir todas as tarefas de uma instância. Cada efeito por tarefa: 20 × dificuldade (MF 0,25; F 0,5; M 1; D 1,5; MD 2). O atributo principal é sugerido aos subitens e pode ser alterado; cada tarefa exige pelo menos um atributo. Um novo subitem recebe o atributo selecionado no cabeçalho. Configurações XP em Config. Cada 100 XP = 1 nível adicional, partindo de 1. Habilidades têm ramo pai, sem transferência automática de XP.
+
+Missões e campanhas são modelos privados por conta. Ao iniciar, uma instância recebe snapshot da definição. Campanhas fechadas desbloqueiam a próxima missão em ordem. Abertas criam novo ciclo na próxima atualização do app após a conclusão de todas as missões, com intervalo em dias desde a conclusão do ciclo. Arquivar uma campanha interrompe a criação de ciclos futuros; instâncias existentes persistem. Campanhas não concedem XP geral extra além das missões. Registros concluídos são idempotentes por tarefa + instância; medições e séries são registradas com horário ISO e contexto. Idade é derivada da data de nascimento. Peso-alvo é uma meta pessoal, não um valor calculado pelo sistema.
+
+A aplicação usa dados relacionais de catálogo e snapshots JSON para tarefas/efeitos e eventos compostos. Isso preserva definições e recompensa histórica. A aba Eventos é fonte da experiência, sem edição manual recomendada. O limite do protótipo é 45 mil caracteres por registro composto.
+
+## Desenvolvimento
+
+No GitHub Settings → Pages selecione **GitHub Actions**. O fluxo publica apenas docs/. O site esperado (após implantação bem-sucedida) é https://pedromaintenance.github.io/avatar-upgrade/.
+Valide o motor localmente: `node tests/engine.test.js`. O teste simula os serviços Google; não substitui a homologação em dois logins reais.
+
+## Arte
+
+Game-icons.net é a biblioteca indicada para uma futura curadoria de itens. Consulte https://github.com/game-icons/icons/blob/master/license.txt e credite os autores dos ícones incluídos. Nesta versão são usados emojis, sem dependência de arquivos externos.
+
+## Roadmap
+
+Inventário de conquistas, metas de longo prazo, gráficos históricos e filtros por atividade, árvore visual com ramificações, importação em lote, cancelamento de instâncias, biblioteca compartilhável de modelos, exportação pessoal e evolução de nível configurável. O protótipo não possui testes de OAuth ou navegador Apps Script real até a implantação.
