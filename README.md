@@ -1,4 +1,4 @@
-# AvatarUpgrade · v0.3
+# AvatarUpgrade · v0.4
 
 RPG cooperativo de desenvolvimento pessoal. Google Sheets é o banco privado; Apps Script é o jogo; GitHub Pages é a oficina pública de criação de conteúdo.
 
@@ -62,3 +62,12 @@ A prévia muda imediatamente; é possível gerar uma combinação aleatória ou 
 O desenho é local, sem APIs de imagem ou recursos de terceiros. As opções são independentes de gênero. A aparência do aplicativo (10 paletas × 2 modos) continua independente das cores do personagem.
 
 Testes: `node tests/engine.test.js`, `node tests/appearance.test.js`, `node tests/avatar.test.js`.
+
+## v0.4 — Missões com aulas, crônica cooperativa e mentores
+
+- Importar → Biblioteca inicial: 10 missões e 32 tarefas pessoais opcionais, com importação idempotente por personagem. Catálogo público e genérico em [docs/starter-missions.json](docs/starter-missions.json). Não há valores reais de saúde ou dados pessoais.
+- Para criar uma aula, cada tarefa aceita `instruction`, `domain` (physical, magic, study, care), `shareTitle` e `materials` (até 8 itens, types text, youtube, link, image, diagram). O YouTube usa ID verificado de 11 caracteres e iframe do domínio youtube-nocookie, carregado após clique. Imagens HTTPS também são carregadas após clique. Não se executa HTML arbitrário. Toda aula permanece no snapshot quando a missão inicia. Desafios não compartilham notas, mídia, medições ou referências privadas.
+- O modo físico exige confirmação de adequação antes de registrar o subitem; isso não equivale a liberação médica. Suspeita de hipertensão requer avaliação antes de intensificar exercícios; as missões de cuidado e estudo são alternativas sem esforço físico. Não existe meta de emagrecimento ou prêmio por valor de pressão/peso.
+- Pausar sessão registra a tentativa sem eliminar XP já recebido, sem completar ou reiniciar a missão. Mentores originais reagem à conclusão ou pausa voluntária de treino físico/mágico; sem humilhação, sem penalidade, sem incentivo a ultrapassar limites médicos. Os nomes e retratos são personagens originais.
+- Companhia agora agrega eventos de início, conclusão de subitens/missões, pausas e criação/edição de registros, ordenados com as interações. Os títulos só aparecem se a missão explicitamente habilitou o compartilhamento; não há valores de medições, nomes de metas ou notas clínicas. Resumos do dia, semana corrente (segunda-feira) e mês corrente são recalculados ao abrir/atualizar a aba. Não há ainda cron agendado.
+- A planilha mantém o esquema existente. Eventos adicionais usam tipos activity e attempt, sem XP. Preserve o histórico ao publicar; não é necessário recriar abas.

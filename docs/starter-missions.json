@@ -1,0 +1,892 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "cuidar-guerreiro",
+      "titulo": "Cuidar do Guerreiro",
+      "atributo": "CON",
+      "descricao": "Prioridade para quem está com pressão elevada: monitorar, registrar e procurar avaliação. Não é uma missão de treino nem um diagnóstico.",
+      "tasks": [
+        {
+          "title": "Preparar a aferição",
+          "instruction": "Use um aparelho de braço validado, manguito adequado, sem exercício, cafeína ou cigarro nos 30 minutos anteriores. Repouse sentado cinco minutos, pés apoiados e braço na altura do coração.",
+          "domain": "care",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Como medir a pressão em casa — AHA",
+              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Primeira aferição",
+          "instruction": "Meça em repouso. Anote sistólica e diastólica na ficha privada.",
+          "domain": "care",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [
+            "bp"
+          ],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Segunda aferição",
+          "instruction": "Aguarde pelo menos um minuto, repita e registre. Se valores muito elevados persistirem, contate o serviço de saúde. Com dor no peito, falta de ar ou sintomas neurológicos súbitos, emergência (192).",
+          "domain": "care",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [
+            "bp"
+          ],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Organizar avaliação profissional",
+          "instruction": "Separe os registros para conversar com um profissional. Até ser avaliado, não comece atividades intensas ou com impacto.",
+          "domain": "care",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ]
+    },
+    {
+      "id": "mobilidade",
+      "titulo": "Despertar das Articulações",
+      "atributo": "DES",
+      "descricao": "Atividade opcional para adultos sem restrições, já liberados para esse esforço. Se houver suspeita de hipertensão, sintomas ou outra condição não avaliada, adie o treino e procure avaliação. Pare se sentir mal; respire normalmente, sem prender o ar. O objetivo é aprender, não exaurir. Movimentos leves e confortáveis; não force amplitudes.",
+      "tasks": [
+        {
+          "title": "Ombros e braços",
+          "instruction": "Em pé ou sentado, movimente os ombros lentamente para frente e para trás, sem dor.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Mobilidade de ombros",
+              "diagram": "shoulders"
+            },
+            {
+              "type": "link",
+              "title": "Força e flexibilidade — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Alongamento de panturrilhas",
+          "instruction": "Com apoio estável, faça alongamento suave de uma perna por vez, sem insistir se houver desconforto.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Alongamento com apoio",
+              "diagram": "calf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Mobilidade de quadril e tornozelos",
+          "instruction": "Sentado ou com apoio, faça movimentos confortáveis de tornozelos e quadril, sem movimentos bruscos.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Retorno à calma",
+          "instruction": "Descanse e registre como se sentiu. Parar antecipadamente também é uma decisão válida.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "forca-base",
+      "titulo": "Fundamentos de Força",
+      "atributo": "FOR",
+      "descricao": "Atividade opcional para adultos sem restrições, já liberados para esse esforço. Se houver suspeita de hipertensão, sintomas ou outra condição não avaliada, adie o treino e procure avaliação. Pare se sentir mal; respire normalmente, sem prender o ar. O objetivo é aprender, não exaurir. Treino introdutório; escolha variações confortáveis e não treine até a falha.",
+      "tasks": [
+        {
+          "title": "Aquecimento gradual",
+          "instruction": "Movimente-se de maneira confortável antes de começar.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Atividade física e pressão — AHA",
+              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Agachamento assistido",
+          "instruction": "Use uma cadeira firme para a variante sentar e levantar. Faça poucas repetições confortáveis; descanse e pare se necessário.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Sentar e levantar",
+              "diagram": "squat"
+            },
+            {
+              "type": "link",
+              "title": "Exercícios de força — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "FOR",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "musculacao",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Flexão na parede",
+          "instruction": "Mãos na parede, pés estáveis; flexione e estenda os braços lentamente, mantendo respiração regular.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Flexão na parede",
+              "diagram": "wall_push"
+            },
+            {
+              "type": "link",
+              "title": "Exercícios de força — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "FOR",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "musculacao",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Alongamento suave",
+          "instruction": "Relaxe e alongue o peitoral e as pernas dentro de amplitude confortável.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "core-base",
+      "titulo": "Centro de Equilíbrio",
+      "atributo": "FOR",
+      "descricao": "Atividade opcional para adultos sem restrições, já liberados para esse esforço. Se houver suspeita de hipertensão, sintomas ou outra condição não avaliada, adie o treino e procure avaliação. Pare se sentir mal; respire normalmente, sem prender o ar. O objetivo é aprender, não exaurir. Introdução à estabilidade do tronco, sem prender a respiração.",
+      "tasks": [
+        {
+          "title": "Aprender o papel do abdômen",
+          "instruction": "Leia sobre força, flexibilidade e estabilidade. Abdominais fortalecem musculatura, mas não são um método de redução localizada de gordura.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Força e flexibilidade — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Abdominal adaptado",
+          "instruction": "Somente se liberado e confortável: deitado, joelhos dobrados, eleve levemente a cabeça e os ombros. Evite puxar a cabeça ou prender o ar. Pare quando quiser.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Abdominal de amplitude curta",
+              "diagram": "crunch"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "FOR",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "musculacao",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Movimento de quadril suave",
+          "instruction": "Em posição confortável, movimente suavemente a pelve sem sustentar o esforço.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "cardio-base",
+      "titulo": "Ritmo dos Viajantes",
+      "atributo": "CON",
+      "descricao": "Atividade opcional para adultos sem restrições, já liberados para esse esforço. Se houver suspeita de hipertensão, sintomas ou outra condição não avaliada, adie o treino e procure avaliação. Pare se sentir mal; respire normalmente, sem prender o ar. O objetivo é aprender, não exaurir. Caminhada e coordenação; saltos são opcionais e reservados a quem já está liberado para impacto.",
+      "tasks": [
+        {
+          "title": "Caminhar em ritmo confortável",
+          "instruction": "Escolha um local plano e uma duração que já seja confortável, sem meta de velocidade.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de atividade física — Ministério da Saúde",
+              "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Polichinelo sem salto",
+          "instruction": "Se liberado, alterne passos laterais e braços em amplitude confortável. Não há obrigação de saltar.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Polichinelo de baixo impacto",
+              "diagram": "step_jack"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Pulos e progressão do impacto",
+          "instruction": "Estude o movimento. Prática com saltos apenas depois de liberação profissional e adaptação prévia; se não for adequada, faça a alternativa sem salto ou pause.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de atividade física",
+              "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Desacelerar",
+          "instruction": "Reduza o ritmo progressivamente e descanse.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "alimentos",
+      "titulo": "Alquimia dos Alimentos I",
+      "atributo": "INT",
+      "descricao": "Mini curso: compreender os alimentos sem dietas restritivas nem metas de peso.",
+      "tasks": [
+        {
+          "title": "Conhecer o Guia Alimentar",
+          "instruction": "Leia a seção sobre escolhas alimentares. Escreva três aprendizados úteis para a sua rotina.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar para a População Brasileira — Ministério da Saúde",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Identificar grupos de processamento",
+          "instruction": "Assista ao vídeo da Secretaria de Atenção Primária e diferencie alimentos in natura, processados e ultraprocessados.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "youtube",
+              "title": "Alimentos ultraprocessados — Ministério da Saúde",
+              "videoId": "36F0fwY3VCk"
+            },
+            {
+              "type": "link",
+              "title": "Guia Alimentar",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Montar uma ideia de refeição",
+          "instruction": "Imagine uma refeição variada, culturalmente familiar, acessível e saborosa; sem contar calorias ou compensar refeições.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "culinaria",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "rotulos",
+      "titulo": "Alquimia dos Alimentos II — Rótulos",
+      "atributo": "INT",
+      "descricao": "Aprender rotulagem e fazer escolhas informadas sem demonizar alimentos.",
+      "tasks": [
+        {
+          "title": "Comparar rótulos",
+          "instruction": "Escolha dois produtos da mesma categoria e observe ingredientes, porções e informação de sódio por 100 g ou 100 ml.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Orientações nutricionais — Ministério da Saúde",
+              "url": "https://www.gov.br/saude/pt-br/composicao/saps/ecv/publicacoes/orientacao-nutricional-para-controle-e-prevencao-da-hipertensao-arterial-sistemica"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Planejar uma compra",
+          "instruction": "Liste ingredientes acessíveis para preparar uma refeição em casa. Não é uma dieta ou prescrição.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "organizacao",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "educacao-fisica",
+      "titulo": "Academia dos Heróis I — Teoria do Treino",
+      "atributo": "INT",
+      "descricao": "Mini curso de educação física: capacidades físicas, progressão e recuperação.",
+      "tasks": [
+        {
+          "title": "Atividade física versus exercício",
+          "instruction": "Leia a introdução do guia e explique a diferença com exemplos do seu cotidiano.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física — Ministério da Saúde",
+              "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Força, resistência e mobilidade",
+          "instruction": "Compare as três capacidades e escreva um exemplo de cada; não é necessário executar.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Força e flexibilidade — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Progressão e segurança",
+          "instruction": "Explique por que começar no nível adequado, recuperar-se, respirar durante os movimentos e aumentar gradualmente importa.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "AHA — atividade física e pressão",
+              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "leitura",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    },
+    {
+      "id": "descanso",
+      "titulo": "A Taverna — Recuperação",
+      "atributo": "CON",
+      "descricao": "Cuidar do descanso e organizar uma rotina sustentável.",
+      "tasks": [
+        {
+          "title": "Planejar o descanso",
+          "instruction": "Organize um horário realista para dormir e respeite o cansaço. Não compense descanso com treino extra.",
+          "domain": "care",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Revisar os próximos passos",
+          "instruction": "Identifique um hábito que ficou fácil e outro que pode ser adaptado; não transforme dias de repouso em falhas.",
+          "domain": "care",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ]
+    },
+    {
+      "id": "magia-diario",
+      "titulo": "Primeira página do Grimório",
+      "atributo": "SAB",
+      "descricao": "Prática simbólica e reflexiva, sem alegações sobrenaturais ou obrigação de esforço.",
+      "tasks": [
+        {
+          "title": "Intenção do dia",
+          "instruction": "Escreva uma intenção realizável e os meios concretos de agir sobre ela.",
+          "domain": "magic",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "magia-do-caos",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Observação consciente",
+          "instruction": "Faça uma breve pausa tranquila, anotando pensamentos e percepções. Pare se não se sentir confortável.",
+          "domain": "magic",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "meditacao",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        },
+        {
+          "title": "Revisão crítica",
+          "instruction": "Anote o que aconteceu e se a prática ajudou a orientar suas ações.",
+          "domain": "magic",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "SAB",
+              "difficulty": "MF"
+            },
+            {
+              "type": "skill",
+              "id": "magia-do-caos",
+              "difficulty": "MF"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": true
+        }
+      ]
+    }
+  ]
+}
