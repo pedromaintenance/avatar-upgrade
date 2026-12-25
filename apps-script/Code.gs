@@ -942,9 +942,9 @@ function stateFor_(c){let events=eventRows_(c);let instances=table_('Instancias'
 for(let r of instances){let a=r.snapshot.campaign;if(!a||a.type!=='open'||r.ordem!==0||!by_('Campanhas',a.id)?.ativo)continue;let last=instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo);if(last.length!==a.batch.length||!last.every(x=>done.has(x.id)))continue;let end=events.filter(e=>last.some(x=>x.id===e.instancia_id)&&e.payload.missionDone).map(e=>e.data_hora).sort().pop();let due=new Date(new Date(end).getTime()+a.interval*86400000).toISOString();a.batch.forEach((m,i)=>instance_(a.group+':'+(r.ciclo+1)+':'+i,c,m.id,a,i,r.ciclo+1,due,{...m.snapshot,campaign:a}));}
 instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));return {events,instances,done};}
 function measurementValues_(ids,values,scope){let catalog=table_('Caracteristicas');return ids.map(id=>{let m=catalog.find(x=>x.id===id);if(!m)throw new Error('Medição não localizada.');let v=values?.[id];if(m.tipo==='pressure'){v={systolic:num_(v?.systolic,1,500),diastolic:num_(v?.diastolic,1,500)};}else if(m.tipo==='number')v=num_(v,0,1e9);else if(m.tipo==='date'){v=str_(v,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw new Error('Data inválida.');}else v=str_(v,500);return {id,value:v,unit:m.unidade,scope,at:now_()};});}
-function complete(instanceId,taskId,input){let email=auth_();return lock_(()=>{let c=requireChar_(email),s=stateFor_(c),r=s.instances.find(x=>x.id===instanceId);if(!r)throw new Error('Instância inválida.');let a=r.snapshot.campaign;if(new Date(r.disponivel_em)>new Date())throw new Error('Missão agendada.');if(a?.type==='closed'&&s.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.ordem<r.ordem&&!s.done.has(x.id)))throw new Error('Conclua a missão anterior.');let t=r.snapshot.tasks.find(x=>x.id===taskId);if(!t)throw new Error('Tarefa inválida.');if(t.domain==='physical'&&input.confirmPhysical!==true)throw new Error('Confirme que a atividade é adequada à sua condição ou pause a missão.');if(s.events.some(e=>e.instancia_id===r.id&&e.alvo_id===t.id&&e.tipo==='task'))return 'Já registrada';let prior=s.events.filter(e=>e.instancia_id===r.id&&e.tipo==='task');let missionDone=prior.length+1===r.snapshot.tasks.length;let campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));let conf=config_();let xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));let measures=measurementValues_(t.measurements,input.taskMeasurements,'task');if(missionDone)measures.push(...measurementValues_(r.snapshot.measurements,input.missionMeasurements,'mission'));if(campaignDone)measures.push(...measurementValues_(a.measurements,input.campaignMeasurements,'campaign'));let sets=[];if(t.sets){if(!Array.isArray(input.sets)||input.sets.length!==t.sets)throw new Error('Registre todas as séries.');sets=input.sets.map(x=>({reps:Math.floor(num_(x.reps,0,10000)),load:x.load===''?null:num_(x.load,0,100000)}));}write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title,mentor:missionDone?mentorFor_(r.snapshot,true):null})});return 'XP registrado';});}
+function complete(instanceId,taskId,input){let email=auth_();return lock_(()=>{let c=requireChar_(email),s=stateFor_(c),r=s.instances.find(x=>x.id===instanceId);if(!r)throw new Error('Instância inválida.');let a=r.snapshot.campaign;if(new Date(r.disponivel_em)>new Date())throw new Error('Missão agendada.');if(a?.type==='closed'&&s.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.ordem<r.ordem&&!s.done.has(x.id)))throw new Error('Conclua a missão anterior.');let t=r.snapshot.tasks.find(x=>x.id===taskId);if(!t)throw new Error('Tarefa inválida.');if(t.domain==='physical'&&input.confirmPhysical!==true)throw new Error('Confirme que a atividade é adequada à sua condição ou pause a missão.');if(s.events.some(e=>e.instancia_id===r.id&&e.alvo_id===t.id&&e.tipo==='task'))return 'Já registrada';let prior=s.events.filter(e=>e.instancia_id===r.id&&e.tipo==='task');let missionDone=prior.length+1===r.snapshot.tasks.length;let campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));let conf=config_();let xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));let measures=measurementValues_(t.measurements,input.taskMeasurements,'task');if(missionDone)measures.push(...measurementValues_(r.snapshot.measurements,input.missionMeasurements,'mission'));if(campaignDone)measures.push(...measurementValues_(a.measurements,input.campaignMeasurements,'campaign'));let sets=[];if(t.sets){if(!Array.isArray(input.sets)||input.sets.length!==t.sets)throw new Error('Registre todas as séries.');sets=input.sets.map(x=>({reps:Math.floor(num_(x.reps,0,10000)),load:x.load===''?null:num_(x.load,0,100000)}));}write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title,mentor:missionDone?mentorFor_(r.snapshot,true):null})});if(missionDone)planningComplete_(c,r);return 'XP registrado';});}
 function measure(id,value){let e=auth_();return lock_(()=>{let c=requireChar_(e),measures=measurementValues_([id],{[id]:value},'manual');write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:'',tipo:'measurement',alvo_id:id,data_hora:now_(),payload_json:JSON.stringify({measures})});return true;});}
-function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set()};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_(),starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
+function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set()};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_(),starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
 
 function socialSheet_(){
   const ss=db_(),name='Interacoes',headers=SEED[name][0];
@@ -1079,4 +1079,141 @@ function sharedActivity_(permitted){
  }
  // Keep every event needed for the calendar month/week plus the most recent feed entries.
  out.sort((a,b)=>String(b.created).localeCompare(String(a.created)));let cutoff=Date.now()-35*86400000;return out.filter((x,i)=>i<120||Date.parse(x.created)>=cutoff);
+}
+
+
+// v0.6 — appointments are separate from XP and campaign unlocks.
+SEED.Agendamentos=[['id','personagem_id','instancia_id','inicio','fim','agenda','popup','email_min','status','event_id','sync','mail_key','mail_status','atualizado_em']];
+const PLAN_TZ='America/Sao_Paulo';
+const PLAN_HANDLER='planningTick_';
+const PLAN_URL='https://pedromaintenance.github.io/avatar-upgrade/app/';
+function planningSheet_(){
+ const ss=db_(),h=SEED.Agendamentos[0];let sh=ss.getSheetByName('Agendamentos');
+ if(!sh)sh=ss.insertSheet('Agendamentos');
+ if(!sh.getLastRow()){sh.getRange(1,1,1,h.length).setValues([h]);sh.setFrozenRows(1);sh.getRange(1,1,1,h.length).setFontWeight('bold').setBackground('#e7e9ed');}
+ else if(sh.getRange(1,1,1,h.length).getValues()[0].join('|')!==h.join('|'))throw Error('Cabeçalhos incompatíveis: Agendamentos');
+ return sh;
+}
+function planRows_(c){planningSheet_();return table_('Agendamentos').filter(r=>r.personagem_id===c.id);}
+function planMinute_(v){if(v===''||v===null||v===undefined)return '';let n=Number(v);if(!Number.isInteger(n)||n<0||n>40320)throw Error('Antecedência: 0 a 40320 minutos (28 dias).');return n;}
+function planDate_(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\.000Z$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw Error('Data/hora inválida.');return v;}
+function planPrefs_(){let p=PropertiesService.getUserProperties();return {emailEnabled:p.getProperty('plan_email_enabled')==='1'};}
+function planningState_(c,st){return {rows:planRows_(c).map(p=>{let r=st.instances.find(x=>x.id===p.instancia_id);return {...p,title:r?.snapshot.title||'Missão indisponível',attribute:r?.snapshot.attribute||'',complete:st.done.has(p.instancia_id)};}),...planPrefs_()};}
+function planCalendar_(){
+ const p=PropertiesService.getUserProperties();let id=p.getProperty('plan_calendar_id');
+ if(!id){let cal=Calendar.Calendars.insert({summary:'AvatarUpgrade',timeZone:PLAN_TZ,description:'Compromissos pessoais do AvatarUpgrade'});id=cal.id;p.setProperty('plan_calendar_id',id);}
+ return id;
+}
+function planMissing_(e){return /(?:\b404\b|\b410\b|not found|gone|resource has been deleted)/i.test(String(e?.message||e));}
+function planUpdate_(r,patch){Object.assign(r,patch,{atualizado_em:now_()});write_('Agendamentos',r,r._row?r:undefined);SpreadsheetApp.flush();}
+function planEventId_(){return 'a'+id_().replace(/-/g,'').toLowerCase();}
+function planEventPayload_(p,inst,done){return {summary:(done?'✓ ':'')+inst.snapshot.title,description:'Missão do AvatarUpgrade. Abra o app: '+PLAN_URL,start:{dateTime:p.inicio,timeZone:PLAN_TZ},end:{dateTime:p.fim,timeZone:PLAN_TZ},visibility:'private',reminders:{useDefault:false,overrides:done||p.popup===''?[]:[{method:'popup',minutes:Number(p.popup)}]},extendedProperties:{private:{avatarPlan:p.id}}};}
+// Persist ID before insert; retry an interrupted insert against the same ID.
+// Patches/deletes only touch events carrying our appointment marker.
+function syncPlan_(p,inst,done){
+ if(!p.agenda&&!p.event_id){if(p.sync!=='off')planUpdate_(p,{sync:'off'});return;}
+ try{
+  let cal=planCalendar_(),event=null;
+  if(p.event_id){try{event=Calendar.Events.get(cal,p.event_id);}catch(e){if(!planMissing_(e))throw e;}}
+  if(event&&event.status!=='cancelled'&&event.extendedProperties?.private?.avatarPlan!==p.id)throw Error('Evento não pertence ao agendamento.');
+  if(!p.agenda||p.status==='cancelled'){
+   if(event&&event.status!=='cancelled'){try{Calendar.Events.remove(cal,p.event_id);}catch(e){if(!planMissing_(e))throw e;}}
+   planUpdate_(p,{event_id:'',sync:'off'});return;
+  }
+  if(!inst)throw Error('Missão não localizada.');
+  const payload=planEventPayload_(p,inst,done);
+  if(event&&event.status!=='cancelled')Calendar.Events.patch(payload,cal,p.event_id);
+  else{
+   if(!p.event_id||event?.status==='cancelled')planUpdate_(p,{event_id:planEventId_(),sync:'pending'});
+   Calendar.Events.insert({...payload,id:p.event_id},cal);
+  }
+  planUpdate_(p,{sync:done?'complete':'ok'});
+ }catch(e){planUpdate_(p,{sync:'error'});console.warn('AvatarUpgrade: sincronização pendente.');}
+}
+function planMailKey_(p){return p.inicio+'|'+p.email_min;}
+function savePlanning(input){
+ const email=auth_();return lock_(()=>{
+  const c=requireChar_(email),st=stateFor_(c),rows=planRows_(c);
+  const id=String(input.id||'');if(!/^p[a-z0-9-]{12,80}$/.test(id))throw Error('Identificador de agendamento inválido.');
+  let old=rows.find(r=>r.id===id);if(!old&&by_('Agendamentos',id))throw Error('Agendamento indisponível.');
+  if(old?.status==='cancelled')throw Error('Agendamento cancelado. Crie outro.');
+  const inicio=planDate_(input.inicio),fim=planDate_(input.fim);
+  if(Date.parse(fim)<=Date.parse(inicio)||Date.parse(fim)-Date.parse(inicio)>1440*60000)throw Error('Duração: de 1 minuto até 24 horas.');
+  const email_min=planMinute_(input.email_min),agenda=input.agenda===true,popup=planMinute_(input.popup);
+  if(agenda&&popup!==''&&popup<0)throw Error('Lembrete inválido.');
+  let instanceId=old?.instancia_id||String(input.instanceId||'');
+  let inst=st.instances.find(r=>r.id===instanceId);
+  if(old&&!inst)throw Error('Missão indisponível.');
+  if(!old&&!inst&&input.missionId){
+   const m=owned_('Missoes',String(input.missionId),email);if(!m.ativo)throw Error('Missão arquivada.');
+   instanceId='plan:'+id;const existing=by_('Instancias',instanceId);if(existing&&existing.personagem_id!==c.id)throw Error('Missão indisponível.');
+   instance_(instanceId,c,m.id,null,0,1,now_(),missionSnapshot_(m));inst={id:instanceId,snapshot:missionSnapshot_(m)};
+  }
+  if(!inst||st.done.has(instanceId))throw Error('Selecione uma missão pendente.');
+  if(rows.some(r=>r.id!==id&&r.status!=='cancelled'&&r.instancia_id===instanceId))throw Error('Esta missão já tem agendamento. Edite o existente.');
+  if(inst.disponivel_em&&Date.parse(inicio)<Date.parse(inst.disponivel_em)&&Date.parse(inst.disponivel_em)>Date.now())throw Error('Escolha um horário após a disponibilidade da missão.');
+  const p={...old,id,personagem_id:c.id,instancia_id:instanceId,inicio,fim,agenda,popup,email_min,status:'active',event_id:old?.event_id||'',sync:old?.sync||'off',mail_key:old?.mail_key||'',mail_status:old?.mail_status||'',atualizado_em:now_()};
+  if(planMailKey_(p)!==planMailKey_(old||{})){p.mail_key='';p.mail_status='';}
+  const changed=!old||['inicio','fim','agenda','popup'].some(k=>p[k]!==old[k]);
+  if(changed&&(p.agenda||p.event_id))p.sync='pending';
+  write_('Agendamentos',p,old);SpreadsheetApp.flush();p._row=old?old._row:by_('Agendamentos',id)._row;
+  if(['pending','error'].includes(p.sync))syncPlan_(p,inst,false);
+  return {id,sync:p.sync};
+ });
+}
+function cancelPlanning(id){
+ const email=auth_();return lock_(()=>{let c=requireChar_(email),p=planRows_(c).find(x=>x.id===id);if(!p)throw Error('Agendamento indisponível.');
+  planUpdate_(p,{status:'cancelled',agenda:false,sync:p.event_id?'pending':'off'});
+  if(p.event_id)syncPlan_(p,null,false);return {sync:p.sync};
+ });
+}
+function retryPlanning(){
+ const email=auth_();return lock_(()=>{let c=requireChar_(email),st=stateFor_(c),rows=planRows_(c);for(let p of rows){let done=st.done.has(p.instancia_id);if(['pending','error'].includes(p.sync)||(p.agenda&&done&&p.sync!=='complete'))syncPlan_(p,st.instances.find(x=>x.id===p.instancia_id),done);}return true;});
+}
+function planningComplete_(c,inst){
+ // XP already committed; external failures must not roll it back.
+ try{for(let p of planRows_(c).filter(x=>x.instancia_id===inst.id&&x.status==='active'&&x.agenda)){planUpdate_(p,{sync:'pending'});syncPlan_(p,inst,true);}}catch(e){console.warn('AvatarUpgrade: atualização da agenda pendente.');}
+}
+function setPlanningEmail(enabled){
+ const email=auth_();return lock_(()=>{requireChar_(email);
+ const p=PropertiesService.getUserProperties(),triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()===PLAN_HANDLER);
+ if(enabled===true){if(!triggers.length)ScriptApp.newTrigger(PLAN_HANDLER).timeBased().everyMinutes(5).create();triggers.slice(1).forEach(t=>ScriptApp.deleteTrigger(t));p.setProperty('plan_email_enabled','1');}
+ else{p.setProperty('plan_email_enabled','0');triggers.forEach(t=>ScriptApp.deleteTrigger(t));}
+ return planPrefs_();
+ });
+}
+function planEsc_(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function planEmail_(p,inst,email,events){
+ const snap=inst.snapshot,title=String(snap.title).replace(/[\r\n]+/g,' ').slice(0,160),when=Utilities.formatDate(new Date(p.inicio),PLAN_TZ,'dd/MM HH:mm'),duration=Math.round((Date.parse(p.fim)-Date.parse(p.inicio))/60000);
+ const done=new Set(events.filter(e=>e.instancia_id===inst.id&&e.tipo==='task').map(e=>e.alvo_id)),pending=snap.tasks.filter(t=>!done.has(t.id)),first=title+' — '+when+' ('+duration+' min).';
+ const subject=title+' · '+when;
+ const body=first+'\n\nAvatarUpgrade | Missão agendada\nAtributo: '+snap.attribute+'\n'+pending.length+' tarefa(s) pendente(s)\n'+pending.map(t=>'• '+t.title).join('\n')+'\n\nAbrir, reagendar ou pausar: '+PLAN_URL;
+ const htmlBody='<div style="font:15px Arial,sans-serif;color:#222;max-width:560px;margin:auto"><p style="font-size:17px;font-weight:bold">'+planEsc_(first)+'</p><div style="background:#202b37;color:#f7df9a;padding:18px;border-radius:12px"><small>AVATARUPGRADE · MISSÃO AGENDADA</small><h2>'+planEsc_(title)+'</h2><p>'+planEsc_(when)+' · '+duration+' min · '+planEsc_(snap.attribute)+'</p></div><h3>'+pending.length+' tarefa(s) pendente(s)</h3><ul>'+pending.map(t=>'<li>'+planEsc_(t.title)+'</li>').join('')+'</ul><p><a style="background:#293b51;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block" href="'+PLAN_URL+'">Abrir AvatarUpgrade</a></p><p style="color:#666">Se necessário, reagende ou pause a missão. O progresso permanece seu.</p></div>';
+ return {to:email,subject,body,htmlBody,name:'AvatarUpgrade'};
+}
+function planEligible_(p,inst,st,now){
+ if(!inst||p.status!=='active'||p.email_min===''||st.done.has(inst.id)||p.mail_key===planMailKey_(p))return false;
+ let start=Date.parse(p.inicio),due=start-Number(p.email_min)*60000;
+ if(now<due||now>=Date.parse(p.fim)||now-due>15*60000)return false;
+ let a=inst.snapshot.campaign;
+ if(a?.type==='closed'&&st.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===inst.ciclo&&x.ordem<inst.ordem&&!st.done.has(x.id)))return false;
+ return true;
+}
+function planningTick_(){
+ // Installable triggers run as their creator; never accept a recipient from the client.
+ let email=Session.getEffectiveUser().getEmail().toLowerCase(),allow=(PropertiesService.getScriptProperties().getProperty('ALLOWED_EMAILS')||'').toLowerCase().split(',').map(x=>x.trim());
+ if(!email||!allow.includes(email)||!planPrefs_().emailEnabled)return;
+ return lock_(()=>{let c=char_(email);if(!c)return;let rows=planRows_(c),now=Date.now();
+ const relevant=rows.filter(p=>['pending','error'].includes(p.sync)||(p.status==='active'&&p.email_min!==''&&p.mail_key!==planMailKey_(p)&&now>=Date.parse(p.inicio)-Number(p.email_min)*60000&&now<Date.parse(p.fim)&&now-(Date.parse(p.inicio)-Number(p.email_min)*60000)<=15*60000));
+ if(!relevant.length)return;
+ const events=eventRows_(c),st={events,done:new Set(events.filter(e=>e.payload.missionDone).map(e=>e.instancia_id)),instances:table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}))};
+ let quota=MailApp.getRemainingDailyQuota();rows=relevant;
+ for(let p of rows){let inst=st.instances.find(x=>x.id===p.instancia_id),done=st.done.has(p.instancia_id);
+  if(['pending','error'].includes(p.sync)||(p.agenda&&done&&p.sync!=='complete'))syncPlan_(p,inst,done);
+  if(quota<=0||!planEligible_(p,inst,st,now))continue;
+  // Claim before the external send. Ambiguous failures are not retried automatically.
+  planUpdate_(p,{mail_key:planMailKey_(p),mail_status:'sending'});quota--;
+  try{MailApp.sendEmail(planEmail_(p,inst,email,st.events));planUpdate_(p,{mail_status:'sent'});}catch(e){planUpdate_(p,{mail_status:'error'});}
+ }
+ });
 }

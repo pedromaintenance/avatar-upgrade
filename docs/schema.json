@@ -910,6 +910,24 @@
         "respondido_em",
         "instancia_id"
       ]
+    ],
+    "Agendamentos": [
+      [
+        "id",
+        "personagem_id",
+        "instancia_id",
+        "inicio",
+        "fim",
+        "agenda",
+        "popup",
+        "email_min",
+        "status",
+        "event_id",
+        "sync",
+        "mail_key",
+        "mail_status",
+        "atualizado_em"
+      ]
     ]
   },
   "examples": {
