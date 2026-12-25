@@ -1,0 +1,17 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
+const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nsetupAppearance\(\);\nload\(\);\s*$/,'');
+let nodes=[];const context=vm.createContext({document:{addEventListener(){},querySelectorAll(){return nodes}},console});vm.runInContext(source,context);
+const run=x=>vm.runInContext(x,context);
+run("s={metrics:[{id:'bp',tipo:'pressure',nome:'Pressão arterial',unidade:'mmHg'},{id:'other',tipo:'number',nome:'Outra',unidade:'kg'}]}");
+const form=run("measurementInputs(['bp','other'],'manual')");
+for(const str of ['Medição caseira','Medição profissional','Aferidor eletrônico de pulso','Aferidor eletrônico com manguito','Aferidor manual com manguito','Selecione…'])assert(form.includes(str),str);
+nodes=[{dataset:{measure:'bp',pressure:'true'},querySelectorAll:selector=>selector==='input'?[{value:'120'},{value:'80'}]:[{value:'home'},{value:'arm_electronic'}]},{dataset:{measure:'other'},querySelectorAll:()=>[{value:'5'}]}];
+const result=JSON.parse(JSON.stringify(run("readMeasurementForm('manual')")));
+assert.deepEqual(result,{bp:{systolic:'120',diastolic:'80',setting:'home',device:'arm_electronic'},other:'5'});
+assert.match(run("pressureDetails({systolic:120,diastolic:80})"),/Tipo de aferição não informado.*Aparelho não informado/);
+assert.equal(run("formatMeasure({value:{systolic:120,diastolic:80},unit:'mmHg'})"),'120/80 mmHg');
+assert.match(run("pressureDetails({systolic:120,diastolic:80,setting:'professional',device:'arm_manual'})"),/Medição profissional.*Aferidor manual com manguito/);
+nodes[0].querySelectorAll=selector=>selector==='input'?[{value:'120'},{value:'80'}]:[{value:''},{value:'arm_electronic'}];
+assert.throws(()=>run("readMeasurementForm('manual')"),/Selecione/);
+console.log('PASS: pressure inputs, required selection, legacy display and metadata.');
