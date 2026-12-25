@@ -271,6 +271,24 @@
       "",
       "Cultivo e cuidado de plantas.",
       true
+    ],
+    [
+      "nutricao",
+      "Nutrição",
+      "Ciências",
+      "INT",
+      "autocuidado",
+      "Alimentação, composição e leitura de rótulos.",
+      true
+    ],
+    [
+      "educacao-fisica",
+      "Educação Física",
+      "Ciências",
+      "INT",
+      "autocuidado",
+      "Capacidades físicas, biomecânica e conhecimento sobre atividade física.",
+      true
     ]
   ],
   "characteristics": [
@@ -385,70 +403,78 @@
       "number",
       "privado",
       true
+    ],
+    [
+      "reps-realizadas",
+      "Repetições realizadas",
+      "reps",
+      "number",
+      "privado",
+      true
     ]
   ],
   "missions": [
     {
       "id": "s1-treino-forca",
-      "titulo": "Treino de Força",
+      "titulo": "Força — Agachamentos e Flexões",
       "atributo": "FOR",
-      "descricao": "Modelo de registro de atividade já aprovada e adequada à pessoa. Não exige carga, velocidade, duração ou esforço mínimo; não execute se houver restrição ou sintomas. Pode ser pausada, sem punição.",
+      "descricao": "Dois exercícios com o peso do corpo: pernas e empurrar. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "tasks": [
         {
-          "title": "Preparar a sessão",
-          "instruction": "Selecione a sessão de força que já faz parte de sua rotina autorizada; registre a intenção, sem elevar a intensidade por XP.",
-          "domain": "care",
-          "materials": [],
-          "effects": [
+          "title": "Agachamento assistido (sentar e levantar)",
+          "instruction": "Em cadeira firme, pés apoiados; sente e levante de forma controlada, usando apoio quando necessário. Registre as repetições efetivamente realizadas, sem buscar um máximo.",
+          "domain": "physical",
+          "materials": [
             {
-              "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
+              "type": "diagram",
+              "title": "Sentar e levantar",
+              "diagram": "squat"
             },
             {
-              "type": "skill",
-              "id": "planejamento",
-              "difficulty": "MF"
+              "type": "link",
+              "title": "Guia ilustrado de força — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
             }
           ],
-          "measurements": [],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Realizar a sessão escolhida",
-          "instruction": "Registre apenas o trabalho realizado dentro de sua rotina individual. Interrompa quando precisar; não busque falha ou recordes para pontuar.",
-          "domain": "physical",
-          "materials": [],
           "effects": [
             {
               "type": "attribute",
               "id": "FOR",
-              "difficulty": "M"
+              "difficulty": "F"
             },
             {
               "type": "skill",
               "id": "musculacao",
-              "difficulty": "M"
+              "difficulty": "F"
             }
           ],
           "measurements": [
-            "practice-time"
+            "reps-realizadas"
           ],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
         },
         {
-          "title": "Registrar o desempenho",
-          "instruction": "Anote o exercício, séries, repetições e carga efetivamente utilizados, se pertinentes.",
-          "domain": "care",
-          "materials": [],
+          "title": "Flexão na parede",
+          "instruction": "Mãos na parede à altura do peito e pés firmes. Dobre e estenda os braços, mantendo a respiração regular. Registre o número realizado, sem aumentar esforço por XP.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Flexão na parede",
+              "diagram": "wall_push"
+            },
+            {
+              "type": "link",
+              "title": "Guia ilustrado de força — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
-              "id": "INT",
+              "id": "FOR",
               "difficulty": "F"
             },
             {
@@ -457,7 +483,9 @@
               "difficulty": "F"
             }
           ],
-          "measurements": [],
+          "measurements": [
+            "reps-realizadas"
+          ],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
@@ -469,37 +497,21 @@
     },
     {
       "id": "s1-caminhada",
-      "titulo": "Passos do Viajante",
+      "titulo": "Aeróbica — Caminhada e Polichinelos",
       "atributo": "CON",
-      "descricao": "Modelo de registro de atividade já aprovada e adequada à pessoa. Não exige carga, velocidade, duração ou esforço mínimo; não execute se houver restrição ou sintomas. Pode ser pausada, sem punição.",
+      "descricao": "Caminhada e polichinelos na variante sem salto. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "tasks": [
         {
-          "title": "Escolher o percurso",
-          "instruction": "Escolha um percurso adequado à rotina já autorizada; não estabeleça uma meta de velocidade.",
-          "domain": "care",
-          "materials": [],
-          "effects": [
+          "title": "Caminhada habitual",
+          "instruction": "Caminhe em ritmo confortável, no trajeto habitual. Registre os minutos efetivamente realizados.",
+          "domain": "physical",
+          "materials": [
             {
-              "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
-            },
-            {
-              "type": "skill",
-              "id": "planejamento",
-              "difficulty": "MF"
+              "type": "link",
+              "title": "Guia de atividade física — Ministério da Saúde",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
             }
           ],
-          "measurements": [],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Registrar caminhada",
-          "instruction": "Realize sua caminhada habitual, se estiver liberado, e registre a distância percorrida.",
-          "domain": "physical",
-          "materials": [],
           "effects": [
             {
               "type": "attribute",
@@ -513,7 +525,37 @@
             }
           ],
           "measurements": [
-            "distance"
+            "duration"
+          ],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Polichinelo sem salto",
+          "instruction": "Alterne passos laterais, com os braços em amplitude confortável, mantendo um pé apoiado. Registre o tempo real, sem meta de velocidade.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Polichinelo sem salto",
+              "diagram": "step_jack"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [
+            "duration"
           ],
           "sets": 0,
           "reps": 0,
@@ -526,47 +568,31 @@
     },
     {
       "id": "s1-cardio",
-      "titulo": "Ritmo do Guerreiro",
+      "titulo": "Ritmo do Guerreiro — Polichinelos sem salto",
       "atributo": "CON",
-      "descricao": "Modelo de registro de atividade já aprovada e adequada à pessoa. Não exige carga, velocidade, duração ou esforço mínimo; não execute se houver restrição ou sintomas. Pode ser pausada, sem punição.",
+      "descricao": "Prática específica de polichinelo adaptado. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "tasks": [
         {
-          "title": "Preparar a atividade",
-          "instruction": "Selecione uma atividade aeróbica já conhecida e adequada à sua rotina.",
-          "domain": "care",
-          "materials": [],
-          "effects": [
+          "title": "Polichinelos de baixo impacto",
+          "instruction": "Alterne passos para os lados e movimentos dos braços, sem saltar. Registre os minutos reais.",
+          "domain": "physical",
+          "materials": [
             {
-              "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
-            },
-            {
-              "type": "skill",
-              "id": "planejamento",
-              "difficulty": "MF"
+              "type": "diagram",
+              "title": "Polichinelo sem salto",
+              "diagram": "step_jack"
             }
           ],
-          "measurements": [],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Registrar a atividade",
-          "instruction": "Realize somente a atividade autorizada; registre a duração efetiva, sem obrigação de aumentar intensidade.",
-          "domain": "physical",
-          "materials": [],
           "effects": [
             {
               "type": "attribute",
               "id": "CON",
-              "difficulty": "M"
+              "difficulty": "F"
             },
             {
               "type": "skill",
               "id": "aerobica",
-              "difficulty": "M"
+              "difficulty": "F"
             }
           ],
           "measurements": [
@@ -583,37 +609,26 @@
     },
     {
       "id": "s1-mobilidade-registro",
-      "titulo": "Mobilidade do Aventureiro",
+      "titulo": "Mobilidade — Alongamentos do corpo",
       "atributo": "DES",
-      "descricao": "Modelo de registro de atividade já aprovada e adequada à pessoa. Não exige carga, velocidade, duração ou esforço mínimo; não execute se houver restrição ou sintomas. Pode ser pausada, sem punição.",
+      "descricao": "Sequência de mobilidade e alongamentos específicos. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "tasks": [
         {
-          "title": "Escolher a prática",
-          "instruction": "Selecione uma prática de mobilidade já orientada para você.",
-          "domain": "care",
-          "materials": [],
-          "effects": [
+          "title": "Alongamento de ombros e peitoral",
+          "instruction": "Sentado ou em pé, mova suavemente os ombros e abra os braços em amplitude confortável.",
+          "domain": "physical",
+          "materials": [
             {
-              "type": "attribute",
-              "id": "SAB",
-              "difficulty": "MF"
+              "type": "diagram",
+              "title": "Mobilidade de ombros",
+              "diagram": "shoulders"
             },
             {
-              "type": "skill",
-              "id": "autocuidado",
-              "difficulty": "MF"
+              "type": "link",
+              "title": "Exercícios de flexibilidade ilustrados — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
             }
           ],
-          "measurements": [],
-          "sets": 0,
-          "reps": 0,
-          "shareTitle": false
-        },
-        {
-          "title": "Registrar a prática",
-          "instruction": "Pratique dentro de seus limites e registre a duração real.",
-          "domain": "physical",
-          "materials": [],
           "effects": [
             {
               "type": "attribute",
@@ -626,9 +641,68 @@
               "difficulty": "F"
             }
           ],
-          "measurements": [
-            "duration"
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Alongamento de panturrilhas",
+          "instruction": "Com apoio firme, alongue suavemente uma panturrilha de cada vez. Não force a amplitude.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Alongamento com apoio",
+              "diagram": "calf"
+            },
+            {
+              "type": "link",
+              "title": "Exercícios de flexibilidade — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
+            }
           ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Mobilidade de quadril e tornozelos",
+          "instruction": "Sentado ou apoiado, faça movimentos controlados de quadril e tornozelos, sem movimentos bruscos.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Exercícios sentados — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/sitting-exercises/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
           "sets": 0,
           "reps": 0,
           "shareTitle": false
@@ -3301,6 +3375,664 @@
       "school": "Mago",
       "measurements": [],
       "references": ""
+    },
+    {
+      "id": "core-base",
+      "titulo": "Centro de Equilíbrio — Abdominais",
+      "atributo": "FOR",
+      "descricao": "Abdominal adaptado e mobilidade de pelve. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
+      "tasks": [
+        {
+          "title": "Abdominal de amplitude curta",
+          "instruction": "Quando liberado para esta variante: deitado, joelhos dobrados, eleve levemente cabeça e ombros, sem puxar o pescoço nem prender o ar. Registre apenas as repetições realizadas.",
+          "domain": "physical",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Abdominal de amplitude curta",
+              "diagram": "crunch"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "FOR",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "musculacao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [
+            "reps-realizadas"
+          ],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Mobilidade pélvica suave",
+          "instruction": "Em posição confortável, movimente a pelve suavemente e sem sustentar esforço. Não force amplitudes.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "mobilidade",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Guerreiro",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "alimentos",
+      "titulo": "Alquimia I — Entender os alimentos",
+      "atributo": "INT",
+      "descricao": "Aprenda a classificação por processamento usando exemplos do cotidiano.",
+      "tasks": [
+        {
+          "title": "Os quatro grupos do Guia Alimentar",
+          "instruction": "Leia a seção de classificação. Distinga alimentos in natura ou minimamente processados, ingredientes culinários, processados e ultraprocessados. Classifique arroz, óleo, queijo e biscoito recheado.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar — Ministério da Saúde",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Aula em vídeo: ultraprocessados",
+          "instruction": "Assista ao vídeo. Explique o que diferencia um alimento ultraprocessado de um alimento apenas processado.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "youtube",
+              "title": "Alimentos ultraprocessados — SAPS",
+              "videoId": "36F0fwY3VCk"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Desafio prático: classificar a despensa",
+          "instruction": "Classifique cinco alimentos ou ingredientes que vocês realmente usam. Consulte o Guia para corrigir os exemplos; não precisa mudar o que vai comer hoje.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Classificação e exemplos",
+              "url": "https://linhasdecuidado.saude.gov.br/portal/obesidade-no-adulto/sou-paciente/processamento-alimentos-profissional/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Nutrição",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "rotulos",
+      "titulo": "Alquimia II — Ler rótulos e reconhecer sódio",
+      "atributo": "INT",
+      "descricao": "Aula sobre rotulagem nutricional e comparação de embalagens.",
+      "tasks": [
+        {
+          "title": "Entender a lupa da Anvisa",
+          "instruction": "Estude o significado de alto em sódio, açúcares adicionados e gordura saturada. Diferencie a lupa frontal da tabela nutricional.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Rotulagem nutricional — Anvisa",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+            },
+            {
+              "type": "youtube",
+              "title": "Novas regras de rotulagem — Anvisa",
+              "videoId": "yVa9roRKbho"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Comparar dois rótulos reais",
+          "instruction": "Pegue dois produtos da mesma categoria. Compare os valores por 100 g ou 100 ml, a lista de ingredientes e a porção; explique por que comparar porções diferentes pode confundir.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Como ler a rotulagem",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Mini simulado de rótulos",
+          "instruction": "Responda: o que significa a lupa? Qual denominador permite comparar dois produtos similares? Açúcares totais e adicionados são a mesma coisa? Confira as respostas na Anvisa.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Gabarito de consulta — Anvisa",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Nutrição",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "nutricao-composicao",
+      "titulo": "Alquimia III — Composição e variedade",
+      "atributo": "INT",
+      "descricao": "Educação alimentar sem contagem calórica nem metas de restrição.",
+      "tasks": [
+        {
+          "title": "Carboidratos, proteínas, gorduras e fibras",
+          "instruction": "Pesquise no Guia como diferentes alimentos contribuem para a alimentação. Compare arroz, feijão, peixe, frutas e verduras; explique por que a variedade importa.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar — Ministério da Saúde",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Análise de refeição amazônica",
+          "instruction": "Identifique os ingredientes de uma refeição habitual de vocês (por exemplo peixe, arroz, feijão, farinha e hortaliças). Classifique os grupos e discuta variedade, cultura e acesso.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Revisão: alimentação e rotina",
+          "instruction": "Explique por que comer não é só somar nutrientes; considere tempo, custo, companhia e cultura. Identifique uma possibilidade prática de tornar a alimentação mais variada, sem restringir porções.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia Alimentar",
+              "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_atualizada.pdf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "nutricao",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Nutrição",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "educacao-fisica",
+      "titulo": "Academia I — Capacidades físicas",
+      "atributo": "INT",
+      "descricao": "Aula objetiva de educação física, sem exigir treino.",
+      "tasks": [
+        {
+          "title": "Atividade física, exercício e sedentarismo",
+          "instruction": "Leia a introdução do Guia. Diferencie os termos e classifique caminhada para deslocamento, treino de força e tempo sentado.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física — Ministério da Saúde",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Força, resistência e mobilidade",
+          "instruction": "Associe agachamento, flexão, caminhada e alongamento às capacidades predominantes. Explique por que os exercícios não são equivalentes.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Simulado: três capacidades",
+          "instruction": "Responda sem consulta: qual capacidade é central na flexão? O que muda entre resistência aeróbica e força? Como a mobilidade se relaciona com amplitude? Revise as respostas.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Educação Física",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "educacao-biomecanica",
+      "titulo": "Academia II — Biomecânica dos exercícios",
+      "atributo": "INT",
+      "descricao": "Estudo dos movimentos já conhecidos, com diagramas. Não exige execução.",
+      "tasks": [
+        {
+          "title": "Agachamento: joelhos e quadril",
+          "instruction": "Observe o diagrama e identifique as articulações de quadril, joelho e tornozelo. Explique o que ocorre ao sentar e ao levantar.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Agachamento assistido",
+              "diagram": "squat"
+            },
+            {
+              "type": "link",
+              "title": "Exercícios de força — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Flexão: ombro e cotovelo",
+          "instruction": "Observe a flexão na parede e identifique a flexão e extensão do cotovelo; compare a posição das mãos e do tronco.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Flexão na parede",
+              "diagram": "wall_push"
+            },
+            {
+              "type": "link",
+              "title": "Guia ilustrado — NHS",
+              "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Abdominal: movimento do tronco",
+          "instruction": "Observe o diagrama e identifique a flexão do tronco. Explique a diferença entre movimentar o tronco e puxar a cabeça; o estudo não exige realizar o exercício.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Abdominal de amplitude curta",
+              "diagram": "crunch"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Educação Física",
+      "measurements": [],
+      "references": ""
+    },
+    {
+      "id": "educacao-impacto",
+      "titulo": "Academia III — Impacto, esforço e recuperação",
+      "atributo": "INT",
+      "descricao": "Estude polichinelos, pulos e como adaptar esforço; não execute saltos nesta missão.",
+      "tasks": [
+        {
+          "title": "Polichinelos e pulos: impacto",
+          "instruction": "Compare o polichinelo alternado sem salto com um polichinelo com salto; identifique o que muda no contato dos pés com o chão. Explique por que a prática com impacto requer adequação individual.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "diagram",
+              "title": "Polichinelo de baixo impacto",
+              "diagram": "step_jack"
+            },
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Respiração durante o esforço",
+          "instruction": "Leia a seção sobre respiração da AHA. Explique por que prender a respiração durante exercícios pode elevar a pressão arterial. Não faça um teste de esforço.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Atividade física e pressão — AHA",
+              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Recuperação e progressão",
+          "instruction": "Diferencie volume, intensidade e frequência. Explique por que não é necessário perseguir falha, recordes ou desconforto para registrar progresso.",
+          "domain": "study",
+          "materials": [
+            {
+              "type": "link",
+              "title": "Guia de Atividade Física",
+              "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            },
+            {
+              "type": "link",
+              "title": "Atividade física e pressão — AHA",
+              "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+            }
+          ],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "F"
+            },
+            {
+              "type": "skill",
+              "id": "educacao-fisica",
+              "difficulty": "F"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "school": "Educação Física",
+      "measurements": [],
+      "references": ""
     }
   ],
   "campaigns": [
@@ -3310,12 +4042,12 @@
       "atributo": "FOR",
       "tipo": "open",
       "intervalo_dias": 7,
-      "descricao": "Escolha uma rotina individual já autorizada; as missões são modelos editáveis, não uma prescrição de treino. Pause ou retire atividades que não se aplicam.",
+      "descricao": "Quatro missões práticas com exercícios definidos: agachamento, flexão, caminhada, polichinelo sem salto, mobilidade e abdômen. Pratique somente movimentos já avaliados e liberados para você. Sem meta de esforço, carga ou repetições; não prenda a respiração. Se ainda houver suspeita de pressão elevada ou sintomas, deixe a prática para depois da avaliação. A parte educativa é independente.",
       "missions": [
         "s1-treino-forca",
         "s1-caminhada",
         "s1-mobilidade-registro",
-        "s1-recuperacao"
+        "core-base"
       ],
       "measurements": []
     },
@@ -3509,6 +4241,34 @@
         "s1-semana",
         "s1-projeto-domestico",
         "s1-organizar"
+      ],
+      "measurements": []
+    },
+    {
+      "id": "v2-nutricao",
+      "titulo": "Alquimia dos Alimentos — Fundamentos",
+      "atributo": "INT",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "descricao": "Campanha fechada de aprendizagem. Aulas, demonstrações e exercícios de fixação, sem exigir atividade física ou alteração alimentar.",
+      "missions": [
+        "alimentos",
+        "rotulos",
+        "nutricao-composicao"
+      ],
+      "measurements": []
+    },
+    {
+      "id": "v2-educacao-fisica",
+      "titulo": "Academia dos Heróis — Educação Física",
+      "atributo": "INT",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "descricao": "Campanha fechada de aprendizagem. Aulas, demonstrações e exercícios de fixação, sem exigir atividade física ou alteração alimentar.",
+      "missions": [
+        "educacao-fisica",
+        "educacao-biomecanica",
+        "educacao-impacto"
       ],
       "measurements": []
     }
