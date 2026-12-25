@@ -205,7 +205,7 @@ const SEED = {
     [
       "magia-do-caos",
       "Magia do Caos",
-      "Filosofia e magia",
+      "Magia",
       "SAB",
       "",
       "",
@@ -331,7 +331,7 @@ const SEED = {
     [
       "meditacao",
       "Meditação",
-      "Filosofia e magia",
+      "Magia",
       "SAB",
       "",
       "",
