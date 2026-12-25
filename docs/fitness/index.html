@@ -14,7 +14,7 @@
 <h1>Biblioteca do Mestre de Treino</h1>
 <p class="muted">Catálogo público de técnicas, equipamentos e referências para montar missões personalizadas no aplicativo. Não contém perfis, medições ou treinos pessoais.</p>
 <p><a href="catalog.json">Catálogo JSON</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/">Orientações gerais de atividade física — AHA</a></p>
-<section class="card"><h2>Métodos e sessões</h2><label>Escolher método<select id="method"><option value="">Selecione</option></select></label><div id="method-detail"></div><details><summary>Progressões técnicas</summary><div id="paths"></div></details></section>
+<section class="card"><h2>Métodos e sessões</h2><label>Escolher método<select id="method"><option value="">Selecione</option></select></label><div id="method-detail"></div><details><summary>Progressões técnicas</summary><div id="paths"></div></details><details><summary>Árvore de habilidades físicas</summary><div id="skillTree"></div></details></section>
 <div class="toolbar">
 <label>Buscar movimento<input id="search" type="search" placeholder="Ex.: flexão, kata, bicicleta"></label>
 <label>Modalidade<select id="group"><option value="">Todas</option></select></label>
@@ -53,11 +53,13 @@ function render(){
   a.append(el('small',data.groups[e.group].name),el('h3',e.title));
   for(const l of e.locations)pills.append(el('span',data.locations[l].split(' — ')[0],'pill'));a.append(pills,el('p',e.cue));
   a.append(el('small','Equipamentos / condições: '+(e.equipment.map(k=>data.equipment[k]).join(' · ')||'Sem aparelho específico')));
+  if(e.studyOnly)a.append(el('p','Somente estudo — não gera tarefa de prática.','muted'));
+  if(e.skillIds.length)a.append(el('p','Habilidades: '+e.skillIds.map(id=>data.skillTree.find(x=>x.id===id)?.nome||id).join(' → '),'muted'));
   if(e.prerequisites.length)a.append(el('p','Base: '+e.prerequisites.map(x=>data.exercises.find(y=>y.id===x)?.title||x).join(', '),'muted'));
   const ul=el('ul',undefined,'materials');for(const m of e.materials){const li=el('li'),link=el('a',m.title);link.href='https://www.youtube.com/watch?v='+encodeURIComponent(m.videoId);link.target='_blank';link.rel='noopener noreferrer';li.append(link);ul.append(li)}a.append(ul);$('results').append(a)
  }
 }
-(async()=>{try{const response=await fetch('catalog.json');if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();for(const [id,m] of Object.entries(data.methods)){const o=el('option',m.name);o.value=id;$('method').append(o)}$('method').addEventListener('change',methodRender);$('method').value='fullbody';methodRender();for(const path of data.paths){$('paths').append(el('p',path.name+': '+path.ids.map(id=>data.exercises.find(e=>e.id===id)?.title||id).join(' → ')))}for(const [id,g] of Object.entries(data.groups)){const o=el('option',g.name);o.value=id;$('group').append(o)}for(const [id,v] of Object.entries(data.locations)){const o=el('option',v);o.value=id;$('location').append(o)}for(const id of ['search','group','location'])$(id).addEventListener(id==='search'?'input':'change',render);render()}catch(e){$('count').textContent='Não foi possível carregar o catálogo: '+e.message}})();
+(async()=>{try{const response=await fetch('catalog.json');if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();for(const [id,m] of Object.entries(data.methods)){const o=el('option',m.name);o.value=id;$('method').append(o)}$('method').addEventListener('change',methodRender);$('method').value='fullbody';methodRender();for(const path of data.paths){$('paths').append(el('p',path.name+': '+path.ids.map(id=>data.exercises.find(e=>e.id===id)?.title||id).join(' → ')))}for(const node of data.skillTree){const parent=data.skillTree.find(x=>x.id===node.pai_id);if(!parent){const branch=el('details');branch.append(el('summary',node.nome+' ('+node.pai_id+')'));const list=el('ul');for(const leaf of data.skillTree.filter(x=>x.pai_id===node.id))list.append(el('li',leaf.nome));branch.append(list);$('skillTree').append(branch)}}for(const [id,g] of Object.entries(data.groups)){const o=el('option',g.name);o.value=id;$('group').append(o)}for(const [id,v] of Object.entries(data.locations)){const o=el('option',v);o.value=id;$('location').append(o)}for(const id of ['search','group','location'])$(id).addEventListener(id==='search'?'input':'change',render);render()}catch(e){$('count').textContent='Não foi possível carregar o catálogo: '+e.message}})();
 </script>
 </body>
 </html>
