@@ -24,7 +24,10 @@
       "shoulderpress",
       "treadmill",
       "stationarybike",
-      "elliptical"
+      "elliptical",
+      "dumbbells",
+      "bench",
+      "cable"
     ],
     "outdoor": [
       "route",
@@ -51,7 +54,10 @@
     "elliptical": "Elíptico",
     "route": "Percurso adequado e seguro",
     "bike": "Bicicleta em bom estado",
-    "helmet": "Capacete de ciclismo adequado"
+    "helmet": "Capacete de ciclismo adequado",
+    "dumbbells": "Halteres adequados disponíveis",
+    "bench": "Banco firme para musculação",
+    "cable": "Máquina de polia/cabo com acessório adequado"
   },
   "presets": {
     "calisthenics": {
@@ -191,7 +197,7 @@
       ]
     },
     "gym": {
-      "name": "Academia — máquinas",
+      "name": "Academia — musculação e equipamentos",
       "attribute": "FOR",
       "skill": "musculacao",
       "locations": [
@@ -379,6 +385,20 @@
               true
             ],
             [
+              "Bíceps",
+              [
+                "biceps"
+              ],
+              true
+            ],
+            [
+              "Tríceps",
+              [
+                "triceps"
+              ],
+              true
+            ],
+            [
               "Controle escapular",
               [
                 "scap"
@@ -454,6 +474,13 @@
               ]
             ],
             [
+              "Tríceps",
+              [
+                "triceps"
+              ],
+              true
+            ],
+            [
               "Centro",
               [
                 "core"
@@ -477,6 +504,13 @@
               [
                 "pullV"
               ]
+            ],
+            [
+              "Bíceps",
+              [
+                "biceps"
+              ],
+              true
             ],
             [
               "Controle escapular",
@@ -558,6 +592,13 @@
               [
                 "pushV"
               ]
+            ],
+            [
+              "Tríceps",
+              [
+                "triceps"
+              ],
+              true
             ]
           ]
         },
@@ -577,6 +618,13 @@
               [
                 "pullV"
               ]
+            ],
+            [
+              "Bíceps",
+              [
+                "biceps"
+              ],
+              true
             ],
             [
               "Controle escapular",
@@ -788,6 +836,7 @@
           ],
           "entries": [
             "chairyoga",
+            "yogatwist",
             "mountain",
             "yogacat"
           ]
@@ -801,7 +850,8 @@
           ],
           "entries": [
             "yogatree",
-            "yogaside"
+            "yogaside",
+            "yogawarrior"
           ]
         }
       ]
@@ -823,7 +873,9 @@
           "entries": [
             "pelvictilt",
             "heelslide",
-            "fallout"
+            "fallout",
+            "pilatestoetap",
+            "pilatesspinetwist"
           ]
         },
         {
@@ -834,7 +886,8 @@
             "pilates"
           ],
           "entries": [
-            "clam"
+            "clam",
+            "pilatesleglift"
           ]
         }
       ]
@@ -854,7 +907,8 @@
             "taichi"
           ],
           "entries": [
-            "taiintro"
+            "taiintro",
+            "taiopening"
           ]
         },
         {
@@ -865,6 +919,8 @@
             "taichi"
           ],
           "entries": [
+            "taihorse",
+            "taibrush",
             "cloudhands",
             "singlewhip"
           ]
@@ -901,6 +957,7 @@
           ],
           "entries": [
             "boxjab",
+            "boxslip",
             "boxhook",
             "boxshadow"
           ]
@@ -937,7 +994,8 @@
           ],
           "entries": [
             "muaishadow",
-            "muayteep"
+            "muayteep",
+            "muaycheck"
           ]
         },
         {
@@ -960,7 +1018,8 @@
             "karate"
           ],
           "entries": [
-            "karatebase"
+            "karatebase",
+            "karateblock"
           ]
         },
         {
@@ -975,7 +1034,8 @@
             "heian",
             "heian2",
             "heian3",
-            "heian4"
+            "heian4",
+            "heian5"
           ]
         },
         {
@@ -988,9 +1048,32 @@
           "entries": [
             "bjjshrimp",
             "bjjbridge",
-            "bjjstand"
+            "bjjstand",
+            "bjjhips"
           ]
         }
+      ]
+    },
+    "path": {
+      "name": "Trilha técnica — uma missão por movimento",
+      "description": "Escolha uma progressão e declare sua experiência; cada técnica vira uma missão independente de estudo ou prática. As campanhas fechadas preservam a ordem recomendada, sem testes, desbloqueios automáticos ou metas físicas.",
+      "groups": [
+        "strength",
+        "core",
+        "cardio",
+        "mobility",
+        "boxing",
+        "muay",
+        "karate",
+        "bjj",
+        "gym",
+        "balance",
+        "yoga",
+        "pilates",
+        "taichi",
+        "dance",
+        "outdoor",
+        "gymcardio"
       ]
     }
   },
@@ -999,13 +1082,15 @@
       "push",
       "wall",
       "incline",
+      "kneepush",
       "chestpress"
     ],
     "pushV": [
       "shoulderpress"
     ],
     "pullH": [
-      "rowmachine"
+      "rowmachine",
+      "dumbrow"
     ],
     "pullV": [
       "pulldown"
@@ -1020,7 +1105,8 @@
     ],
     "single": [
       "lunge",
-      "stepup"
+      "stepup",
+      "reverselunge"
     ],
     "posterior": [
       "hiphinge",
@@ -1035,7 +1121,15 @@
       "legcurl"
     ],
     "hip": [
-      "hipabduction"
+      "hipabduction",
+      "sideabduction",
+      "seatedhip"
+    ],
+    "biceps": [
+      "dumbcurl"
+    ],
+    "triceps": [
+      "cablepushdown"
     ],
     "calf": [
       "calfraise"
@@ -1072,90 +1166,584 @@
   },
   "paths": [
     {
-      "name": "Flexões",
+      "id": "flexoes",
+      "name": "Flexões — variantes",
       "group": "strength",
       "ids": [
         "wall",
         "incline",
+        "kneepush",
         "push"
       ]
     },
     {
+      "id": "pernas",
       "name": "Agachamentos e variantes",
       "group": "strength",
       "ids": [
         "chair",
         "squat",
-        "lunge"
+        "lunge",
+        "reverselunge",
+        "stepup"
       ]
     },
     {
-      "name": "Controle pélvico",
+      "id": "posterior",
+      "name": "Quadril e cadeia posterior",
+      "group": "strength",
+      "ids": [
+        "seatedhip",
+        "hipabduction",
+        "sideabduction",
+        "bridge",
+        "hiphinge",
+        "hamcurl"
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Controle do tronco",
+      "group": "core",
+      "ids": [
+        "bird",
+        "deadbug",
+        "crunch"
+      ]
+    },
+    {
+      "id": "pilates-centro",
+      "name": "Pilates — controle pélvico",
       "group": "pilates",
       "ids": [
         "pelvictilt",
         "heelslide",
-        "fallout"
+        "fallout",
+        "pilatestoetap"
       ]
     },
     {
-      "name": "Yoga em pé",
+      "id": "pilates-lateral",
+      "name": "Pilates — estabilidade lateral",
+      "group": "pilates",
+      "ids": [
+        "clam",
+        "pilatesleglift",
+        "pilatesspinetwist"
+      ]
+    },
+    {
+      "id": "yoga-sentado",
+      "name": "Yoga sentado",
+      "group": "yoga",
+      "ids": [
+        "chairyoga",
+        "yogatwist"
+      ]
+    },
+    {
+      "id": "yoga-pe",
+      "name": "Yoga em pé e equilíbrio",
       "group": "yoga",
       "ids": [
         "mountain",
         "yogaside",
+        "yogawarrior",
         "yogatree"
       ]
     },
     {
-      "name": "Tai chi",
+      "id": "taichi",
+      "name": "Tai chi — fundamentos e formas",
       "group": "taichi",
       "ids": [
         "taiintro",
+        "taiopening",
+        "taihorse",
+        "taibrush",
         "cloudhands",
         "singlewhip"
       ]
     },
     {
-      "name": "Boxe",
+      "id": "boxe",
+      "name": "Boxe — bases e sombra",
       "group": "boxing",
       "ids": [
         "boxbase",
         "boxjab",
+        "boxslip",
         "boxhook",
         "boxshadow",
-        "boxmitt"
+        "boxmitt",
+        "boxbag"
       ]
     },
     {
-      "name": "Muay Thai",
+      "id": "muay",
+      "name": "Muay Thai — fundamentos",
       "group": "muay",
       "ids": [
         "muaibase",
         "muaishadow",
         "muayteep",
-        "muaymitt"
+        "muaycheck",
+        "muaymitt",
+        "muaybag"
       ]
     },
     {
-      "name": "Katas Shotokan",
+      "id": "karate",
+      "name": "Karatê Shotokan — kihon e katas",
       "group": "karate",
       "ids": [
         "karatebase",
+        "karateblock",
         "taikyoku",
         "heian",
         "heian2",
         "heian3",
-        "heian4"
+        "heian4",
+        "heian5"
       ]
     },
     {
-      "name": "Equilíbrio",
+      "id": "bjj",
+      "name": "Jiu-jitsu — movimentação no tatame",
+      "group": "bjj",
+      "ids": [
+        "bjjshrimp",
+        "bjjbridge",
+        "bjjstand",
+        "bjjhips"
+      ]
+    },
+    {
+      "id": "equilibrio",
+      "name": "Equilíbrio com apoio",
       "group": "balance",
       "ids": [
         "tandem",
         "singlebalance"
       ]
+    },
+    {
+      "id": "academia-puxar",
+      "name": "Academia — puxadas e flexão de cotovelo",
+      "group": "gym",
+      "ids": [
+        "pulldown",
+        "rowmachine",
+        "dumbrow",
+        "dumbcurl"
+      ]
+    },
+    {
+      "id": "cardio",
+      "name": "Cardio de baixo impacto",
+      "group": "cardio",
+      "ids": [
+        "march",
+        "stepjack"
+      ]
+    }
+  ],
+  "skillTree": [
+    {
+      "id": "fit-calistenia",
+      "nome": "Calistenia",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "musculacao",
+      "descricao": "Trilha de Calistenia do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-flexoes",
+      "nome": "Flexões",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-calistenia",
+      "descricao": "Técnicas de Flexões com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pernas-livres",
+      "nome": "Força de pernas com peso corporal",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-calistenia",
+      "descricao": "Técnicas de Força de pernas com peso corporal com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-core",
+      "nome": "Estabilidade e controle do tronco",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-calistenia",
+      "descricao": "Técnicas de Estabilidade e controle do tronco com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-escapula",
+      "nome": "Controle escapular",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-calistenia",
+      "descricao": "Técnicas de Controle escapular com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-academia",
+      "nome": "Musculação em academia",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "musculacao",
+      "descricao": "Trilha de Musculação em academia do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-empurrar",
+      "nome": "Empurrar com resistência",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-academia",
+      "descricao": "Técnicas de Empurrar com resistência com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-puxar",
+      "nome": "Puxar com resistência",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-academia",
+      "descricao": "Técnicas de Puxar com resistência com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pernas-aparelhos",
+      "nome": "Treino de pernas em aparelhos",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-academia",
+      "descricao": "Técnicas de Treino de pernas em aparelhos com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-bracos",
+      "nome": "Treino de braços com resistência",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-academia",
+      "descricao": "Técnicas de Treino de braços com resistência com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-condicionamento",
+      "nome": "Condicionamento aeróbico",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "aerobica",
+      "descricao": "Trilha de Condicionamento aeróbico do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-cardio-baixo",
+      "nome": "Cardio de baixo impacto",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Cardio de baixo impacto com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-impacto",
+      "nome": "Coordenação com impacto",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Coordenação com impacto com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-caminhada",
+      "nome": "Caminhada",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Caminhada com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-ciclismo",
+      "nome": "Ciclismo",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Ciclismo com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-eliptico",
+      "nome": "Elíptico",
+      "categoria": "Físico",
+      "atributo_sugerido": "CON",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Elíptico com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-danca",
+      "nome": "Dança e coordenação",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-condicionamento",
+      "descricao": "Técnicas de Dança e coordenação com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-controle-corporal",
+      "nome": "Mobilidade e controle corporal",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "mobilidade",
+      "descricao": "Trilha de Mobilidade e controle corporal do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-mobilidade-articular",
+      "nome": "Mobilidade articular",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-controle-corporal",
+      "descricao": "Técnicas de Mobilidade articular com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-equilibrio",
+      "nome": "Equilíbrio e propriocepção",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-controle-corporal",
+      "descricao": "Técnicas de Equilíbrio e propriocepção com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-yoga",
+      "nome": "Yoga",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "mobilidade",
+      "descricao": "Trilha de Yoga do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-yoga-sentado",
+      "nome": "Yoga sentado",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-yoga",
+      "descricao": "Técnicas de Yoga sentado com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-asanas",
+      "nome": "Posturas de yoga",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-yoga",
+      "descricao": "Técnicas de Posturas de yoga com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-yoga-equilibrio",
+      "nome": "Equilíbrio em yoga",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-yoga",
+      "descricao": "Técnicas de Equilíbrio em yoga com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pilates",
+      "nome": "Pilates solo",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "musculacao",
+      "descricao": "Trilha de Pilates solo do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pilates-centro",
+      "nome": "Controle pélvico e estabilidade",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-pilates",
+      "descricao": "Técnicas de Controle pélvico e estabilidade com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pilates-quadril",
+      "nome": "Estabilidade lateral do quadril",
+      "categoria": "Físico",
+      "atributo_sugerido": "FOR",
+      "pai_id": "fit-pilates",
+      "descricao": "Técnicas de Estabilidade lateral do quadril com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-pilates-coluna",
+      "nome": "Mobilidade em Pilates",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-pilates",
+      "descricao": "Técnicas de Mobilidade em Pilates com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-taichi",
+      "nome": "Tai chi",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "mobilidade",
+      "descricao": "Trilha de Tai chi do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-taichi-base",
+      "nome": "Bases e transições de tai chi",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-taichi",
+      "descricao": "Técnicas de Bases e transições de tai chi com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-taichi-formas",
+      "nome": "Formas de tai chi",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-taichi",
+      "descricao": "Técnicas de Formas de tai chi com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-boxe",
+      "nome": "Boxe",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "artes-marciais",
+      "descricao": "Trilha de Boxe do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-boxe-base",
+      "nome": "Base e deslocamento de boxe",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-boxe",
+      "descricao": "Técnicas de Base e deslocamento de boxe com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-boxe-sombra",
+      "nome": "Técnica de boxe sem contato",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-boxe",
+      "descricao": "Técnicas de Técnica de boxe sem contato com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-boxe-equip",
+      "nome": "Boxe com material supervisionado",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-boxe",
+      "descricao": "Técnicas de Boxe com material supervisionado com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-muay",
+      "nome": "Muay Thai",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "artes-marciais",
+      "descricao": "Trilha de Muay Thai do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-muay-base",
+      "nome": "Base e deslocamento de Muay Thai",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-muay",
+      "descricao": "Técnicas de Base e deslocamento de Muay Thai com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-muay-sombra",
+      "nome": "Técnica de Muay Thai sem contato",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-muay",
+      "descricao": "Técnicas de Técnica de Muay Thai sem contato com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-muay-equip",
+      "nome": "Muay Thai com material supervisionado",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-muay",
+      "descricao": "Técnicas de Muay Thai com material supervisionado com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-karate",
+      "nome": "Karatê Shotokan",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "artes-marciais",
+      "descricao": "Trilha de Karatê Shotokan do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-kihon",
+      "nome": "Kihon e bases",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-karate",
+      "descricao": "Técnicas de Kihon e bases com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-kata",
+      "nome": "Katas de Shotokan",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-karate",
+      "descricao": "Técnicas de Katas de Shotokan com referências do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-bjj",
+      "nome": "Jiu-jitsu",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "artes-marciais",
+      "descricao": "Trilha de Jiu-jitsu do Mestre de Treino.",
+      "ativo": true
+    },
+    {
+      "id": "fit-bjj-movimento",
+      "nome": "Movimentação no tatame",
+      "categoria": "Físico",
+      "atributo_sugerido": "DES",
+      "pai_id": "fit-bjj",
+      "descricao": "Técnicas de Movimentação no tatame com referências do Mestre de Treino.",
+      "ativo": true
     }
   ],
   "exercises": [
@@ -1174,6 +1762,10 @@
         "outdoor"
       ],
       "cue": "Pés firmes, dobre quadris e joelhos em amplitude confortável e volte a ficar em pé.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1197,6 +1789,10 @@
         "outdoor"
       ],
       "cue": "Sente em uma cadeira estável, levante-se com controle e sente de novo; não use uma cadeira com rodízios.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1220,6 +1816,10 @@
         "outdoor"
       ],
       "cue": "Na posição de flexão que você já conhece, abaixe o peito de modo controlado e empurre o chão; mantenha alinhamento confortável.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-flexoes"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1243,6 +1843,10 @@
         "outdoor"
       ],
       "cue": "Apoie as mãos na parede firme, flexione os cotovelos aproximando o peito e empurre a parede para voltar.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-flexoes"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1266,6 +1870,10 @@
         "outdoor"
       ],
       "cue": "Com mãos em apoio fixo que não deslize, aproxime o peito e retorne empurrando o apoio.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-flexoes"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1289,6 +1897,10 @@
         "outdoor"
       ],
       "cue": "Com base confortável e apoio disponível, dê um passo e flexione os joelhos de forma controlada; retorne e alterne o lado.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1312,6 +1924,10 @@
         "outdoor"
       ],
       "cue": "Apoie-se em superfície firme, eleve e abaixe os calcanhares com controle.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1335,6 +1951,10 @@
         "outdoor"
       ],
       "cue": "Deitado de costas, joelhos flexionados e pés apoiados, eleve o quadril em amplitude confortável e retorne.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1358,6 +1978,10 @@
         "outdoor"
       ],
       "cue": "Deitado de costas, joelhos dobrados, eleve suavemente a parte superior do tronco e retorne sem puxar o pescoço.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-core"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1381,6 +2005,10 @@
         "outdoor"
       ],
       "cue": "Em quatro apoios, estenda braço e perna opostos de forma controlada; retorne e alterne, sem forçar a lombar.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-core"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1404,6 +2032,10 @@
         "outdoor"
       ],
       "cue": "Deitado de costas, mova braço e perna opostos em amplitude confortável e alterne sem arquear a lombar.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-core"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1427,6 +2059,10 @@
         "outdoor"
       ],
       "cue": "Marche no lugar com passos que você controla, sem saltar.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-cardio-baixo"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1450,6 +2086,10 @@
         "outdoor"
       ],
       "cue": "Realize o polichinelo convencional somente se já tolera impacto e recebeu orientação adequada. Aterrisse com controle; não busque velocidade.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-impacto"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1473,6 +2113,10 @@
         "outdoor"
       ],
       "cue": "Dê um passo lateral, retorne e alterne os lados, acompanhando com braços confortáveis, sem saltos.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-cardio-baixo"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1496,6 +2140,10 @@
         "outdoor"
       ],
       "cue": "Demonstre o salto já conhecido somente se o impacto estiver liberado; escolha superfície firme e aterrisse com controle, sem buscar altura.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-impacto"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1519,6 +2167,10 @@
         "outdoor"
       ],
       "cue": "Faça a abertura de peitoral e ombros demonstrada, sem dor ou força externa.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1542,6 +2194,10 @@
         "outdoor"
       ],
       "cue": "Com apoio estável, leve uma perna para trás mantendo o calcanhar apoiado; troque de lado.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1565,6 +2221,10 @@
         "outdoor"
       ],
       "cue": "Com apoio firme, aproxime o pé da região posterior do corpo em amplitude confortável; alterne os lados.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1588,6 +2248,10 @@
         "outdoor"
       ],
       "cue": "Alongue a parte posterior da coxa com o movimento do vídeo, sem arredondar à força o tronco ou puxar a perna.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1611,6 +2275,10 @@
         "outdoor"
       ],
       "cue": "Mobilize quadril e tornozelos em movimentos suaves, usando apoio quando necessário.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1634,6 +2302,10 @@
         "outdoor"
       ],
       "cue": "Em quatro apoios, alterne suavemente flexão e extensão da coluna sem buscar amplitudes extremas.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1657,6 +2329,10 @@
         "outdoor"
       ],
       "cue": "Assuma sua base de boxe e pratique passos à frente, atrás e laterais, mantendo estabilidade e espaço livre.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-base"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1682,6 +2358,10 @@
         "outdoor"
       ],
       "cue": "Pratique deslocamentos e os golpes de sombra que já domina, no ar, com controle e sem contato.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-sombra"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1705,6 +2385,10 @@
         "outdoor"
       ],
       "cue": "Assuma a postura de Muay Thai que conhece e pratique deslocamentos controlados mantendo equilíbrio.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-base"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1730,6 +2414,10 @@
         "outdoor"
       ],
       "cue": "Pratique no ar apenas movimentos já dominados, sem impacto, contato ou busca de potência.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-sombra"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1753,6 +2441,10 @@
         "outdoor"
       ],
       "cue": "Pratique as bases e a sequência de kihon já conhecida, com movimentos controlados e sem contato.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kihon"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1778,6 +2470,10 @@
         "outdoor"
       ],
       "cue": "Execute a sequência Taikyoku Shodan que já conhece, em espaço livre, priorizando ordem e bases.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1804,6 +2500,10 @@
         "outdoor"
       ],
       "cue": "Execute o kata Heian Shodan conhecido, em espaço livre, ajustando deslocamentos ao equilíbrio.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1832,6 +2532,10 @@
         "gym"
       ],
       "cue": "Combine com instrutor/parceiro os movimentos de boxe já dominados na manopla; sem sparring nem busca de potência.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-equip"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1860,6 +2564,10 @@
         "gym"
       ],
       "cue": "Combine com instrutor/parceiro os movimentos de Muay Thai já dominados na manopla; sem sparring nem busca de potência.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-equip"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1888,6 +2596,10 @@
         "gym"
       ],
       "cue": "Com luvas e supervisão, pratique no saco a técnica de boxe já conhecida, sem buscar força máxima.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-equip"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1916,6 +2628,10 @@
         "gym"
       ],
       "cue": "Com proteção e supervisão, pratique no saco a técnica de Muay Thai já conhecida, sem buscar força máxima.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-equip"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1940,6 +2656,10 @@
         "gym"
       ],
       "cue": "No tatame, com instrutor, demonstre o deslocamento de quadril já conhecido, sem resistência de parceiro.",
+      "skillIds": [
+        "fit-bjj",
+        "fit-bjj-movimento"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1964,6 +2684,10 @@
         "gym"
       ],
       "cue": "No tatame, com instrutor, demonstre a ponte de quadril já conhecida, sem apoiar o peso no pescoço.",
+      "skillIds": [
+        "fit-bjj",
+        "fit-bjj-movimento"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -1988,6 +2712,10 @@
         "gym"
       ],
       "cue": "No tatame, com instrutor, pratique o levantamento técnico já conhecido, sem oposição.",
+      "skillIds": [
+        "fit-bjj",
+        "fit-bjj-movimento"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2012,6 +2740,10 @@
         "gym"
       ],
       "cue": "Com orientação presencial, ajuste encosto e posição dos pés; mova a plataforma com controle sem travar os joelhos.",
+      "skillIds": [
+        "fit-academia",
+        "fit-pernas-aparelhos"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2036,6 +2768,10 @@
         "gym"
       ],
       "cue": "Com orientação presencial, ajuste assento e suporte das coxas; puxe a barra à frente em amplitude confortável e retorne.",
+      "skillIds": [
+        "fit-academia",
+        "fit-puxar"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2060,6 +2796,10 @@
         "gym"
       ],
       "cue": "Com orientação presencial, ajuste assento e pegada; empurre as alças para frente e retorne com controle.",
+      "skillIds": [
+        "fit-academia",
+        "fit-empurrar"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2083,6 +2823,10 @@
         "outdoor"
       ],
       "cue": "Sente-se em cadeira firme e estenda um joelho até amplitude confortável; abaixe e alterne a perna.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2106,6 +2850,10 @@
         "outdoor"
       ],
       "cue": "Em pé e com apoio firme, mova uma perna para o lado sem inclinar o tronco; volte e alterne.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2130,6 +2878,10 @@
         "gym"
       ],
       "cue": "Em degrau fixo baixo, com corrimão, suba e desça com controle e alterne a perna de início. Não use bancos instáveis.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2153,6 +2905,10 @@
         "outdoor"
       ],
       "cue": "Segure um apoio firme, flexione um joelho aproximando o calcanhar da região posterior do corpo sem inclinar o tronco; abaixe e alterne.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2176,6 +2932,10 @@
         "outdoor"
       ],
       "cue": "De costas próximas a uma parede, desloque os braços para cima e para baixo em amplitude confortável, sem forçar contato com a parede.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-mobilidade-articular"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2199,6 +2959,10 @@
         "outdoor"
       ],
       "cue": "Próximo de apoio firme, coloque um pé parcialmente à frente do outro e mantenha as mãos no apoio conforme precisar; troque a posição.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-equilibrio"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2224,6 +2988,10 @@
         "outdoor"
       ],
       "cue": "Segurando apoio firme, transfira o peso a uma perna e eleve suavemente o outro pé; volte a apoiar e alterne sem buscar tempo de sustentação.",
+      "skillIds": [
+        "fit-controle-corporal",
+        "fit-equilibrio"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2247,6 +3015,10 @@
         "outdoor"
       ],
       "cue": "Em pé sobre superfície firme, apoie os pés confortavelmente, relaxe os ombros e observe sua postura com respiração natural.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-asanas"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2270,6 +3042,10 @@
         "outdoor"
       ],
       "cue": "Em uma cadeira estável, realize apenas os movimentos de braços e tronco da demonstração que já conhece, em amplitude confortável.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-yoga-sentado"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2293,6 +3069,10 @@
         "outdoor"
       ],
       "cue": "Deitado com joelhos dobrados e pés apoiados, mova a pelve suavemente entre posições confortáveis, sem forçar a lombar.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-centro"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2316,6 +3096,10 @@
         "outdoor"
       ],
       "cue": "Deitado de lado com joelhos dobrados, mantenha os pés juntos e abra e feche o joelho superior sem girar o tronco; troque de lado.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-quadril"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2339,6 +3123,10 @@
         "outdoor"
       ],
       "cue": "Pratique passos básicos e transferência gradual de peso entre os pés com apoio disponível, sem agachamento profundo.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-base"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2364,6 +3152,10 @@
         "outdoor"
       ],
       "cue": "Após dominar os passos básicos, pratique os gestos circulares de mãos coordenados com a transferência suave de peso; mantenha os passos curtos.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-formas"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2387,6 +3179,10 @@
         "outdoor"
       ],
       "cue": "Dê um passo lateral e toque o chão com o outro pé; alterne sem pular, podendo omitir os movimentos de braços.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-danca"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2412,6 +3208,10 @@
         "outdoor"
       ],
       "cue": "Use passos pequenos para desenhar um quadrado no chão, sem giros rápidos, mantendo a sequência de pés que conhece.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-danca"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2435,6 +3235,10 @@
         "outdoor"
       ],
       "cue": "Caminhe em um trajeto plano e seguro de sua escolha, com passada natural e ritmo confortável; retorne quando quiser. Ignore metas de passos do vídeo.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-caminhada"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2460,6 +3264,10 @@
         "outdoor"
       ],
       "cue": "Confira freios, pneus e capacete antes de sair; pedale apenas em percurso seguro e conhecido, sem meta de distância ou velocidade.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-ciclismo"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2489,6 +3297,10 @@
         "gym"
       ],
       "cue": "Peça ajuste do assento e apoio; puxe as alças em direção ao tronco e retorne de forma controlada, sem usar impulso.",
+      "skillIds": [
+        "fit-academia",
+        "fit-puxar"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2513,6 +3325,10 @@
         "gym"
       ],
       "cue": "Com instrutor, confira alinhamento da máquina e ajuste do rolo; estenda e flexione os joelhos em amplitude confortável. Ignore a orientação de treinar até a falha.",
+      "skillIds": [
+        "fit-academia",
+        "fit-pernas-aparelhos"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2537,6 +3353,10 @@
         "gym"
       ],
       "cue": "Com instrutor, ajuste assento e rolo; flexione os joelhos e retorne de forma controlada, sem impulso.",
+      "skillIds": [
+        "fit-academia",
+        "fit-pernas-aparelhos"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2561,6 +3381,10 @@
         "gym"
       ],
       "cue": "Com instrutor, ajuste o assento e a pegada; eleve as alças em amplitude confortável e retorne sem forçar os ombros.",
+      "skillIds": [
+        "fit-academia",
+        "fit-empurrar"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2585,6 +3409,10 @@
         "gym"
       ],
       "cue": "Peça orientação sobre controles de início/parada e trava de segurança; caminhe em velocidade confortável já conhecida. Não corra nem aumente inclinação por XP.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-caminhada"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2609,6 +3437,10 @@
         "gym"
       ],
       "cue": "Com orientação, ajuste selim e pedais; pedale de forma confortável, sem seguir alvos de resistência ou velocidade do vídeo.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-ciclismo"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2633,6 +3465,10 @@
         "gym"
       ],
       "cue": "Com orientação, aprenda entrada, saída e controles; movimente os pedais com controle e apoio das mãos, sem intervalos intensos.",
+      "skillIds": [
+        "fit-condicionamento",
+        "fit-eliptico"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2658,6 +3494,10 @@
         "outdoor"
       ],
       "cue": "Em base de boxe, faça a combinação de jab e direto que já domina no ar, sem alvo, contato ou potência máxima.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-sombra"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2684,6 +3524,10 @@
         "outdoor"
       ],
       "cue": "Execute a sequência Heian Nidan que já aprendeu, com controle e sem contato; use o tutorial para conferir a ordem das técnicas.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2707,6 +3551,10 @@
         "outdoor"
       ],
       "cue": "Em pé, flexione levemente os joelhos e leve os quadris para trás mantendo a coluna confortável; volte à posição em pé sem peso.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2730,6 +3578,10 @@
         "outdoor"
       ],
       "cue": "Deitado de bruços em superfície confortável, forme um W com os braços e mova suavemente as escápulas, sem elevar a cabeça ou forçar o pescoço. É controle escapular, não substitui remada com resistência.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-escapula"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2753,6 +3605,10 @@
         "outdoor"
       ],
       "cue": "Em quatro apoios, alterne suavemente a curvatura da coluna, sem forçar amplitude; respire normalmente.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-asanas"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2778,6 +3634,10 @@
         "outdoor"
       ],
       "cue": "Próximo de cadeira firme ou parede, transfira o peso a uma perna com suporte; mantenha o outro pé baixo, sem pressionar a articulação do joelho. Retorne e alterne sem buscar tempo de equilíbrio.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-yoga-equilibrio"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2803,6 +3663,10 @@
         "outdoor"
       ],
       "cue": "Com pés apoiados, incline suavemente o tronco para um lado, volte ao centro e alterne. Mantenha amplitude confortável e respiração natural.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-asanas"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2828,6 +3692,10 @@
         "outdoor"
       ],
       "cue": "Deitado de costas com joelhos flexionados, deslize um calcanhar no chão em amplitude confortável; retorne e alterne mantendo a pelve estável.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-centro"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2853,6 +3721,10 @@
         "outdoor"
       ],
       "cue": "Deitado de costas, pés apoiados, abra um joelho lateralmente em amplitude confortável sem girar o tronco; retorne e alterne.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-centro"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2879,6 +3751,10 @@
         "outdoor"
       ],
       "cue": "Pratique isoladamente o gesto de chicote simples que já aprendeu, com transferência suave de peso e passos curtos, sem procurar velocidade ou abertura extrema.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-formas"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2905,6 +3781,10 @@
         "outdoor"
       ],
       "cue": "Revise o movimento de gancho conhecido no ar, com controle e espaço livre, sem contato, impacto ou busca de potência.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-sombra"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2931,6 +3811,10 @@
         "outdoor"
       ],
       "cue": "Faça somente a trajetória de extensão frontal que já domina, em amplitude baixa e confortável, com equilíbrio e sem alvo ou potência. Use o vídeo para observar a técnica, não toda a sessão.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-sombra"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2957,6 +3841,10 @@
         "outdoor"
       ],
       "cue": "Revise a sequência conhecida de Heian Sandan em espaço livre, respeitando bases e equilíbrio, sem contato.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
       "materials": [
         {
           "type": "youtube",
@@ -2983,11 +3871,591 @@
         "outdoor"
       ],
       "cue": "Revise a sequência conhecida de Heian Yondan com controle, sem contato nem amplitude de chute forçada.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
       "materials": [
         {
           "type": "youtube",
           "title": "Sensei Jason Leung / Ultimate Karate — Kata Heian Yondan",
           "videoId": "k72E1u962Qg"
+        }
+      ]
+    },
+    {
+      "id": "kneepush",
+      "title": "Flexão com joelhos apoiados",
+      "group": "strength",
+      "family": "push",
+      "videoId": "PDr5B2jLUOw",
+      "educator": "National Academy of Sports Medicine (NASM)",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Com joelhos apoiados em superfície firme e mãos no chão, aproxime o tronco de forma controlada e retorne. Use a variante conhecida, sem forçar ombros ou punhos.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-flexoes"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "National Academy of Sports Medicine (NASM) — Flexão com joelhos apoiados",
+          "videoId": "PDr5B2jLUOw"
+        }
+      ]
+    },
+    {
+      "id": "reverselunge",
+      "title": "Afundo para trás",
+      "group": "strength",
+      "family": "lunge",
+      "videoId": "mUvbDSFffE4",
+      "educator": "Projeto inFluir — afundo reverso simples",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Com apoio disponível, dê um passo curto para trás e flexione os joelhos em amplitude confortável; retorne e alterne. Ignore a versão pulsada.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Projeto inFluir — afundo reverso simples — Afundo para trás",
+          "videoId": "mUvbDSFffE4"
+        }
+      ]
+    },
+    {
+      "id": "seatedhip",
+      "title": "Flexão de quadril sentado",
+      "group": "strength",
+      "family": "seatedhip",
+      "videoId": "6gOv516iooU",
+      "educator": "Fisioterapeuta Ask Doctor Jo",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Sente-se em cadeira firme, eleve um joelho em amplitude confortável sem inclinar o tronco e retorne; alterne os lados.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Fisioterapeuta Ask Doctor Jo — Flexão de quadril sentado",
+          "videoId": "6gOv516iooU"
+        }
+      ]
+    },
+    {
+      "id": "sideabduction",
+      "title": "Abdução de quadril deitado de lado",
+      "group": "strength",
+      "family": "hipabduction",
+      "videoId": "l-9ZaNaIDgA",
+      "educator": "Ask Doctor L — demonstração lateral",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Deite de lado, com apoio confortável, eleve e abaixe a perna superior sem girar a pelve. Troque o lado sem buscar amplitude máxima.",
+      "skillIds": [
+        "fit-calistenia",
+        "fit-pernas-livres"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Ask Doctor L — demonstração lateral — Abdução de quadril deitado de lado",
+          "videoId": "l-9ZaNaIDgA"
+        }
+      ]
+    },
+    {
+      "id": "pilatestoetap",
+      "title": "Pilates: toque alternado dos pés (toe taps)",
+      "group": "pilates",
+      "family": "toetap",
+      "videoId": "eMp-Cxvaj7g",
+      "educator": "Complete Pilates — femur arcs",
+      "equipment": [],
+      "prerequisites": [
+        "pelvictilt",
+        "heelslide"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Na posição deitada já aprendida, toque o pé no solo e retorne com controle, mantendo a pelve confortável. Use a versão que domina e não force a lombar.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-centro"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Complete Pilates — femur arcs — Pilates: toque alternado dos pés (toe taps)",
+          "videoId": "eMp-Cxvaj7g"
+        }
+      ]
+    },
+    {
+      "id": "pilatesleglift",
+      "title": "Pilates: elevação lateral de perna",
+      "group": "pilates",
+      "family": "pilatesleglift",
+      "videoId": "ci2YsCrni10",
+      "educator": "Cassey Ho / Blogilates — demonstração 5:35 e 11:32",
+      "equipment": [],
+      "prerequisites": [
+        "clam"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Deitado de lado sobre apoio confortável, eleve a perna superior e retorne com controle. Observe apenas o trecho demonstrativo, não a sessão ou metas de desempenho.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-quadril"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Cassey Ho / Blogilates — demonstração 5:35 e 11:32 — Pilates: elevação lateral de perna",
+          "videoId": "ci2YsCrni10"
+        }
+      ]
+    },
+    {
+      "id": "pilatesspinetwist",
+      "title": "Pilates: rotação de tronco sentado",
+      "group": "pilates",
+      "family": "spinetwist",
+      "videoId": "T3fwkm2xrqg",
+      "educator": "Flow with Mira — 13:48, seated stretch & spine twist",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Sente-se em posição estável e gire suavemente o tronco para cada lado; mantenha a amplitude confortável e não force o pescoço.",
+      "skillIds": [
+        "fit-pilates",
+        "fit-pilates-coluna"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Flow with Mira — 13:48, seated stretch & spine twist — Pilates: rotação de tronco sentado",
+          "videoId": "T3fwkm2xrqg"
+        }
+      ]
+    },
+    {
+      "id": "yogatwist",
+      "title": "Yoga sentado: torção suave",
+      "group": "yoga",
+      "family": "yogatwist",
+      "videoId": "JrODWXGTV4Q",
+      "educator": "Christina Raskin / Asana at Home",
+      "equipment": [],
+      "prerequisites": [
+        "chairyoga"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Sentado em cadeira firme, mova o tronco suavemente para cada lado com respiração natural; não use os braços para forçar a torção.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-yoga-sentado"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Christina Raskin / Asana at Home — Yoga sentado: torção suave",
+          "videoId": "JrODWXGTV4Q"
+        }
+      ]
+    },
+    {
+      "id": "yogawarrior",
+      "title": "Yoga: guerreiro II com apoio (Virabhadrasana II)",
+      "group": "yoga",
+      "family": "warrior",
+      "videoId": "_f8qSEUYrdU",
+      "educator": "Juliana Berfield / Dana-Farber Zakim Center — versão com cadeira",
+      "equipment": [],
+      "prerequisites": [
+        "mountain"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Use a variante com cadeira firme que já conhece, ajustando a base e os braços a uma posição confortável. Não sustente por tempo obrigatório.",
+      "skillIds": [
+        "fit-yoga",
+        "fit-asanas"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Juliana Berfield / Dana-Farber Zakim Center — versão com cadeira — Yoga: guerreiro II com apoio (Virabhadrasana II)",
+          "videoId": "_f8qSEUYrdU"
+        }
+      ]
+    },
+    {
+      "id": "taiopening",
+      "title": "Tai chi: abertura (Qi Shi)",
+      "group": "taichi",
+      "family": "taiopening",
+      "videoId": "AxR1LUmB3dI",
+      "educator": "David Bao — Tai Chi 24 Form, lição 1",
+      "equipment": [],
+      "prerequisites": [
+        "taiintro"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Pratique a abertura conhecida da forma com pés estáveis, elevação e descida suaves dos braços, sem prender a respiração.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-base"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "David Bao — Tai Chi 24 Form, lição 1 — Tai chi: abertura (Qi Shi)",
+          "videoId": "AxR1LUmB3dI"
+        }
+      ]
+    },
+    {
+      "id": "taihorse",
+      "title": "Tai chi: separar a crina do cavalo selvagem",
+      "group": "taichi",
+      "family": "taihorse",
+      "videoId": "o9Noeg3jZxI",
+      "educator": "Master Xingbo — Part the Horse’s Mane",
+      "equipment": [],
+      "prerequisites": [
+        "taiintro",
+        "taiopening"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise o gesto e a transferência de peso já aprendidos, com passos curtos e apoio disponível; não exija abertura ampla.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-formas"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Master Xingbo — Part the Horse’s Mane — Tai chi: separar a crina do cavalo selvagem",
+          "videoId": "o9Noeg3jZxI"
+        }
+      ]
+    },
+    {
+      "id": "taibrush",
+      "title": "Tai chi: escovar o joelho",
+      "group": "taichi",
+      "family": "taibrush",
+      "videoId": "UCEfoQR4LjE",
+      "educator": "Jeronimo Milo — Brush Knee",
+      "equipment": [],
+      "prerequisites": [
+        "taiintro",
+        "taihorse"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise o movimento suave de mãos e a transferência de peso da forma conhecida. Sem contato, velocidade ou amplitudes extremas.",
+      "skillIds": [
+        "fit-taichi",
+        "fit-taichi-formas"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Jeronimo Milo — Brush Knee — Tai chi: escovar o joelho",
+          "videoId": "UCEfoQR4LjE"
+        }
+      ]
+    },
+    {
+      "id": "heian5",
+      "title": "Kata Heian Godan — estudo e revisão",
+      "group": "karate",
+      "family": "heian5",
+      "videoId": "JA0Ym97vjLg",
+      "educator": "Sensei Jason Leung / Ultimate Karate",
+      "equipment": [],
+      "prerequisites": [
+        "karatebase",
+        "heian4"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise a ordem de técnicas e deslocamentos conhecidos do kata. O salto pertence ao estudo da sequência; não execute impacto sem experiência e orientação aplicável.",
+      "studyOnly": true,
+      "skillIds": [
+        "fit-karate",
+        "fit-kata"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Sensei Jason Leung / Ultimate Karate — Kata Heian Godan — estudo e revisão",
+          "videoId": "JA0Ym97vjLg"
+        }
+      ]
+    },
+    {
+      "id": "karateblock",
+      "title": "Karatê: bloqueios básicos (kihon)",
+      "group": "karate",
+      "family": "karateblock",
+      "videoId": "LtaY6UQAZl8",
+      "educator": "Sensei Jason Leung — cinco bloqueios, Gedan-Barai em 6:21",
+      "equipment": [],
+      "prerequisites": [
+        "karatebase"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise os bloqueios básicos que conhece, isoladamente e sem contato. Use o tutorial para identificar posições e transições, não para buscar força.",
+      "skillIds": [
+        "fit-karate",
+        "fit-kihon"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Sensei Jason Leung — cinco bloqueios, Gedan-Barai em 6:21 — Karatê: bloqueios básicos (kihon)",
+          "videoId": "LtaY6UQAZl8"
+        }
+      ]
+    },
+    {
+      "id": "boxslip",
+      "title": "Boxe: esquiva de cabeça na sombra",
+      "group": "boxing",
+      "family": "boxslip",
+      "videoId": "k2M_aDFbFOw",
+      "educator": "Tony Jeffries — demonstração de movimento de cabeça com slip line",
+      "equipment": [],
+      "prerequisites": [
+        "boxbase"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise a esquiva básica já conhecida em espaço livre, sem corda nem alvo, deslocando-se com controle e sem movimentos bruscos do pescoço.",
+      "skillIds": [
+        "fit-boxe",
+        "fit-boxe-sombra"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Tony Jeffries — demonstração de movimento de cabeça com slip line — Boxe: esquiva de cabeça na sombra",
+          "videoId": "k2M_aDFbFOw"
+        }
+      ]
+    },
+    {
+      "id": "muaycheck",
+      "title": "Muay Thai: movimento de bloqueio de chute na sombra",
+      "group": "muay",
+      "family": "muaycheck",
+      "videoId": "64wl93YzM4k",
+      "educator": "Spring Sia — técnica de checks em 1:20",
+      "equipment": [],
+      "prerequisites": [
+        "muaibase"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise o gesto de elevação de perna já conhecido sem parceiro, contato ou impacto. Priorize o equilíbrio com apoio disponível. Não siga os rounds do vídeo.",
+      "skillIds": [
+        "fit-muay",
+        "fit-muay-sombra"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Spring Sia — técnica de checks em 1:20 — Muay Thai: movimento de bloqueio de chute na sombra",
+          "videoId": "64wl93YzM4k"
+        }
+      ]
+    },
+    {
+      "id": "bjjhips",
+      "title": "Jiu-jitsu: troca de quadril sentado",
+      "group": "bjj",
+      "family": "bjjhips",
+      "videoId": "tMjlOI-9x2A",
+      "educator": "MMA Leech — hip switch em 31:16",
+      "equipment": [
+        "mat",
+        "partner"
+      ],
+      "prerequisites": [
+        "bjjshrimp"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "cue": "No tatame, sob orientação, revise a troca de quadril conhecida, sem resistência de parceiro, quedas ou torção forçada.",
+      "skillIds": [
+        "fit-bjj",
+        "fit-bjj-movimento"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "MMA Leech — hip switch em 31:16 — Jiu-jitsu: troca de quadril sentado",
+          "videoId": "tMjlOI-9x2A"
+        }
+      ]
+    },
+    {
+      "id": "dumbrow",
+      "title": "Remada com halteres",
+      "group": "gym",
+      "family": "rowmachine",
+      "videoId": "6gvmcqr226U",
+      "educator": "Personal trainer PureGym — remada com halteres",
+      "equipment": [
+        "dumbbells",
+        "partner"
+      ],
+      "prerequisites": [
+        "hiphinge"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "cue": "Com instrutor, pratique a versão de remada que já conhece, com quadril e tronco em posição confortável. Mova os halteres de forma controlada e sem impulso.",
+      "skillIds": [
+        "fit-academia",
+        "fit-puxar"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Personal trainer PureGym — remada com halteres — Remada com halteres",
+          "videoId": "6gvmcqr226U"
+        }
+      ]
+    },
+    {
+      "id": "dumbcurl",
+      "title": "Rosca direta com halteres sentado",
+      "group": "gym",
+      "family": "biceps",
+      "videoId": "MtXdEcW3Eog",
+      "educator": "Personal trainer PureGym — double arm curl",
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "partner"
+      ],
+      "prerequisites": [],
+      "locations": [
+        "gym"
+      ],
+      "cue": "Com instrutor, confirme o ajuste do banco e a pegada; flexione e estenda os cotovelos em amplitude confortável sem movimentar o tronco.",
+      "skillIds": [
+        "fit-academia",
+        "fit-bracos"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Personal trainer PureGym — double arm curl — Rosca direta com halteres sentado",
+          "videoId": "MtXdEcW3Eog"
+        }
+      ]
+    },
+    {
+      "id": "cablepushdown",
+      "title": "Tríceps na polia",
+      "group": "gym",
+      "family": "triceps",
+      "videoId": "LXkCrxn3caQ",
+      "educator": "Personal trainer PureGym — tricep pushdown",
+      "equipment": [
+        "cable",
+        "partner"
+      ],
+      "prerequisites": [],
+      "locations": [
+        "gym"
+      ],
+      "cue": "Com instrutor, ajuste a polia e o acessório; mova os cotovelos em extensão controlada, sem prender a respiração nem utilizar impulso.",
+      "skillIds": [
+        "fit-academia",
+        "fit-bracos"
+      ],
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Personal trainer PureGym — tricep pushdown — Tríceps na polia",
+          "videoId": "LXkCrxn3caQ"
         }
       ]
     }
