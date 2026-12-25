@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "psiconauta-01",
+  "revision": 1,
+  "master": "Mestre de Magia",
+  "title": "Manual do Psiconauta — Cap. 1: O despertar do psiconauta",
+  "missionPrefix": "Psiconauta",
+  "description": "Crença, concentração, visualização, tarot, sigilos e o modelo de consciência do autor. Trilha adaptada ao app; as práticas são autorais, opcionais e não exigem experiências extraordinárias. XP reconhece estudo e ação, não fenômenos.",
+  "edition": "Bluefluke, The Psychonaut Field Manual, Fourth PDF Edition (DeviantArt). Os números indicam páginas do PDF original em inglês, contando a capa como 1; consulte a tradução pessoal em paralelo.",
+  "source": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584",
+  "attribute": "SAB",
+  "practiceLabel": "Prática do psiconauta",
+  "practiceDomain": "magic",
+  "referencesEveryTask": true,
+  "series": "Manual do Psiconauta",
+  "chapter": 1,
+  "topics": [
+    {
+      "id": "nivel-01",
+      "title": "Nível 1 · Crença como ferramenta",
+      "summary": "Crença instrumental e teatralidade ritual; a missão secundária introduz sonhos lúcidos.",
+      "requires": [],
+      "skills": [
+        "magia-do-caos",
+        "filosofia"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 1, PDF original p. 4",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 4: Leia o nível 1 e identifique o papel atribuído à convicção, ao teatro ritual e aos símbolos. Observe também a sidequest sobre sonhos.",
+      "check": "Explique como uma crença escolhida temporariamente pode modificar a interpretação de uma experiência. Distingua expectativa, efeito observado e explicação.",
+      "apply": "Escolha um objeto cotidiano e atribua-lhe dois significados simbólicos distintos. Registre como cada interpretação mudaria sua atitude diante de uma mesma tarefa.",
+      "practice": "Escolha um símbolo para iniciar uma tarefa real (por exemplo, abrir o caderno de estudos). Antes, escreva a intenção; depois, registre a ação realizada e a influência percebida do símbolo. Se lembrar de um sonho espontâneo, anote uma imagem dele, sem alterar seu sono."
+    },
+    {
+      "id": "nivel-02",
+      "title": "Nível 2 · Desbloqueando a mente",
+      "summary": "Gnose de concentração: postura, ponto focal e respiração normal.",
+      "requires": [
+        "nivel-01"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "meditacao"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 2, PDF original p. 5–6",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 5–6: Leia a progressão da concentração até a atenção à respiração descrita no nível 2. Identifique o que Bluefluke chama de gnose.",
+      "check": "Descreva a diferença entre atenção sustentada e tentar suprimir todo pensamento. Explique como retornar a um ponto focal após distração.",
+      "apply": "Prepare um lugar confortável; escolha um ponto fixo (uma imagem ou objeto) e registre como pretende voltar a ele quando perder o foco.",
+      "practice": "Sente-se confortavelmente, olhe o ponto escolhido e devolva a atenção a ele quando se distrair; depois observe a respiração natural por um breve momento, sem controlá-la. Encerre quando quiser e anote o que percebeu."
+    },
+    {
+      "id": "nivel-03",
+      "title": "Nível 3 · O terceiro olho",
+      "summary": "Imaginação visual e construção de formas mentais.",
+      "requires": [
+        "nivel-02"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "meditacao",
+        "simbolismo"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 3, PDF original p. 6",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 6: Leia o nível 3: localize os exercícios de imaginação e de formas geométricas. Diferencie visualização voluntária de percepção externa.",
+      "check": "Explique o papel da visualização no sistema e descreva uma forma simples com cor e contorno.",
+      "apply": "Desenhe um círculo azul e um triângulo vermelho. Observe-os e, olhando para uma folha em branco, descreva de memória suas características.",
+      "practice": "Com os olhos fechados, imagine brevemente uma das figuras e depois a outra; abra os olhos e desenhe o que conseguiu lembrar. Não busque sobrepor imagens à realidade; registre a dificuldade sem exigir nitidez."
+    },
+    {
+      "id": "nivel-04",
+      "title": "Nível 4 · A mão direita de Éris",
+      "summary": "Tarot, intenção, sigilização e a noção de servidor.",
+      "requires": [
+        "nivel-03"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "sigilizacao"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 4, PDF original p. 7–8",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 7–8: Leia o nível 4, observe a tiragem ilustrada e a transformação das letras em um sigilo. Identifique a função do servidor no modelo de Bluefluke.",
+      "check": "Distinga três etapas: escolher uma intenção, codificá-la em símbolo e interpretar seus resultados. Explique o papel do registro inicial.",
+      "apply": "Escolha uma intenção verificável sob seu controle, como reservar um momento de leitura. Escreva a frase, simplifique suas letras e desenvolva um sigilo original no papel.",
+      "practice": "Se tiver tarot, observe uma carta e use a imagem como inspiração para seu desenho; se não tiver, use uma imagem própria. Dê ao símbolo um nome e uma ação associada. Realize essa ação e anote o resultado; trate o servidor como construção simbólica, não entidade autônoma."
+    },
+    {
+      "id": "nivel-05",
+      "title": "Nível 5 · O primeiro grande segredo",
+      "summary": "Mapas de consciência e os oito circuitos no modelo esotérico do autor.",
+      "requires": [
+        "nivel-04"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "filosofia",
+        "pesquisa"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 5, PDF original p. 9–10",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 9–10: Examine o diagrama e a comparação entre os sistemas da seção final do capítulo 1. Identifique a proposta de linguagem para a magia e os três conceitos de consciência apresentados.",
+      "check": "Explique como o autor conecta gnose e programação da mente. Separe as metáforas do sistema das afirmações que precisariam de evidência empírica.",
+      "apply": "Desenhe seu mapa conceitual relacionando crença, foco, visualização, sigilo e os oito circuitos; assinale o que é hipótese do autor.",
+      "practice": "Crie uma página de diário com a sequência que você já praticou: intenção, símbolo, ação e observação. Consulte o mapa e escreva a próxima habilidade que quer explorar."
+    }
+  ]
+}
