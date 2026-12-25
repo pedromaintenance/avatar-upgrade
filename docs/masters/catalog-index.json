@@ -1,0 +1,43 @@
+[
+  {
+    "id": "principia-discordia",
+    "title": "Principia Discordia — O Despertar de Éris",
+    "master": "Mestre de Magia",
+    "file": "principia-discordia.json"
+  },
+  {
+    "id": "psiconauta-01",
+    "title": "Manual do Psiconauta — Cap. 1: O despertar do psiconauta",
+    "master": "Mestre de Magia",
+    "file": "psiconauta-01.json",
+    "series": "Manual do Psiconauta",
+    "chapter": 1
+  },
+  {
+    "id": "psiconauta-02",
+    "title": "Manual do Psiconauta — Cap. 2: A arte dos espíritos",
+    "master": "Mestre de Magia",
+    "file": "psiconauta-02.json",
+    "series": "Manual do Psiconauta",
+    "chapter": 2,
+    "previousTrack": "psiconauta-01"
+  },
+  {
+    "id": "psiconauta-03",
+    "title": "Manual do Psiconauta — Cap. 3: Evocação e construção simbólica",
+    "master": "Mestre de Magia",
+    "file": "psiconauta-03.json",
+    "series": "Manual do Psiconauta",
+    "chapter": 3,
+    "previousTrack": "psiconauta-02"
+  },
+  {
+    "id": "psiconauta-04",
+    "title": "Manual do Psiconauta — Cap. 4: O laboratório do astral",
+    "master": "Mestre de Magia",
+    "file": "psiconauta-04.json",
+    "series": "Manual do Psiconauta",
+    "chapter": 4,
+    "previousTrack": "psiconauta-03"
+  }
+]
