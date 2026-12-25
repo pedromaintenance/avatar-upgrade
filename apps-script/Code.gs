@@ -514,6 +514,8 @@ const SEED = {
     ]
   ]
 };
+// v0.2: new sheet only, existing tables remain untouched.
+SEED.Interacoes = [['id','remetente_id','destinatario_id','tipo','mensagem','snapshot_json','status','criado_em','respondido_em','instancia_id']];
 const ATTR = SEED.Atributos.slice(1).map(r=>r[0]);
 const DIFF = Object.fromEntries(SEED.Dificuldades.slice(1).map(r=>[r[0],r[2]]));
 function doGet(){return HtmlService.createHtmlOutputFromFile('Index').setTitle('AvatarUpgrade').addMetaTag('viewport','width=device-width, initial-scale=1');}
@@ -536,7 +538,7 @@ function attr_(v){if(!ATTR.includes(v))throw new Error('Atributo inválido.');re
 function config_(){return Object.fromEntries(table_('Config').map(r=>[r.chave,r.valor]));}
 function listMeasurements_(list){let ids=Array.from(new Set(list||[]));let catalog=table_('Caracteristicas');if(ids.some(id=>!catalog.some(r=>r.id===id&&r.ativo===true)))throw new Error('Característica inválida.');return ids;}
 function cleanTasks_(tasks,attribute){if(!Array.isArray(tasks)||!tasks.length||tasks.length>100)throw new Error('Adicione de 1 a 100 tarefas.');const skill=table_('Habilidades');return tasks.map(t=>{let effects=t.effects?.length?t.effects:[{type:'attribute',id:attribute,difficulty:'M'}];let seen=new Set();effects=effects.map(e=>{if(!(e.difficulty in DIFF)||!(e.type==='attribute'?ATTR.includes(e.id):e.type==='skill'&&skill.some(s=>s.id===e.id&&s.ativo===true)))throw new Error('Efeito inválido.');let k=e.type+e.id;if(seen.has(k))throw new Error('Efeito duplicado.');seen.add(k);return {type:e.type,id:e.id,difficulty:e.difficulty};});if(!effects.some(e=>e.type==='attribute'))throw new Error('Cada tarefa precisa de pelo menos um atributo.');return {id:id_(),title:str_(t.title),effects,measurements:listMeasurements_(t.measurements),sets:t.sets?Math.floor(num_(t.sets,1,100)):0,reps:t.reps?Math.floor(num_(t.reps,1,10000)):0};});}
-function save(kind,input){const email=auth_();return lock_(()=>{let old,record;const now=now_();if(kind==='character'){old=char_(email);record={id:old?.id||id_(),email,nome:str_(input.nome),classe:String(input.classe||'').slice(0,100),avatar:String(input.avatar||'⚔️').slice(0,12),criado_em:old?.criado_em||now,ativo:true};write_('Personagens',record,old);}
+function save(kind,input){const email=auth_();return lock_(()=>{let old,record;const now=now_();if(kind==='character'){old=char_(email);record={id:old?.id||id_(),email,nome:str_(input.nome),classe:String(input.classe||'').slice(0,100),avatar:String(input.avatar||'⚔️').slice(0,32),criado_em:old?.criado_em||now,ativo:true};write_('Personagens',record,old);}
 else if(kind==='skill'){old=input.id?by_('Habilidades',input.id):null;if(input.id&&!old)throw new Error('Habilidade não localizada.');let parent=input.pai_id||'';if(parent&&(!by_('Habilidades',parent)||parent===input.id))throw new Error('Habilidade pai inválida.');for(let p=parent,visited=new Set();p;){if(p===input.id||visited.has(p))throw new Error('Ciclo na árvore.');visited.add(p);p=by_('Habilidades',p)?.pai_id||'';}record={id:old?.id||id_(),nome:str_(input.nome),categoria:str_(input.categoria||'Geral'),atributo_sugerido:attr_(input.atributo_sugerido),pai_id:parent,descricao:String(input.descricao||'').slice(0,1000),ativo:input.ativo!==false};write_('Habilidades',record,old);}
 else if(kind==='metric'){old=input.id?by_('Caracteristicas',input.id):null;if(input.id&&!old)throw new Error('Característica não localizada.');if(!['number','pressure','date','text'].includes(input.tipo))throw new Error('Tipo inválido.');if(old&&old.tipo!==input.tipo)throw new Error('Crie outra característica para mudar o tipo.');record={id:old?.id||id_(),nome:str_(input.nome),unidade:String(input.unidade||'').slice(0,30),tipo:input.tipo,privacidade:'privado',ativo:input.ativo!==false};write_('Caracteristicas',record,old);}
 else if(kind==='mission'){old=input.id?owned_('Missoes',input.id,email):null;const a=attr_(input.atributo);record={id:old?.id||id_(),owner:email,titulo:str_(input.titulo),descricao:String(input.descricao||'').slice(0,3000),atributo:a,tarefas_json:JSON.stringify(cleanTasks_(input.tasks,a)),medicoes_json:JSON.stringify(listMeasurements_(input.measurements)),referencias:String(input.referencias||'').slice(0,3000),ativo:input.ativo!==false,atualizado_em:now};write_('Missoes',record,old);}
@@ -552,4 +554,63 @@ instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,s
 function measurementValues_(ids,values,scope){let catalog=table_('Caracteristicas');return ids.map(id=>{let m=catalog.find(x=>x.id===id);if(!m)throw new Error('Medição não localizada.');let v=values?.[id];if(m.tipo==='pressure'){v={systolic:num_(v?.systolic,1,500),diastolic:num_(v?.diastolic,1,500)};}else if(m.tipo==='number')v=num_(v,0,1e9);else if(m.tipo==='date'){v=str_(v,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw new Error('Data inválida.');}else v=str_(v,500);return {id,value:v,unit:m.unidade,scope,at:now_()};});}
 function complete(instanceId,taskId,input){let email=auth_();return lock_(()=>{let c=requireChar_(email),s=stateFor_(c),r=s.instances.find(x=>x.id===instanceId);if(!r)throw new Error('Instância inválida.');let a=r.snapshot.campaign;if(new Date(r.disponivel_em)>new Date())throw new Error('Missão agendada.');if(a?.type==='closed'&&s.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.ordem<r.ordem&&!s.done.has(x.id)))throw new Error('Conclua a missão anterior.');let t=r.snapshot.tasks.find(x=>x.id===taskId);if(!t)throw new Error('Tarefa inválida.');if(s.events.some(e=>e.instancia_id===r.id&&e.alvo_id===t.id&&e.tipo==='task'))return 'Já registrada';let prior=s.events.filter(e=>e.instancia_id===r.id&&e.tipo==='task');let missionDone=prior.length+1===r.snapshot.tasks.length;let campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));let conf=config_();let xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));let measures=measurementValues_(t.measurements,input.taskMeasurements,'task');if(missionDone)measures.push(...measurementValues_(r.snapshot.measurements,input.missionMeasurements,'mission'));if(campaignDone)measures.push(...measurementValues_(a.measurements,input.campaignMeasurements,'campaign'));let sets=[];if(t.sets){if(!Array.isArray(input.sets)||input.sets.length!==t.sets)throw new Error('Registre todas as séries.');sets=input.sets.map(x=>({reps:Math.floor(num_(x.reps,0,10000)),load:x.load===''?null:num_(x.load,0,100000)}));}write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title})});return 'XP registrado';});}
 function measure(id,value){let e=auth_();return lock_(()=>{let c=requireChar_(e),measures=measurementValues_([id],{[id]:value},'manual');write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:'',tipo:'measurement',alvo_id:id,data_hora:now_(),payload_json:JSON.stringify({measures})});return true;});}
-function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set()};let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:table_('Missoes').filter(r=>r.owner===email),campaigns:table_('Campanhas').filter(r=>r.owner===email),instances:s.instances,events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_()};});}
+function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set()};let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:table_('Missoes').filter(r=>r.owner===email),campaigns:table_('Campanhas').filter(r=>r.owner===email),instances:s.instances,events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_(),social:c?socialState_(c,email):{peers:[],timeline:[]}};});}
+
+function socialSheet_(){
+  const ss=db_(),name='Interacoes',headers=SEED[name][0];
+  let sh=ss.getSheetByName(name);if(!sh)sh=ss.insertSheet(name);
+  if(!sh.getLastRow()){sh.getRange(1,1,1,headers.length).setValues([headers]);sh.setFrozenRows(1);sh.getRange(1,1,1,headers.length).setFontWeight('bold').setBackground('#e7e9ed');}
+  else if(sh.getRange(1,1,1,headers.length).getValues()[0].join('|')!==headers.join('|'))throw new Error('Cabeçalhos incompatíveis: '+name);
+  return sh;
+}
+function socialPeers_(email){
+  const allow=(PropertiesService.getScriptProperties().getProperty('ALLOWED_EMAILS')||'').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+  return table_('Personagens').filter(c=>c.ativo===true&&c.email!==email&&allow.includes(String(c.email).toLowerCase()));
+}
+function publicCharacter_(c){return {id:c.id,nome:c.nome,classe:c.classe,avatar:c.avatar};}
+function socialState_(c,email){
+  socialSheet_();
+  let peers=socialPeers_(email), permitted=new Set([c.id,...peers.map(p=>p.id)]);
+  let rows=table_('Interacoes').filter(r=>(r.remetente_id===c.id||r.destinatario_id===c.id)&&permitted.has(r.remetente_id)&&permitted.has(r.destinatario_id));
+  let completed=new Map(table_('Eventos').filter(e=>e.tipo==='task'&&json_(e.payload_json).missionDone).map(e=>[e.personagem_id+'|'+e.instancia_id,e.data_hora]));
+  let timeline=rows.map(r=>{
+    let snap=r.snapshot_json?JSON.parse(r.snapshot_json):null;
+    let completedAt=r.tipo==='challenge'&&r.status==='accepted'?completed.get(r.destinatario_id+'|'+r.instancia_id)||'':'';
+    return {id:r.id,sender:r.remetente_id,recipient:r.destinatario_id,type:r.tipo,message:r.mensagem,status:completedAt?'completed':r.status,created:r.criado_em,responded:r.respondido_em,completed:completedAt,instanceId:r.destinatario_id===c.id?r.instancia_id:'',mission:snap?{title:snap.title,attribute:snap.attribute,tasks:snap.tasks?.map(t=>({title:t.title}))||[]}:null};
+  }).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  return {peers:peers.map(publicCharacter_),timeline};
+}
+function sendInteraction(input){
+  const email=auth_();return lock_(()=>{
+    const c=requireChar_(email),recipient=socialPeers_(email).find(p=>p.id===input.recipient);
+    if(!recipient)throw new Error('Personagem indisponível.');
+    socialSheet_();const types=['kiss','hug','cheer','message','challenge','achievement'];
+    if(!types.includes(input.type))throw new Error('Interação inválida.');
+    const message=String(input.message??'').trim();if(message.length>500)throw new Error('Mensagem muito longa.');if(input.type==='message'&&!message)throw new Error('Escreva uma mensagem.');
+    let snap=null;
+    if(input.type==='challenge'){
+      let m=owned_('Missoes',input.missionId,email);if(!m.ativo)throw new Error('Missão arquivada.');
+      let source=missionSnapshot_(m);
+      // Share only the selected mission's title/tasks and XP effects; omit private notes, references and measurements.
+      snap={title:source.title,description:'Desafio recebido de '+c.nome,attribute:source.attribute,tasks:source.tasks.map(t=>({id:id_(),title:t.title,effects:t.effects,measurements:[],sets:0,reps:0})),measurements:[],references:''};
+      if(JSON.stringify(snap).length>45000)throw new Error('Desafio longo demais.');
+    }else if(input.type==='achievement'){
+      let r=by_('Instancias',input.instanceId);if(!r||r.personagem_id!==c.id||!eventRows_(c).some(e=>e.instancia_id===r.id&&e.payload.missionDone))throw new Error('Conclua uma missão sua antes de compartilhá-la.');
+      let source=JSON.parse(r.snapshot_json);snap={title:source.title,attribute:source.attribute,tasks:[]};
+      if(table_('Interacoes').some(x=>x.tipo==='achievement'&&x.remetente_id===c.id&&x.destinatario_id===recipient.id&&x.instancia_id===r.id))throw new Error('Conquista já compartilhada.');
+    }
+    const id=id_();write_('Interacoes',{id,remetente_id:c.id,destinatario_id:recipient.id,tipo:input.type,mensagem:message,snapshot_json:snap?JSON.stringify(snap):'',status:input.type==='challenge'?'pending':'sent',criado_em:now_(),respondido_em:'',instancia_id:input.type==='achievement'?input.instanceId:''});return id;
+  });
+}
+function respondChallenge(id,decision){
+  const email=auth_();return lock_(()=>{
+    const c=requireChar_(email);socialSheet_();
+    const row=by_('Interacoes',id);
+    if(!row||row.tipo!=='challenge'||row.destinatario_id!==c.id||!socialPeers_(email).some(p=>p.id===row.remetente_id))throw new Error('Desafio indisponível.');
+    if(!['accepted','declined'].includes(decision))throw new Error('Resposta inválida.');
+    if(row.status!=='pending')return row.status;
+    const instanceId='challenge:'+row.id;
+    if(decision==='accepted'){let snap=JSON.parse(row.snapshot_json);instance_(instanceId,c,'challenge:'+row.id,null,0,1,now_(),snap);}
+    write_('Interacoes',{...row,status:decision,respondido_em:now_(),instancia_id:decision==='accepted'?instanceId:''},row);return decision;
+  });
+}

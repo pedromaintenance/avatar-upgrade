@@ -1,4 +1,4 @@
-# AvatarUpgrade · v0.1
+# AvatarUpgrade · v0.2
 
 RPG cooperativo de desenvolvimento pessoal. Google Sheets é o banco privado; Apps Script é o jogo; GitHub Pages é a oficina pública de criação de conteúdo.
 
@@ -44,3 +44,13 @@ Game-icons.net é a biblioteca indicada para uma futura curadoria de itens. Cons
 ## Roadmap
 
 Inventário de conquistas, metas de longo prazo, gráficos históricos e filtros por atividade, árvore visual com ramificações, importação em lote, cancelamento de instâncias, biblioteca compartilhável de modelos, exportação pessoal e evolução de nível configurável. O protótipo não possui testes de OAuth ou navegador Apps Script real até a implantação.
+
+## Atualização v0.2 — Companhia e Desempenho
+
+- Novos emblemas e ícones de atributos, habilidades e interações de Game-icons.net, por Lorc e Delapouite (CC BY 3.0, fundo removido e cor adaptada). Ver [créditos](docs/icons.md).
+- Desempenho: XP geral e tarefas por dia, missões, dias ativos, atributos/habilidades e medições numéricas pessoais; períodos de 7, 30 ou 90 dias. Os indicadores são derivados dos eventos originais, sem alterar XP.
+- Companhia: enviar beijo, abraço, incentivo, mensagem, desafio ou compartilhar título de uma conquista. Atualização manual da linha do tempo; nenhuma mensagem de e-mail ou notificação externa.
+- Desafio: o destinatário precisa aceitar; uma instância independente é criada com tarefas e efeitos de XP. Medições, séries, referências e descrições privadas não são copiadas. Recusar não cria missão. Concluir usa as regras de XP existentes.
+- A aba Interacoes é criada automaticamente quando um personagem autorizado abre o aplicativo; os cabeçalhos existentes são validados. Não há migração destrutiva ou alteração nas abas existentes.
+- O acesso continua restrito a ALLOWED_EMAILS; a interface social só mostra perfis básicos e conteúdo compartilhado entre personagens autorizados. A planilha continua sendo compartilhada entre os dois usuários, com a limitação de privacidade já descrita.
+- Para atualizar: git pull, node tests/engine.test.js, clasp status, clasp push e atualize a implantação existente com uma nova versão. Não execute clasp pull sobre a pasta do repositório.

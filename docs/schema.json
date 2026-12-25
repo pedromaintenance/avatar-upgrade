@@ -514,6 +514,20 @@
         "unidade",
         "atualizado_em"
       ]
+    ],
+    "Interacoes": [
+      [
+        "id",
+        "remetente_id",
+        "destinatario_id",
+        "tipo",
+        "mensagem",
+        "snapshot_json",
+        "status",
+        "criado_em",
+        "respondido_em",
+        "instancia_id"
+      ]
     ]
   },
   "examples": {
