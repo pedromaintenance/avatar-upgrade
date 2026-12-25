@@ -429,6 +429,11 @@
               "type": "link",
               "title": "Agachamento livre — ACE (ilustrado)",
               "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "74M1nBk1r0U",
+              "title": "Agachamento livre — Dr. O’Donovan e Ella Boys (3:12)"
             }
           ],
           "effects": [
@@ -459,6 +464,11 @@
               "type": "link",
               "title": "Flexão convencional — ACE (ilustrado)",
               "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "WDIpL0pjun0",
+              "title": "Flexão convencional — NASM"
             }
           ],
           "effects": [
@@ -500,6 +510,11 @@
               "type": "link",
               "title": "Guia de Atividade Física",
               "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ttVmvj88Zwc",
+              "title": "Polichinelo tradicional — PureGym"
             }
           ],
           "effects": [
@@ -530,6 +545,11 @@
               "type": "link",
               "title": "Guia de Atividade Física",
               "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ApYcsiootU0",
+              "title": "Salto vertical e aterrissagem — Children’s Hospital Colorado"
             }
           ],
           "effects": [
@@ -571,6 +591,11 @@
               "type": "link",
               "title": "Guia de Atividade Física",
               "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ttVmvj88Zwc",
+              "title": "Polichinelo tradicional — PureGym"
             }
           ],
           "effects": [
@@ -612,6 +637,11 @@
               "type": "link",
               "title": "Flexibilidade — NHS",
               "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "WnZ8snlfNec",
+              "title": "Ombros e peitoral — Bupa Health"
             }
           ],
           "effects": [
@@ -635,7 +665,13 @@
           "title": "Alongamento de panturrilhas",
           "instruction": "Alongue as panturrilhas, uma perna por vez.",
           "domain": "physical",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "WnZ8snlfNec",
+              "title": "Panturrilhas — Bupa Health"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -657,7 +693,13 @@
           "title": "Alongamento de quadríceps",
           "instruction": "Alongamento da parte anterior das coxas, sem forçar a amplitude.",
           "domain": "physical",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "LTzYM-mu_mw",
+              "title": "Quadríceps — East Cheshire NHS Trust"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -679,7 +721,13 @@
           "title": "Alongamento de posterior de coxa",
           "instruction": "Alongamento da parte posterior das coxas, em amplitude confortável.",
           "domain": "physical",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "LTzYM-mu_mw",
+              "title": "Posterior de coxa — East Cheshire NHS Trust"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -706,6 +754,11 @@
               "type": "link",
               "title": "Flexibilidade — NHS",
               "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "lDvft86j08E",
+              "title": "Mobilidade de quadril e tornozelos — Ademar Rodrigues Personal"
             }
           ],
           "effects": [
@@ -740,7 +793,23 @@
           "title": "Revisar uma técnica",
           "instruction": "Escolha uma técnica que já conhece e revise seus fundamentos ou material de aula.",
           "domain": "study",
-          "materials": [],
+          "materials": [
+            {
+              "type": "youtube",
+              "videoId": "fWfsbL2ulj8",
+              "title": "Boxe: sombra — Tony Jeffries"
+            },
+            {
+              "type": "youtube",
+              "videoId": "vXv6uvrUjKo",
+              "title": "Muay Thai: fundamentos — fightTIPS"
+            },
+            {
+              "type": "youtube",
+              "videoId": "jH6bv4GDpp0",
+              "title": "Karatê: Taikyoku Shodan — Sensei Jason Leung"
+            }
+          ],
           "effects": [
             {
               "type": "attribute",
@@ -3414,6 +3483,11 @@
               "type": "diagram",
               "title": "Abdominal no chão",
               "diagram": "crunch"
+            },
+            {
+              "type": "youtube",
+              "videoId": "shX_Ux6MxvI",
+              "title": "Abdominal tradicional — Joanna Soh"
             }
           ],
           "effects": [
@@ -3840,6 +3914,11 @@
               "type": "link",
               "title": "Agachamento livre — ACE",
               "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "74M1nBk1r0U",
+              "title": "Agachamento livre — Dr. O’Donovan e Ella Boys (3:12)"
             }
           ],
           "effects": [
@@ -3868,6 +3947,16 @@
               "type": "link",
               "title": "Flexão no chão — ACE",
               "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+            },
+            {
+              "type": "youtube",
+              "videoId": "WDIpL0pjun0",
+              "title": "Flexão convencional — NASM"
+            },
+            {
+              "type": "youtube",
+              "videoId": "JIXkf_i3kG0",
+              "title": "Flexão na parede — Cleveland Clinic (5:46)"
             }
           ],
           "effects": [
@@ -3896,6 +3985,11 @@
               "type": "link",
               "title": "Abdominal — Mayo Clinic",
               "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
+            },
+            {
+              "type": "youtube",
+              "videoId": "shX_Ux6MxvI",
+              "title": "Abdominal tradicional — Joanna Soh"
             }
           ],
           "effects": [
@@ -3940,6 +4034,16 @@
               "type": "link",
               "title": "Guia de Atividade Física",
               "url": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/eu-quero-me-exercitar/documentos/pdf/guia_atividade_fisica_populacao_brasileira.pdf/@@download/file"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ttVmvj88Zwc",
+              "title": "Polichinelo — PureGym"
+            },
+            {
+              "type": "youtube",
+              "videoId": "ApYcsiootU0",
+              "title": "Salto e aterrissagem — Children’s Hospital Colorado"
             }
           ],
           "effects": [
