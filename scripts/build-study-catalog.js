@@ -2,7 +2,7 @@
 // No npm dependencies. The source of truth is the versioned JSON of each public curriculum.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),dir=path.join(root,'docs','masters'),out=path.join(root,'apps-script','StudyCatalog.gs');
-const files=fs.readdirSync(dir).filter(f=>f.endsWith('.json')&&f!=='schema.json').sort();
+const files=fs.readdirSync(dir).filter(f=>f.endsWith('.json')&&!['schema.json','catalog-index.json'].includes(f)).sort();
 if(!files.length)throw Error('No study catalog files.');
 const slugs=new Set(),fail=(message)=>{throw Error(message)},slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x),str=(x,max=3000)=>typeof x==='string'&&x.trim().length>0&&x.length<=max,https=x=>typeof x==='string'&&x.length<=2000&&/^https:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:[/?#][^\s<>"']*)?$/.test(x);
 const data=files.map(file=>{
@@ -25,8 +25,17 @@ const data=files.map(file=>{
  }
  return t;
 });
+for(const t of data){
+ if(t.previousTrack!==undefined&&!data.some(p=>p.id===t.previousTrack&&p.series===t.series&&p.chapter===t.chapter-1))fail(t.id+': invalid previous chapter');
+ if(t.series!==undefined&&(!str(t.series,150)||!Number.isInteger(t.chapter)||t.chapter<1))fail(t.id+': invalid series/chapter');
+ if(t.referencesEveryTask!==undefined&&typeof t.referencesEveryTask!=='boolean')fail(t.id+': invalid referencesEveryTask');
+ if(t.referencesEveryTask&&t.topics.some(e=>!e.sources.some(s=>s.url===t.source)))fail(t.id+': missing canonical source in topic');
+}
+const manifestPath=path.join(dir,'catalog-index.json');
+const manifest=JSON.stringify(data.map(t=>({id:t.id,title:t.title,master:t.master,file:t.id+'.json',series:t.series,chapter:t.chapter,previousTrack:t.previousTrack})),null,2)+'\n';
 const text='// Generated from docs/masters/*.json; run node scripts/build-study-catalog.js.\nconst STUDY_MASTER_CATALOG='+JSON.stringify(data,null,2)+';\n';
 if(process.argv.includes('--check')){
  if(fs.readFileSync(out,'utf8')!==text)fail('StudyCatalog.gs out of sync. Rebuild it.');
+ if(fs.readFileSync(manifestPath,'utf8')!==manifest)fail('catalog-index.json out of sync. Rebuild it.');
  console.log('Catalog verified: '+data.length+' track(s).');
-}else{fs.writeFileSync(out,text);console.log('Built '+data.length+' track(s): '+out);}
+}else{fs.writeFileSync(out,text);fs.writeFileSync(manifestPath,manifest);console.log('Built '+data.length+' track(s): '+out);}
