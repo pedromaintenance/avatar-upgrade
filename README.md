@@ -157,3 +157,13 @@ A aba **Mestre de Treino** abre um questionário por personagem, sem API externa
 - Catálogo extensível em `apps-script/Fitness.gs`. Ao reconhecer os equipamentos do site, ampliar o inventário e as referências. Neste MVP, máquinas novas entram via código.
 
 Após `git pull` e `clasp push`, atualize a implantação web existente. A tabela de perfil é criada quando a aba for acessada; não é necessário reinicializar o banco.
+
+## Piloto — Mestres de Estudo / Mestre de Magia
+
+- **No app:** abra **Mestres de Estudo** (no celular, menu Mais) → Principia Discordia — O Despertar de Éris. Responda aos 9 módulos, escolha estudo ou estudo + prática e gere a prévia. O app cria as missões nativas e a campanha fechada somente após confirmação; não inicia nem agenda automaticamente.
+- **Diagnóstico:** cada tema pode estar não estudado, lido, compreendido, estudado/aplicado ou deixado de fora. A introdução é omitida quando apropriado; revisões de competências declaradas concluídas são opcionais. Pré-requisitos ausentes bloqueiam temas dependentes. Não se concede XP por responder ao questionário.
+- **Biblioteca piloto:** 9 módulos, até 36 tarefas originais, 19 referências de leitura (contadas por módulo, algumas se repetem); edição online em inglês, atividades em português. As práticas simbólicas são opcionais e não exigem resultados sobrenaturais. A trilha é temática, não uma reprodução integral ou tradução do livro.
+- **Oficina:** [Catálogo público dos Mestres](docs/masters/index.html), [JSON do Principia](docs/masters/principia-discordia.json) e [contrato do catálogo](docs/masters/README.md). No GitHub Pages, o painel fica em `/avatar-upgrade/masters/`. Não contém dados dos jogadores.
+- **Motor reutilizável de estudo:** adicionar futuras trilhas via JSON e gerar `StudyCatalog.gs` com `node scripts/build-study-catalog.js`. Verificar `node scripts/build-study-catalog.js --check` e executar `node tests/study-masters.test.js`. A integração do motor de treino existente e a importação automática de catálogos novos pelo app ainda são backlog.
+- **Persistência:** tabela `PerfisMestres` criada sob demanda. Perfis por personagem e trilha; usuários não veem o perfil do outro pelo app. Quem possuir acesso direto ao Google Sheets pode ver as linhas da planilha, assim como no restante do projeto. Não são coletados textos de diário.
+- **Atualização:** `git pull origin main`, `clasp push` e nova versão da implantação web existente. Não reinicializar o banco; IDs estáveis evitam duplicar campanhas idênticas e preservam XP/snapshots anteriores.
