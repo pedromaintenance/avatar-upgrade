@@ -45,6 +45,57 @@ Game-icons.net é a biblioteca indicada para uma futura curadoria de itens. Cons
 
 Inventário de conquistas, metas de longo prazo, gráficos históricos e filtros por atividade, árvore visual com ramificações, importação em lote, cancelamento de instâncias, biblioteca compartilhável de modelos, exportação pessoal e evolução de nível configurável. O protótipo não possui testes de OAuth ou navegador Apps Script real até a implantação.
 
+### Expansão estratégica — bibliotecas e Mestres Mecânicos
+
+**Objetivo:** transformar o AvatarUpgrade em uma plataforma de aprendizagem e desenvolvimento pessoal com bibliotecas amplas de missões concretas em todas as áreas, não apenas treinamento físico. O Mestre de Treino é a primeira implementação do padrão. Os itens abaixo são backlog planejado, não funcionalidades já entregues; a ordem é uma proposta, não um calendário fechado.
+
+#### P1 — Motor reutilizável de Mestres Mecânicos
+
+- [ ] Extrair do Mestre de Treino um motor comum, determinístico e extensível, sem depender de API de IA: catálogo de missões/tarefas, questionário configurável por domínio, regras de seleção, pré-requisitos e alternativas, agrupamento em missões/campanhas e prévia antes de salvar.
+- [ ] Separar conhecimento, experiência, interesse, disponibilidade de materiais/recursos e estágio de aprendizagem; guardar respostas por personagem e contexto, permitir atualização das respostas e gerar recomendações explicáveis. O nível de XP não substitui conhecimento demonstrado nem decide sozinho a aptidão.
+- [ ] Definir contratos versionados (JSON) para novos mestres, questões/respostas, regras, referências, trilhas, habilidades, missões e campanhas; habilitar importação/validação em lote de bibliotecas preparadas no ChatGPT, com identificadores estáveis, revisão e deduplicação.
+- [ ] Distinguir missões de **estudo**, **prática**, **revisão**, **avaliação**, **projeto** e **registro**. Cada tarefa deve indicar ação concreta, objetivo de aprendizagem, material e evidência de conclusão proporcional; não devolver ao jogador a tarefa de inventar o conteúdo.
+- [ ] Integrar os mestres ao sistema já existente de atributos obrigatórios, habilidades, XP ponderado, progressão, missões/campanhas, planejamento, Google Agenda e lembretes. Nada é iniciado ou agendado sem confirmação; preservar instâncias, histórico e privacidade.
+- [ ] Criar painel de desenvolvedor no GitHub Pages com catálogo navegável, documentação de esquema, cobertura de materiais e pré-requisitos, status de revisão e importação/exportação de pacotes genéricos. Não publicar respostas pessoais, progresso privado, livros integrais ou dados de saúde.
+
+#### P2 — Mestre de Magia (Pedro e Cacau)
+
+- [ ] Biblioteca de estudo e práticas de magia do caos, organizada por obra, edição, capítulo ou nível, com leitura guiada, vocabulário, questões de compreensão, fichamento, revisão e exercícios simbólicos/diário de experiência.
+- [ ] Trilha inicial: **Principia Discordia**, seguida do **Grimório dos 40 Servidores**; depois **Manual de Campo do Psiconauta** (inclusive níveis ainda não completados), **Liber Null e Psiconauta** e **O Livro da Lei**, com possibilidade de outras obras.
+- [ ] Questionário: obras disponíveis/lidas, capítulos/níveis concluídos, familiaridade com conceitos e práticas, objetivos, preferências e limites. Gerar trajetórias individuais: Cacau pode iniciar pelos fundamentos enquanto Pedro revisa lacunas e retoma níveis pendentes; permitir sessões compartilhadas sem igualar automaticamente o progresso.
+- [ ] Campanhas fechadas por sequência de leitura e pré-requisitos; abertas para diário, revisão, reflexão e práticas pessoais apropriadas. Distinguir estudo histórico/simbólico de experiência subjetiva; não garantir resultados sobrenaturais. Referenciar edições usadas e materiais fornecidos/autorizados; produzir tarefas e questões originais sem reproduzir obras protegidas nem converter práticas perigosas em objetivos de jogo.
+
+#### P3 — Mestre das Ciências Humanas
+
+- [ ] **Arqueologia:** cultura material, contextos e estratigrafia, tipologia, documentação, conservação, leitura de relatórios, interpretação de evidências; exercícios com acervos autorizados, dados fictícios ou públicos, respeitando patrimônio e ética.
+- [ ] **Antropologia:** escolas teóricas, etnografia, observação, parentesco, cosmologias, cultura e alteridade; estudos de caso, comparação de perspectivas e ética de pesquisa.
+- [ ] **História:** temporalidade, fontes primárias/secundárias, crítica documental, historiografia, comparação de processos e elaboração de sínteses.
+- [ ] **Sociologia:** teorias clássicas e contemporâneas, classes, trabalho, instituições, cultura, métodos e análise de dados; questões, estudos de caso e debates fundamentados.
+- [ ] Questionários por formação prévia, temas de interesse, bibliografia disponível e nível de dificuldade; trilhas introdutórias e avançadas, com revisão espaçada e projetos. Permitir que Cacau e Pedro escolham especialidades e construam campanhas comuns.
+
+#### P4 — Mestre de Engenharia e Estudos Acadêmicos
+
+- [ ] Usar os materiais fornecidos/autorizados dos projetos de graduação e a bibliografia real das disciplinas, mapeando unidades, objetivos, dificuldades, atividades e avaliações, sem presumir acesso ao conteúdo de outros projetos do ChatGPT.
+- [ ] Revisar disciplinas cursadas: Geometria Analítica, Cálculo Diferencial, Química, Métodos Computacionais, IA Aplicada, Administração, Economia e Extensão.
+- [ ] Preparar as campanhas de 2027.1: Álgebra Linear e Ciências dos Materiais (13/01–31/03); Metodologia da Pesquisa (13/01–30/06); Cálculo Integral, Fenômenos Termoquímicos e Física do Movimento (01/04–30/06). Ajustar a sequência quando as ementas e datas oficiais estiverem disponíveis.
+- [ ] Diagnóstico por tópico, lições objetivas, exemplos resolvidos originais, listas de exercícios graduadas, flashcards, simulados com feedback, revisão de erros e aplicações em Engenharia Mecânica/manutenção. Priorizar compreensão e aplicação; nunca completar avaliações acadêmicas automaticamente em nome do jogador.
+- [ ] Expandir para engenharia aplicada: manutenção, SAP PM, confiabilidade, análise de dados, Power BI, programação, mecânica e projetos técnicos; usar exemplos anonimizados quando houver informação corporativa.
+
+#### P5 — Expansão transversal da biblioteca
+
+- [ ] **Música e arte:** teoria musical, guitarra, baixo, bateria, canto, composição, escuta analítica, desenho, escrita e criação de jogos.
+- [ ] **Idiomas e comunicação:** diagnóstico de repertório, vocabulário, leitura, escrita e conversação.
+- [ ] **Educação alimentar, bem-estar e vida prática:** letramento alimentar, preparo de refeições, organização doméstica, projetos pessoais, hábitos, cuidado e recuperação; sem metas restritivas automáticas nem recomendações médicas individualizadas.
+- [ ] **Educação Física:** ampliar calistenia, mobilidade, técnicas marciais e biblioteca de academia a partir dos equipamentos reais; melhorar catalogação de vídeos e opções por experiência.
+- [ ] Para cada domínio, oferecer biblioteca introdutória, intermediária e avançada, referências verificadas, missões independentes e campanhas; criar mestres adicionais quando houver cobertura suficiente para gerar seleções úteis, sem restringir a expansão às áreas listadas.
+
+#### Critérios de aceitação da expansão
+
+- [ ] Pelo menos duas respostas de perfil diferentes geram missões efetivamente diferentes no mesmo mestre, com recomendações justificáveis.
+- [ ] Todas as missões propostas têm tarefas executáveis e conteúdo suficiente para começar; prática nova pode requerer treinamento/supervisão adequada; referências são verificadas, identificadas por edição/fonte/trecho relevante e distinguem material de estudo de instruções de execução.
+- [ ] O usuário pode revisar, editar, rejeitar, salvar e agendar propostas; reimportar um pacote não duplica definições ou XP, nem modifica execuções concluídas.
+- [ ] Cobertura de testes para regras, pré-requisitos, importação, privacidade por conta, idempotência e integração com o motor de XP. A homologação real continua necessária.
+
 ## Atualização v0.2 — Companhia e Desempenho
 
 - Novos emblemas e ícones de atributos, habilidades e interações de Game-icons.net, por Lorc e Delapouite (CC BY 3.0, fundo removido e cor adaptada). Ver [créditos](docs/icons.md).
