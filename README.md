@@ -88,7 +88,8 @@ Inventário de conquistas, metas de longo prazo, gráficos históricos e filtros
 - [ ] **Música e arte:** teoria musical, guitarra, baixo, bateria, canto, composição, escuta analítica, desenho, escrita e criação de jogos.
 - [ ] **Idiomas e comunicação:** diagnóstico de repertório, vocabulário, leitura, escrita e conversação.
 - [ ] **Educação alimentar, bem-estar e vida prática:** letramento alimentar, preparo de refeições, organização doméstica, projetos pessoais, hábitos, cuidado e recuperação; sem metas restritivas automáticas nem recomendações médicas individualizadas.
-- [ ] **Educação Física:** ampliar calistenia, mobilidade, técnicas marciais e biblioteca de academia a partir dos equipamentos reais; melhorar catalogação de vídeos e opções por experiência.
+- [x] **Educação Física — expansão:** 64 movimentos, 16 áreas, 7 atalhos por modalidade, três ambientes e biblioteca pública com referências.
+- [ ] **Educação Física — equipamentos reais:** auditar fotos e modelos do site; ampliar inventário, habilidades especializadas e organização de sessões/campanhas conforme a rotina.
 - [ ] Para cada domínio, oferecer biblioteca introdutória, intermediária e avançada, referências verificadas, missões independentes e campanhas; criar mestres adicionais quando houver cobertura suficiente para gerar seleções úteis, sem restringir a expansão às áreas listadas.
 
 #### Critérios de aceitação da expansão
@@ -153,10 +154,12 @@ O Caminho do Guerreiro contém quatro missões de exercícios identificados (for
 
 A aba **Mestre de Treino** abre um questionário por personagem, sem API externa ou IA paga. O perfil de experiência e equipamentos é armazenado na aba do banco, com leitura e escrita limitadas ao personagem pelo app `PerfisTreino`, criada sob demanda. A confirmação de condições para exercício é renovada e não persistida. O perfil não é compartilhado na Companhia.
 
-- Casa: calistenia, mobilidade, sombra e kata. Academia/site: inventário confirmado, incluindo manoplas, tatame, saco, luvas e máquinas; os exercícios não são sugeridos sem os requisitos de equipamentos, base técnica e supervisão.
+- 64 movimentos em 16 áreas: calistenia, força, core, aeróbica, mobilidade, equilíbrio, yoga, Pilates solo, tai chi, dança, boxe, Muay Thai, karatê, jiu-jitsu e aparelhos de academia (musculação e cardio), além de caminhada/bicicleta ao ar livre.
+- Sete atalhos por modalidade selecionam áreas, não prescrevem uma rotina, frequência ou intensidade. Selecione suas variantes no questionário. Casa: sem aparelhos de academia; academia/site: somente após confirmar equipamentos e supervisão; ao ar livre: caminhada/bicicleta após confirmar percurso seguro e, para bicicleta, equipamento e capacete. Aulas de técnicas novas podem ser criadas mesmo sem equipamento; a execução depende da base, equipamento e declaração atual de prontidão.
+- Cada tarefa tem orientação específica e vídeo demonstrativo. O aplicativo não prescreve metas de vídeo nem exige carga, séries, tempo ou repetições. Missões antigas permanecem exatamente como foram salvas; novas seleções geram tarefas atualizadas.
 - Experiência por variante: aprender, conhecer mas não praticar com segurança, praticar, preferir, evitar. O motor escolhe no máximo uma variante de cada família de movimento e separa aulas teóricas de práticas.
 - Prévia e criação de missões pessoais, idempotente para a mesma lista; nenhum início ou agendamento automático. Séries/reps são zero (sem meta), XP não depende do desempenho. Vídeos do catálogo são referências de técnica, não prescrições de volume.
-- Catálogo extensível em `apps-script/Fitness.gs`. Ao reconhecer os equipamentos do site, ampliar o inventário e as referências. Neste MVP, máquinas novas entram via código.
+- Catálogo extensível em `apps-script/Fitness.gs`. Ao reconhecer os equipamentos do site, ampliar o inventário e as referências. Máquinas novas entram via código. [Biblioteca pública](docs/fitness/index.html) / [JSON](docs/fitness/catalog.json): filtre movimento, modalidade ou ambiente. Para regenerar o catálogo, execute `node scripts/build-fitness-catalog.js`; valide com `node scripts/build-fitness-catalog.js --check` e `node tests/fitness.test.js`.
 
 Após `git pull` e `clasp push`, atualize a implantação web existente. A tabela de perfil é criada quando a aba for acessada; não é necessário reinicializar o banco.
 
