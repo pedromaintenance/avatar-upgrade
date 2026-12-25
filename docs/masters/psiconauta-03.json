@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "psiconauta-03",
+  "revision": 1,
+  "master": "Mestre de Magia",
+  "title": "Manual do Psiconauta — Cap. 3: Evocação e construção simbólica",
+  "missionPrefix": "Psiconauta",
+  "description": "Exploração das categorias de espíritos, ferramentas de evocação, formas divinas e egrégoras. Trilha adaptada ao app; as práticas são autorais, opcionais e não exigem experiências extraordinárias. XP reconhece estudo e ação, não fenômenos. Estude primeiro o capítulo 2 ou retome este capítulo se já domina o anterior.",
+  "edition": "Bluefluke, The Psychonaut Field Manual, Fourth PDF Edition (DeviantArt). Os números indicam páginas do PDF original em inglês, contando a capa como 1; consulte a tradução pessoal em paralelo.",
+  "source": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584",
+  "attribute": "SAB",
+  "practiceLabel": "Prática do psiconauta",
+  "practiceDomain": "magic",
+  "referencesEveryTask": true,
+  "series": "Manual do Psiconauta",
+  "chapter": 3,
+  "topics": [
+    {
+      "id": "nivel-10",
+      "title": "Nível 10 · Explorando os espíritos",
+      "summary": "Local e não local; instrumentos rituais, visualização e scrying no manual.",
+      "requires": [],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "pesquisa"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 10, PDF original p. 22–23",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 22–23: Leia o nível 10, observe as estrelas e a seção de instrumentos de evocação. Identifique as duas origens de espíritos propostas e o papel atribuído à percepção.",
+      "check": "Explique por que uma experiência interpretada como local ou não local não basta para demonstrar sua origem. Descreva a função simbólica de um instrumento de scrying.",
+      "apply": "Crie um esquema de um espaço ritual no papel, indicando onde ficam os objetos e a função simbólica de cada um.",
+      "practice": "Escolha uma ilustração ou objeto comum; escreva três associações metafóricas que ele desperta e uma descrição puramente visual. Compare as duas listas, sem tentar produzir visões ou sinais externos."
+    },
+    {
+      "id": "nivel-11",
+      "title": "Nível 11 · Espíritos locais: arte e construção",
+      "summary": "Recipiente, sigilos e atributos de um servidor no capítulo.",
+      "requires": [
+        "nivel-10"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "sigilizacao",
+        "pratica-ritualistica"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 11, PDF original p. 24–25",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 24–25: Leia o nível 11, localizando os elementos de construção, as estrelas e a ficha de características do espírito local.",
+      "check": "Explique como um nome, um recipiente, uma função e uma personalidade formam um sistema simbólico coerente.",
+      "apply": "Projete um servidor fictício para lembrar uma tarefa sob seu controle; defina nome, símbolo, finalidade, duração, limites e encerramento.",
+      "practice": "Decore uma caixa ou ficha com seu sigilo original. Coloque dentro um lembrete escrito da tarefa e use-o em uma ocasião real. Depois avalie a ação e arquive o objeto quando não precisar dele."
+    },
+    {
+      "id": "nivel-12",
+      "title": "Nível 12 · Formas divinas",
+      "summary": "Godforms, correspondências e devoção no modelo dos circuitos.",
+      "requires": [
+        "nivel-11"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "mitologia",
+        "simbolismo",
+        "pratica-ritualistica"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 12, PDF original p. 26–27",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 26–27: Leia o nível 12 e compare a correspondência entre um circuito e uma forma divina. Identifique o exemplo das habilidades de linguagem.",
+      "check": "Explique o papel da personificação na concentração da atenção e diferencie uma correspondência simbólica de causalidade comprovada.",
+      "apply": "Escolha uma figura mitológica ligada a uma competência específica; faça uma ficha com fontes, símbolo, valores e uma ação concreta de aprendizado.",
+      "practice": "Monte um pequeno espaço simbólico sem fogo com seu desenho ou objeto e realize uma atividade associada à competência (por exemplo, escrever um parágrafo inspirado em Thoth). Registre o que efetivamente praticou."
+    },
+    {
+      "id": "nivel-13",
+      "title": "Nível 13 · Espíritos não locais",
+      "summary": "A evocação de não locais no sistema do autor e seus limites.",
+      "requires": [
+        "nivel-12"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "filosofia",
+        "pesquisa"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 13, PDF original p. 28–30",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 28–30: Leia a descrição, o diagrama da evocação e os relatos de riscos do nível 13 como material de estudo. Não é necessário executar o procedimento.",
+      "check": "Compare os critérios atribuídos a local e não local. Identifique pelo menos duas afirmações em que o relato pessoal não estabelece uma conclusão independente.",
+      "apply": "Escreva o roteiro ficcional de uma cena de evocação com intenção, limite e encerramento, indicando a diferença entre a descrição do manual e a sua criação literária.",
+      "practice": "Crie um cartão de um espírito de sua escolha a partir de uma tradição ou obra ficcional, com fonte, atributos e símbolos; mantenha o trabalho na representação artística. Não tente obter mensagens, presenças ou alterações de controle."
+    },
+    {
+      "id": "nivel-14",
+      "title": "Nível 14 · Egrégoras",
+      "summary": "Símbolos coletivos, identidade compartilhada e comunicação em grupo.",
+      "requires": [
+        "nivel-13"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "sociologia",
+        "simbolismo"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 14, PDF original p. 30–31",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 30–31: Leia o nível 14 e identifique os exemplos de símbolos religiosos e corporativos, as egrégoras em rede e o modelo peer-to-peer.",
+      "check": "Explique como um símbolo coletivo pode orientar comportamentos sem exigir que todos concordem com sua interpretação metafísica.",
+      "apply": "Compare duas insígnias de comunidades reais e descreva como seu significado é construído, transmitido e disputado.",
+      "practice": "Com um parceiro que concorde, criem uma insígnia original para uma atividade em comum e escrevam o compromisso que ela representa. Façam uma ação combinada e registrem o que funcionou; não usem coincidências como prova de transmissão mental."
+    }
+  ],
+  "previousTrack": "psiconauta-02"
+}
