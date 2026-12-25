@@ -1,4 +1,4 @@
-# AvatarUpgrade · v0.2
+# AvatarUpgrade · v0.3
 
 RPG cooperativo de desenvolvimento pessoal. Google Sheets é o banco privado; Apps Script é o jogo; GitHub Pages é a oficina pública de criação de conteúdo.
 
@@ -54,3 +54,11 @@ Inventário de conquistas, metas de longo prazo, gráficos históricos e filtros
 - A aba Interacoes é criada automaticamente quando um personagem autorizado abre o aplicativo; os cabeçalhos existentes são validados. Não há migração destrutiva ou alteração nas abas existentes.
 - O acesso continua restrito a ALLOWED_EMAILS; a interface social só mostra perfis básicos e conteúdo compartilhado entre personagens autorizados. A planilha continua sendo compartilhada entre os dois usuários, com a limitação de privacidade já descrita.
 - Para atualizar: git pull, node tests/engine.test.js, clasp status, clasp push e atualize a implantação existente com uma nova versão. Não execute clasp pull sobre a pasta do repositório.
+
+## v0.3 — Criador de personagem low-poly
+
+O emblema emoji foi substituído por um personagem 2D vetorial original, desenhado por camadas e incorporado ao aplicativo. A ficha e a Companhia usam a mesma renderização. O editor oferece 15 controles independentes, com 133 opções somadas: corpo, rosto, pele, cabelo, cor do cabelo, olhos, expressão, pelos faciais, orelhas, traje, duas cores de vestuário, acessório de cabeça, equipamento e cenário.
+A prévia muda imediatamente; é possível gerar uma combinação aleatória ou restaurar o padrão. Ao salvar, a configuração é registrada no campo existente `Personagens.avatar` como código versionado `lp1:` de 19 caracteres; o servidor valida cada índice. Emojis e emblemas antigos são exibidos como um personagem padrão até a primeira personalização, sem modificar os IDs, o XP, os eventos ou outras tabelas.
+O desenho é local, sem APIs de imagem ou recursos de terceiros. As opções são independentes de gênero. A aparência do aplicativo (10 paletas × 2 modos) continua independente das cores do personagem.
+
+Testes: `node tests/engine.test.js`, `node tests/appearance.test.js`, `node tests/avatar.test.js`.
