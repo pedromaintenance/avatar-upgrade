@@ -9,7 +9,7 @@ const FITNESS_GROUPS={
  muay:{name:'Muay Thai — fundamentos',attribute:'DES',skill:'artes-marciais'},
  karate:{name:'Karatê Shotokan — fundamentos',attribute:'DES',skill:'artes-marciais'},
  bjj:{name:'Jiu-jitsu — fundamentos no tatame',attribute:'DES',skill:'artes-marciais',locations:['gym']},
- gym:{name:'Academia — máquinas',attribute:'FOR',skill:'musculacao',locations:['gym']},
+ gym:{name:'Academia — musculação e equipamentos',attribute:'FOR',skill:'musculacao',locations:['gym']},
  balance:{name:'Equilíbrio e propriocepção',attribute:'DES',skill:'mobilidade'},
  yoga:{name:'Yoga — posturas acessíveis',attribute:'DES',skill:'mobilidade'},
  pilates:{name:'Pilates solo — fundamentos',attribute:'FOR',skill:'musculacao'},
@@ -21,7 +21,7 @@ const FITNESS_GROUPS={
 const FITNESS_EQUIPMENT={mat:'Tatame',mitts:'Manoplas',bag:'Saco de pancadas',gloves:'Luvas e bandagens',partner:'Parceiro experiente e instrutor/supervisão qualificada',legpress:'Leg press',pulldown:'Máquina de puxada alta',chestpress:'Máquina de supino sentado'};
 Object.values(FITNESS_GROUPS).forEach(g=>{if(!g.locations)g.locations=['home','gym','outdoor']});
 const FITNESS_LOCATIONS={home:'Casa — peso corporal, sem aparelhos',gym:'Academia / site — aparelhos e tatame',outdoor:'Ao ar livre — caminhada, bicicleta e técnica sem contato'};
-Object.assign(FITNESS_EQUIPMENT,{step:'Degrau baixo, fixo, firme e com corrimão/apoio seguro',rowmachine:'Remada sentada na máquina',legextension:'Cadeira extensora',legcurl:'Cadeira flexora',shoulderpress:'Máquina de desenvolvimento de ombros',treadmill:'Esteira',stationarybike:'Bicicleta ergométrica',elliptical:'Elíptico',route:'Percurso adequado e seguro',bike:'Bicicleta em bom estado',helmet:'Capacete de ciclismo adequado'});
+Object.assign(FITNESS_EQUIPMENT,{step:'Degrau baixo, fixo, firme e com corrimão/apoio seguro',rowmachine:'Remada sentada na máquina',legextension:'Cadeira extensora',legcurl:'Cadeira flexora',shoulderpress:'Máquina de desenvolvimento de ombros',treadmill:'Esteira',stationarybike:'Bicicleta ergométrica',elliptical:'Elíptico',route:'Percurso adequado e seguro',bike:'Bicicleta em bom estado',helmet:'Capacete de ciclismo adequado',dumbbells:'Halteres adequados disponíveis',bench:'Banco firme para musculação',cable:'Máquina de polia/cabo com acessório adequado'});
 const FITNESS_LOCATION_EQUIPMENT={home:['step'],gym:Object.keys(FITNESS_EQUIPMENT).filter(x=>!['route','bike','helmet'].includes(x)),outdoor:['route','bike','helmet']};
 // Presets only pick areas to explore. They neither prescribe volume nor auto-answer the form.
 const FITNESS_PRESETS={
@@ -111,7 +111,27 @@ const FITNESS_CATALOG=[
  ["boxhook","Boxe: gancho na sombra","boxing","boxhook","UFVDcNDnpoU","Tony Jeffries / SANABUL — técnica de gancho",[],["boxbase","boxjab"]],
  ["muayteep","Muay Thai: teep na sombra, sem contato","muay","muayteep","xoxnkg_poU8","Tawanchai — fundamentos técnicos",[],["muaibase","muaishadow"]],
  ["heian3","Kata Heian Sandan","karate","heian3","x4kdJap9HQ8","Global Karate Academy — tutorial passo a passo",[],["karatebase","heian2"]],
- ["heian4","Kata Heian Yondan","karate","heian4","k72E1u962Qg","Sensei Jason Leung / Ultimate Karate",[],["karatebase","heian3"]]
+ ["heian4","Kata Heian Yondan","karate","heian4","k72E1u962Qg","Sensei Jason Leung / Ultimate Karate",[],["karatebase","heian3"]],
+ ["kneepush","Flexão com joelhos apoiados","strength","push","PDr5B2jLUOw","National Academy of Sports Medicine (NASM)",[],[]],
+ ["reverselunge","Afundo para trás","strength","lunge","mUvbDSFffE4","Projeto inFluir — afundo reverso simples",[],[]],
+ ["seatedhip","Flexão de quadril sentado","strength","seatedhip","6gOv516iooU","Fisioterapeuta Ask Doctor Jo",[],[]],
+ ["sideabduction","Abdução de quadril deitado de lado","strength","hipabduction","l-9ZaNaIDgA","Ask Doctor L — demonstração lateral",[],[]],
+ ["pilatestoetap","Pilates: toque alternado dos pés (toe taps)","pilates","toetap","eMp-Cxvaj7g","Complete Pilates — femur arcs",[],["pelvictilt","heelslide"]],
+ ["pilatesleglift","Pilates: elevação lateral de perna","pilates","pilatesleglift","ci2YsCrni10","Cassey Ho / Blogilates — demonstração 5:35 e 11:32",[],["clam"]],
+ ["pilatesspinetwist","Pilates: rotação de tronco sentado","pilates","spinetwist","T3fwkm2xrqg","Flow with Mira — 13:48, seated stretch & spine twist",[],[]],
+ ["yogatwist","Yoga sentado: torção suave","yoga","yogatwist","JrODWXGTV4Q","Christina Raskin / Asana at Home",[],["chairyoga"]],
+ ["yogawarrior","Yoga: guerreiro II com apoio (Virabhadrasana II)","yoga","warrior","_f8qSEUYrdU","Juliana Berfield / Dana-Farber Zakim Center — versão com cadeira",[],["mountain"]],
+ ["taiopening","Tai chi: abertura (Qi Shi)","taichi","taiopening","AxR1LUmB3dI","David Bao — Tai Chi 24 Form, lição 1",[],["taiintro"]],
+ ["taihorse","Tai chi: separar a crina do cavalo selvagem","taichi","taihorse","o9Noeg3jZxI","Master Xingbo — Part the Horse’s Mane",[],["taiintro","taiopening"]],
+ ["taibrush","Tai chi: escovar o joelho","taichi","taibrush","UCEfoQR4LjE","Jeronimo Milo — Brush Knee",[],["taiintro","taihorse"]],
+ ["heian5","Kata Heian Godan — estudo e revisão","karate","heian5","JA0Ym97vjLg","Sensei Jason Leung / Ultimate Karate",[],["karatebase","heian4"]],
+ ["karateblock","Karatê: bloqueios básicos (kihon)","karate","karateblock","LtaY6UQAZl8","Sensei Jason Leung — cinco bloqueios, Gedan-Barai em 6:21",[],["karatebase"]],
+ ["boxslip","Boxe: esquiva de cabeça na sombra","boxing","boxslip","k2M_aDFbFOw","Tony Jeffries — demonstração de movimento de cabeça com slip line",[],["boxbase"]],
+ ["muaycheck","Muay Thai: movimento de bloqueio de chute na sombra","muay","muaycheck","64wl93YzM4k","Spring Sia — técnica de checks em 1:20",[],["muaibase"]],
+ ["bjjhips","Jiu-jitsu: troca de quadril sentado","bjj","bjjhips","tMjlOI-9x2A","MMA Leech — hip switch em 31:16",["mat","partner"],["bjjshrimp"]],
+ ["dumbrow","Remada com halteres","gym","rowmachine","6gvmcqr226U","Personal trainer PureGym — remada com halteres",["dumbbells","partner"],["hiphinge"]],
+ ["dumbcurl","Rosca direta com halteres sentado","gym","biceps","MtXdEcW3Eog","Personal trainer PureGym — double arm curl",["dumbbells","bench","partner"],[]],
+ ["cablepushdown","Tríceps na polia","gym","triceps","LXkCrxn3caQ","Personal trainer PureGym — tricep pushdown",["cable","partner"],[]]
 ].map(([id,title,group,family,videoId,educator,equipment=[],prerequisites=[]])=>({id,title,group,family,videoId,educator,equipment,prerequisites,locations:FITNESS_GROUPS[group].locations.filter(loc=>equipment.every(k=>FITNESS_LOCATION_EQUIPMENT[loc].includes(k)))}));
 const FITNESS_CUES={
  "squat": "Pés firmes, dobre quadris e joelhos em amplitude confortável e volte a ficar em pé.",
@@ -189,14 +209,108 @@ const FITNESS_CUES={
  "boxhook":"Revise o movimento de gancho conhecido no ar, com controle e espaço livre, sem contato, impacto ou busca de potência.",
  "muayteep":"Faça somente a trajetória de extensão frontal que já domina, em amplitude baixa e confortável, com equilíbrio e sem alvo ou potência. Use o vídeo para observar a técnica, não toda a sessão.",
  "heian3":"Revise a sequência conhecida de Heian Sandan em espaço livre, respeitando bases e equilíbrio, sem contato.",
- "heian4":"Revise a sequência conhecida de Heian Yondan com controle, sem contato nem amplitude de chute forçada."
+ "heian4":"Revise a sequência conhecida de Heian Yondan com controle, sem contato nem amplitude de chute forçada.",
+ "kneepush":"Com joelhos apoiados em superfície firme e mãos no chão, aproxime o tronco de forma controlada e retorne. Use a variante conhecida, sem forçar ombros ou punhos.",
+ "reverselunge":"Com apoio disponível, dê um passo curto para trás e flexione os joelhos em amplitude confortável; retorne e alterne. Ignore a versão pulsada.",
+ "seatedhip":"Sente-se em cadeira firme, eleve um joelho em amplitude confortável sem inclinar o tronco e retorne; alterne os lados.",
+ "sideabduction":"Deite de lado, com apoio confortável, eleve e abaixe a perna superior sem girar a pelve. Troque o lado sem buscar amplitude máxima.",
+ "pilatestoetap":"Na posição deitada já aprendida, toque o pé no solo e retorne com controle, mantendo a pelve confortável. Use a versão que domina e não force a lombar.",
+ "pilatesleglift":"Deitado de lado sobre apoio confortável, eleve a perna superior e retorne com controle. Observe apenas o trecho demonstrativo, não a sessão ou metas de desempenho.",
+ "pilatesspinetwist":"Sente-se em posição estável e gire suavemente o tronco para cada lado; mantenha a amplitude confortável e não force o pescoço.",
+ "yogatwist":"Sentado em cadeira firme, mova o tronco suavemente para cada lado com respiração natural; não use os braços para forçar a torção.",
+ "yogawarrior":"Use a variante com cadeira firme que já conhece, ajustando a base e os braços a uma posição confortável. Não sustente por tempo obrigatório.",
+ "taiopening":"Pratique a abertura conhecida da forma com pés estáveis, elevação e descida suaves dos braços, sem prender a respiração.",
+ "taihorse":"Revise o gesto e a transferência de peso já aprendidos, com passos curtos e apoio disponível; não exija abertura ampla.",
+ "taibrush":"Revise o movimento suave de mãos e a transferência de peso da forma conhecida. Sem contato, velocidade ou amplitudes extremas.",
+ "heian5":"Revise a ordem de técnicas e deslocamentos conhecidos do kata. O salto pertence ao estudo da sequência; não execute impacto sem experiência e orientação aplicável.",
+ "karateblock":"Revise os bloqueios básicos que conhece, isoladamente e sem contato. Use o tutorial para identificar posições e transições, não para buscar força.",
+ "boxslip":"Revise a esquiva básica já conhecida em espaço livre, sem corda nem alvo, deslocando-se com controle e sem movimentos bruscos do pescoço.",
+ "muaycheck":"Revise o gesto de elevação de perna já conhecido sem parceiro, contato ou impacto. Priorize o equilíbrio com apoio disponível. Não siga os rounds do vídeo.",
+ "bjjhips":"No tatame, sob orientação, revise a troca de quadril conhecida, sem resistência de parceiro, quedas ou torção forçada.",
+ "dumbrow":"Com instrutor, pratique a versão de remada que já conhece, com quadril e tronco em posição confortável. Mova os halteres de forma controlada e sem impulso.",
+ "dumbcurl":"Com instrutor, confirme o ajuste do banco e a pegada; flexione e estenda os cotovelos em amplitude confortável sem movimentar o tronco.",
+ "cablepushdown":"Com instrutor, ajuste a polia e o acessório; mova os cotovelos em extensão controlada, sem prender a respiração nem utilizar impulso."
 };
-FITNESS_CATALOG.forEach(e=>{e.cue=FITNESS_CUES[e.id]});
+FITNESS_CATALOG.forEach(e=>{e.cue=FITNESS_CUES[e.id];if(e.id==='heian5')e.studyOnly=true;});
 // Methods organize familiar movements; the slots do not establish a clinical prescription or dose.
+// Shared optional skill library. IDs stay stable and existing names/parents/active states are never overwritten.
+const FITNESS_SKILL_BRANCHES=[
+ ['fit-calistenia','Calistenia','musculacao','FOR',[
+  ['fit-flexoes','Flexões','FOR',['push','wall','incline','kneepush']],
+  ['fit-pernas-livres','Força de pernas com peso corporal','FOR',['squat','chair','lunge','reverselunge','calfraise','bridge','kneeextension','hipabduction','stepup','hamcurl','hiphinge','seatedhip','sideabduction']],
+  ['fit-core','Estabilidade e controle do tronco','FOR',['crunch','bird','deadbug']],
+  ['fit-escapula','Controle escapular','DES',['pronew']]]],
+ ['fit-academia','Musculação em academia','musculacao','FOR',[
+  ['fit-empurrar','Empurrar com resistência','FOR',['chestpress','shoulderpress']],
+  ['fit-puxar','Puxar com resistência','FOR',['pulldown','rowmachine','dumbrow']],
+  ['fit-pernas-aparelhos','Treino de pernas em aparelhos','FOR',['legpress','legextension','legcurl']],
+  ['fit-bracos','Treino de braços com resistência','FOR',['dumbcurl','cablepushdown']]]],
+ ['fit-condicionamento','Condicionamento aeróbico','aerobica','CON',[
+  ['fit-cardio-baixo','Cardio de baixo impacto','CON',['march','stepjack']],
+  ['fit-impacto','Coordenação com impacto','CON',['jack','jump']],
+  ['fit-caminhada','Caminhada','CON',['walkout','treadmillwalk']],
+  ['fit-ciclismo','Ciclismo','CON',['cycleout','stationarycycle']],
+  ['fit-eliptico','Elíptico','CON',['elliptical']],
+  ['fit-danca','Dança e coordenação','DES',['steptap','boxstep']]]],
+ ['fit-controle-corporal','Mobilidade e controle corporal','mobilidade','DES',[
+  ['fit-mobilidade-articular','Mobilidade articular','DES',['cheststretch','calfstretch','quadstretch','hamstretch','hipankle','catcow','wallangel']],
+  ['fit-equilibrio','Equilíbrio e propriocepção','DES',['tandem','singlebalance']]]],
+ ['fit-yoga','Yoga','mobilidade','DES',[
+  ['fit-yoga-sentado','Yoga sentado','DES',['chairyoga','yogatwist']],
+  ['fit-asanas','Posturas de yoga','DES',['mountain','yogacat','yogaside','yogawarrior']],
+  ['fit-yoga-equilibrio','Equilíbrio em yoga','DES',['yogatree']]]],
+ ['fit-pilates','Pilates solo','musculacao','FOR',[
+  ['fit-pilates-centro','Controle pélvico e estabilidade','FOR',['pelvictilt','heelslide','fallout','pilatestoetap']],
+  ['fit-pilates-quadril','Estabilidade lateral do quadril','FOR',['clam','pilatesleglift']],
+  ['fit-pilates-coluna','Mobilidade em Pilates','DES',['pilatesspinetwist']]]],
+ ['fit-taichi','Tai chi','mobilidade','DES',[
+  ['fit-taichi-base','Bases e transições de tai chi','DES',['taiintro','taiopening']],
+  ['fit-taichi-formas','Formas de tai chi','DES',['taihorse','taibrush','cloudhands','singlewhip']]]],
+ ['fit-boxe','Boxe','artes-marciais','DES',[
+  ['fit-boxe-base','Base e deslocamento de boxe','DES',['boxbase']],
+  ['fit-boxe-sombra','Técnica de boxe sem contato','DES',['boxshadow','boxjab','boxhook','boxslip']],
+  ['fit-boxe-equip','Boxe com material supervisionado','DES',['boxmitt','boxbag']]]],
+ ['fit-muay','Muay Thai','artes-marciais','DES',[
+  ['fit-muay-base','Base e deslocamento de Muay Thai','DES',['muaibase']],
+  ['fit-muay-sombra','Técnica de Muay Thai sem contato','DES',['muaishadow','muayteep','muaycheck']],
+  ['fit-muay-equip','Muay Thai com material supervisionado','DES',['muaymitt','muaybag']]]],
+ ['fit-karate','Karatê Shotokan','artes-marciais','DES',[
+  ['fit-kihon','Kihon e bases','DES',['karatebase','karateblock']],
+  ['fit-kata','Katas de Shotokan','DES',['taikyoku','heian','heian2','heian3','heian4','heian5']]]],
+ ['fit-bjj','Jiu-jitsu','artes-marciais','DES',[
+  ['fit-bjj-movimento','Movimentação no tatame','DES',['bjjshrimp','bjjbridge','bjjstand','bjjhips']]]]
+];
+const FITNESS_SKILLS=[],FITNESS_SKILL_INDEX={};
+for(const [id,name,parent,attribute,leaves] of FITNESS_SKILL_BRANCHES){
+ FITNESS_SKILLS.push({id,nome:name,categoria:'Físico',atributo_sugerido:attribute,pai_id:parent,descricao:'Trilha de '+name+' do Mestre de Treino.',ativo:true});
+ for(const [leaf,label,attr,exercises] of leaves){
+  FITNESS_SKILLS.push({id:leaf,nome:label,categoria:'Físico',atributo_sugerido:attr,pai_id:id,descricao:'Técnicas de '+label+' com referências do Mestre de Treino.',ativo:true});
+  for(const key of exercises){if(FITNESS_SKILL_INDEX[key])throw Error('Habilidade de exercício duplicada: '+key);FITNESS_SKILL_INDEX[key]=[id,leaf];}
+ }
+}
+for(const e of FITNESS_CATALOG)e.skillIds=FITNESS_SKILL_INDEX[e.id]||[];
+function fitnessSkillStatus_(){
+ const known=new Map(table_('Habilidades').map(x=>[x.id,x]));
+ return {total:FITNESS_SKILLS.length,available:FITNESS_SKILLS.filter(x=>known.get(x.id)?.ativo===true).length,archived:FITNESS_SKILLS.filter(x=>known.has(x.id)&&known.get(x.id).ativo!==true).length,missing:FITNESS_SKILLS.filter(x=>!known.has(x.id)).length};
+}
+function installFitnessSkills(){
+ const email=auth_();return lock_(()=>{
+  requireChar_(email);const known=new Map(table_('Habilidades').map(x=>[x.id,x]));
+  const result={created:0,existing:0,archived:0,blocked:0};
+  for(const item of FITNESS_SKILLS){
+   const old=known.get(item.id);
+   if(old){if(old.ativo===true)result.existing++;else result.archived++;continue;}
+   if(known.get(item.pai_id)?.ativo!==true){result.blocked++;continue;}
+   write_('Habilidades',item);known.set(item.id,item);result.created++;
+  }
+  return {...result,status:fitnessSkillStatus_()};
+ });
+}
+
 const FITNESS_PATTERNS={
- pushH:['push','wall','incline','chestpress'],pushV:['shoulderpress'],pullH:['rowmachine'],pullV:['pulldown'],
- scap:['pronew'],squat:['squat','chair','legpress'],single:['lunge','stepup'],posterior:['hiphinge','bridge'],
- knee:['kneeextension','legextension'],ham:['hamcurl','legcurl'],hip:['hipabduction'],calf:['calfraise'],
+ pushH:['push','wall','incline','kneepush','chestpress'],pushV:['shoulderpress'],pullH:['rowmachine','dumbrow'],pullV:['pulldown'],
+ scap:['pronew'],squat:['squat','chair','legpress'],single:['lunge','stepup','reverselunge'],posterior:['hiphinge','bridge'],
+ knee:['kneeextension','legextension'],ham:['hamcurl','legcurl'],hip:['hipabduction','sideabduction','seatedhip'],biceps:['dumbcurl'],triceps:['cablepushdown'],calf:['calfraise'],
  core:['crunch','bird','deadbug'],cardioLow:['march','stepjack','steptap','boxstep','walkout','cycleout','treadmillwalk','stationarycycle','elliptical'],
  mobility:['cheststretch','calfstretch','quadstretch','hamstretch','hipankle','catcow','wallangel'],balance:['tandem','singlebalance']
 };
@@ -207,15 +321,15 @@ const FITNESS_METHODS={
  fullbody:{name:'Full Body — corpo inteiro',description:'Uma sessão reúne padrões de empurrar, puxar, pernas e centro. Se faltar um padrão, a prévia identifica a lacuna.',groups:['strength','core','gym'],source:FITNESS_METHOD_SOURCE,sessions:[
   {id:'total',title:'Corpo inteiro',attribute:'FOR',slots:[['Empurrar',['pushH','pushV']],['Puxar',['pullH','pullV']],['Pernas — joelhos',['squat','single']],['Quadril/posterior',['posterior','ham']],['Centro',['core']],['Controle escapular',['scap'],true]]}]},
  ab:{name:'AB — superiores / inferiores',description:'Duas sessões: membros superiores e membros inferiores/centro. A e B são modelos, sem dias ou dose impostos.',groups:['strength','core','gym'],source:FITNESS_METHOD_SOURCE,sessions:[
-  {id:'a',title:'A — Superiores',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Puxar horizontal',['pullH']],['Empurrar vertical',['pushV'],true],['Puxar vertical',['pullV'],true],['Controle escapular',['scap'],true]]},
+  {id:'a',title:'A — Superiores',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Puxar horizontal',['pullH']],['Empurrar vertical',['pushV'],true],['Puxar vertical',['pullV'],true],['Bíceps',['biceps'],true],['Tríceps',['triceps'],true],['Controle escapular',['scap'],true]]},
   {id:'b',title:'B — Inferiores e centro',attribute:'FOR',slots:[['Agachar',['squat']],['Quadril/posterior',['posterior','ham']],['Unilateral',['single'],true],['Panturrilhas',['calf'],true],['Centro',['core']]]}]},
  abc:{name:'ABC — peito, costas, pernas e ombros',description:'A: peito e centro; B: costas; C: pernas e ombros. Uma divisão possível, não uma rotina semanal obrigatória.',groups:['strength','core','gym'],source:FITNESS_METHOD_SOURCE,sessions:[
-  {id:'a',title:'A — Peito e centro',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Centro',['core']]]},
-  {id:'b',title:'B — Costas',attribute:'FOR',slots:[['Puxar horizontal',['pullH']],['Puxar vertical',['pullV']],['Controle escapular',['scap'],true]]},
+  {id:'a',title:'A — Peito e centro',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Tríceps',['triceps'],true],['Centro',['core']]]},
+  {id:'b',title:'B — Costas',attribute:'FOR',slots:[['Puxar horizontal',['pullH']],['Puxar vertical',['pullV']],['Bíceps',['biceps'],true],['Controle escapular',['scap'],true]]},
   {id:'c',title:'C — Pernas e ombros',attribute:'FOR',slots:[['Agachar',['squat']],['Quadril/posterior',['posterior','ham']],['Ombros',['pushV']],['Unilateral',['single'],true],['Panturrilhas',['calf'],true]]}]},
  ppl:{name:'Push / Pull / Legs',description:'Três sessões por padrão: empurrar, puxar e pernas. A retração escapular não substitui uma puxada resistida.',groups:['strength','core','gym'],source:FITNESS_METHOD_SOURCE,sessions:[
-  {id:'push',title:'Push — Empurrar',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Empurrar vertical',['pushV']]]},
-  {id:'pull',title:'Pull — Puxar',attribute:'FOR',slots:[['Puxar horizontal',['pullH']],['Puxar vertical',['pullV']],['Controle escapular',['scap'],true]]},
+  {id:'push',title:'Push — Empurrar',attribute:'FOR',slots:[['Empurrar horizontal',['pushH']],['Empurrar vertical',['pushV']],['Tríceps',['triceps'],true]]},
+  {id:'pull',title:'Pull — Puxar',attribute:'FOR',slots:[['Puxar horizontal',['pullH']],['Puxar vertical',['pullV']],['Bíceps',['biceps'],true],['Controle escapular',['scap'],true]]},
   {id:'legs',title:'Legs — Pernas e centro',attribute:'FOR',slots:[['Agachar',['squat']],['Quadril/posterior',['posterior']],['Flexão de joelhos',['ham'],true],['Extensão de joelhos',['knee'],true],['Unilateral',['single'],true],['Panturrilhas',['calf'],true],['Centro',['core'],true]]}]},
  circuit:{name:'Circuito funcional — estações',description:'Organização por estações de movimentos familiares, com pausas livres. Não há voltas, cronômetro, velocidade ou intensidade exigidos.',groups:['strength','core','cardio','mobility','balance','dance'],source:FITNESS_AEROBIC_SOURCE,cue:'Passe para a próxima estação somente após recuperar-se; não há circuito cronometrado nem obrigação de repetir estações.',sessions:[
   {id:'stations',title:'Estações funcionais',attribute:'CON',slots:[['Pernas',['squat','single']],['Parte superior',['pushH','scap']],['Coordenação de baixo impacto',['cardioLow']],['Centro',['core']],['Mobilidade ou equilíbrio',['mobility','balance']]]}]},
@@ -225,41 +339,58 @@ const FITNESS_METHODS={
   {id:'mobility',title:'Mobilidade articular',attribute:'DES',groups:['mobility'],entries:FITNESS_PATTERNS.mobility},
   {id:'balance',title:'Equilíbrio com apoio',attribute:'DES',groups:['balance'],entries:FITNESS_PATTERNS.balance}]},
  yoga:{name:'Yoga — fundamentos e postura',description:'Sequência de posturas acessíveis, depois equilíbrio e inclinação. As práticas não exigem retenção da respiração.',groups:['yoga'],sessions:[
-  {id:'base',title:'Postura e mobilidade',attribute:'DES',groups:['yoga'],entries:['chairyoga','mountain','yogacat']},
-  {id:'balance',title:'Equilíbrio e mobilidade lateral',attribute:'DES',groups:['yoga'],entries:['yogatree','yogaside']}]},
+  {id:'base',title:'Postura e mobilidade',attribute:'DES',groups:['yoga'],entries:['chairyoga','yogatwist','mountain','yogacat']},
+  {id:'balance',title:'Equilíbrio e mobilidade lateral',attribute:'DES',groups:['yoga'],entries:['yogatree','yogaside','yogawarrior']}]},
  pilates:{name:'Pilates solo — controle e estabilidade',description:'Fundamentos da posição pélvica e controle de membros inferiores; movimentos do solo, sem metas de repetições.',groups:['pilates'],sessions:[
-  {id:'base',title:'Controle da pelve',attribute:'FOR',groups:['pilates'],entries:['pelvictilt','heelslide','fallout']},
-  {id:'hip',title:'Estabilidade lateral do quadril',attribute:'FOR',groups:['pilates'],entries:['clam']}]},
+  {id:'base',title:'Controle da pelve',attribute:'FOR',groups:['pilates'],entries:['pelvictilt','heelslide','fallout','pilatestoetap','pilatesspinetwist']},
+  {id:'hip',title:'Estabilidade lateral do quadril',attribute:'FOR',groups:['pilates'],entries:['clam','pilatesleglift']}]},
  taichi:{name:'Tai chi — formas em sequência',description:'Sessões por base de deslocamento e formas já conhecidas; a progressão não é concedida pelo XP.',groups:['taichi'],sessions:[
-  {id:'base',title:'Base e transferência de peso',attribute:'DES',groups:['taichi'],entries:['taiintro']},
-  {id:'forms',title:'Formas — mãos como nuvens e chicote simples',attribute:'DES',groups:['taichi'],entries:['cloudhands','singlewhip']}]},
+  {id:'base',title:'Base e transferência de peso',attribute:'DES',groups:['taichi'],entries:['taiintro','taiopening']},
+  {id:'forms',title:'Formas — mãos como nuvens e chicote simples',attribute:'DES',groups:['taichi'],entries:['taihorse','taibrush','cloudhands','singlewhip']}]},
  martial:{name:'Artes marciais — trilhas técnicas',description:'Fundamentos, sombra, katas e prática supervisionada em sessões distintas por arte. Sem sparring ou metas de impacto.',groups:['boxing','muay','karate','bjj'],sessions:[
   {id:'box-base',title:'Boxe — base e deslocamento',attribute:'DES',groups:['boxing'],entries:['boxbase']},
-  {id:'box-shadow',title:'Boxe — sombra e combinações',attribute:'DES',groups:['boxing'],entries:['boxjab','boxhook','boxshadow']},
+  {id:'box-shadow',title:'Boxe — sombra e combinações',attribute:'DES',groups:['boxing'],entries:['boxjab','boxslip','boxhook','boxshadow']},
   {id:'box-supervised',title:'Boxe — material supervisionado',attribute:'DES',groups:['boxing'],entries:['boxmitt','boxbag']},
   {id:'muay-base',title:'Muay Thai — base',attribute:'DES',groups:['muay'],entries:['muaibase']},
-  {id:'muay-shadow',title:'Muay Thai — sombra',attribute:'DES',groups:['muay'],entries:['muaishadow','muayteep']},
+  {id:'muay-shadow',title:'Muay Thai — sombra',attribute:'DES',groups:['muay'],entries:['muaishadow','muayteep','muaycheck']},
   {id:'muay-supervised',title:'Muay Thai — material supervisionado',attribute:'DES',groups:['muay'],entries:['muaymitt','muaybag']},
-  {id:'karate-base',title:'Karatê — kihon e bases',attribute:'DES',groups:['karate'],entries:['karatebase']},
-  {id:'karate-kata',title:'Karatê — katas fundamentais',attribute:'DES',groups:['karate'],entries:['taikyoku','heian','heian2','heian3','heian4']},
-  {id:'bjj-base',title:'Jiu-jitsu — movimentação no tatame',attribute:'DES',groups:['bjj'],entries:['bjjshrimp','bjjbridge','bjjstand']}]}
+  {id:'karate-base',title:'Karatê — kihon e bases',attribute:'DES',groups:['karate'],entries:['karatebase','karateblock']},
+  {id:'karate-kata',title:'Karatê — katas fundamentais',attribute:'DES',groups:['karate'],entries:['taikyoku','heian','heian2','heian3','heian4','heian5']},
+  {id:'bjj-base',title:'Jiu-jitsu — movimentação no tatame',attribute:'DES',groups:['bjj'],entries:['bjjshrimp','bjjbridge','bjjstand','bjjhips']}]}
 };
 // Ordered learning suggestions, not automatic upgrades or arbitrary mandatory tests.
 const FITNESS_PATHS=[
- {name:'Flexões',group:'strength',ids:['wall','incline','push']},
- {name:'Agachamentos e variantes',group:'strength',ids:['chair','squat','lunge']},
- {name:'Controle pélvico',group:'pilates',ids:['pelvictilt','heelslide','fallout']},
- {name:'Yoga em pé',group:'yoga',ids:['mountain','yogaside','yogatree']},
- {name:'Tai chi',group:'taichi',ids:['taiintro','cloudhands','singlewhip']},
- {name:'Boxe',group:'boxing',ids:['boxbase','boxjab','boxhook','boxshadow','boxmitt']},
- {name:'Muay Thai',group:'muay',ids:['muaibase','muaishadow','muayteep','muaymitt']},
- {name:'Katas Shotokan',group:'karate',ids:['karatebase','taikyoku','heian','heian2','heian3','heian4']},
- {name:'Equilíbrio',group:'balance',ids:['tandem','singlebalance']}
+ {id:'flexoes',name:'Flexões — variantes',group:'strength',ids:['wall','incline','kneepush','push']},
+ {id:'pernas',name:'Agachamentos e variantes',group:'strength',ids:['chair','squat','lunge','reverselunge','stepup']},
+ {id:'posterior',name:'Quadril e cadeia posterior',group:'strength',ids:['seatedhip','hipabduction','sideabduction','bridge','hiphinge','hamcurl']},
+ {id:'core',name:'Controle do tronco',group:'core',ids:['bird','deadbug','crunch']},
+ {id:'pilates-centro',name:'Pilates — controle pélvico',group:'pilates',ids:['pelvictilt','heelslide','fallout','pilatestoetap']},
+ {id:'pilates-lateral',name:'Pilates — estabilidade lateral',group:'pilates',ids:['clam','pilatesleglift','pilatesspinetwist']},
+ {id:'yoga-sentado',name:'Yoga sentado',group:'yoga',ids:['chairyoga','yogatwist']},
+ {id:'yoga-pe',name:'Yoga em pé e equilíbrio',group:'yoga',ids:['mountain','yogaside','yogawarrior','yogatree']},
+ {id:'taichi',name:'Tai chi — fundamentos e formas',group:'taichi',ids:['taiintro','taiopening','taihorse','taibrush','cloudhands','singlewhip']},
+ {id:'boxe',name:'Boxe — bases e sombra',group:'boxing',ids:['boxbase','boxjab','boxslip','boxhook','boxshadow','boxmitt','boxbag']},
+ {id:'muay',name:'Muay Thai — fundamentos',group:'muay',ids:['muaibase','muaishadow','muayteep','muaycheck','muaymitt','muaybag']},
+ {id:'karate',name:'Karatê Shotokan — kihon e katas',group:'karate',ids:['karatebase','karateblock','taikyoku','heian','heian2','heian3','heian4','heian5']},
+ {id:'bjj',name:'Jiu-jitsu — movimentação no tatame',group:'bjj',ids:['bjjshrimp','bjjbridge','bjjstand','bjjhips']},
+ {id:'equilibrio',name:'Equilíbrio com apoio',group:'balance',ids:['tandem','singlebalance']},
+ {id:'academia-puxar',name:'Academia — puxadas e flexão de cotovelo',group:'gym',ids:['pulldown','rowmachine','dumbrow','dumbcurl']},
+ {id:'cardio',name:'Cardio de baixo impacto',group:'cardio',ids:['march','stepjack']}
 ];
-function fitnessMethodPlan_(p,training){
+FITNESS_METHODS.path={name:'Trilha técnica — uma missão por movimento',description:'Escolha uma progressão e declare sua experiência; cada técnica vira uma missão independente de estudo ou prática. As campanhas fechadas preservam a ordem recomendada, sem testes, desbloqueios automáticos ou metas físicas.',groups:Object.keys(FITNESS_GROUPS)};
+function fitnessPath_(id){return FITNESS_PATHS.find(x=>x.id===id);}
+function fitnessMethodPlan_(p,training,learning){
  const method=FITNESS_METHODS[p.method||'free'];
  const all=Object.values(training).flat(),pool=all.filter(e=>method.groups.includes(e.group));
- if(p.method==='free'||!p.method)return {sessions:[],gaps:[],unused:[]};
+ if(p.method==='free'||!p.method)return {sessions:[],gaps:[],unused:[],learningSessions:[]};
+ if(p.method==='path'){
+  const path=fitnessPath_(p.pathId),studies=Object.values(learning||{}).flat(),sessions=[],learningSessions=[];
+  for(const id of path.ids){
+   const practice=pool.find(e=>e.id===id),study=studies.find(e=>e.id===id),e=practice||study;
+   if(e){const stage={id:e.id,title:e.title,attribute:practice?FITNESS_GROUPS[e.group].attribute:'INT',entries:[e],missing:[]};(practice?sessions:learningSessions).push(stage);}
+  }
+  return {sessions,learningSessions,gaps:[],unused:[],pathId:path.id};
+ }
  const used=new Set(),sessions=[],gaps=[];
  const score=e=>p.answers[e.id]==='preferred'?0:1;
  if(method.perExercise){
@@ -284,7 +415,7 @@ function fitnessMethodPlan_(p,training){
    else if(missing.length)gaps.push({title:def.title,missing});
   }
  }
- return {sessions,gaps,unused:all.filter(e=>!used.has(e.id)).map(e=>e.id)};
+ return {sessions,gaps,unused:all.filter(e=>!used.has(e.id)).map(e=>e.id),learningSessions:[]};
 }
 
 function fitnessClean_(raw){
@@ -295,26 +426,29 @@ function fitnessClean_(raw){
  const answers={};
  FITNESS_CATALOG.forEach(e=>{const a=raw.answers?.[e.id];if(Object.prototype.hasOwnProperty.call(FITNESS_ANSWERS,a))answers[e.id]=a});
  const method=raw.method??'free';if(!Object.prototype.hasOwnProperty.call(FITNESS_METHODS,method))throw Error('Método de treino inválido.');
- return {location:raw.location,groups,equipment,answers,ready:raw.ready===true,method};
+ let pathId='';
+ if(method==='path'){const path=fitnessPath_(raw.pathId);if(!path||!groups.includes(path.group)||!FITNESS_GROUPS[path.group].locations.includes(raw.location))throw Error('Selecione uma trilha disponível no ambiente.');pathId=path.id;}
+ return {location:raw.location,groups,equipment,answers,ready:raw.ready===true,method,pathId};
 }
 function fitnessPlan_(raw){
  const p=fitnessClean_(raw),groups={},learning={},blocked=[];
  const experienced=id=>['ready','preferred'].includes(p.answers[id]);
  const viable=e=>e.equipment.every(k=>p.equipment.includes(k))&&e.prerequisites.every(experienced);
- const eligible=FITNESS_CATALOG.filter(e=>p.groups.includes(e.group)&&e.locations.includes(p.location));
+ const path=p.method==='path'?fitnessPath_(p.pathId):null;
+ const eligible=FITNESS_CATALOG.filter(e=>p.groups.includes(e.group)&&e.locations.includes(p.location)&&(!path||path.ids.includes(e.id)));
  const chosen=new Map();
  eligible.forEach(e=>{
   const a=p.answers[e.id];if(!a||a==='avoid')return;
-  if(!experienced(e.id)){(learning[e.group]||(learning[e.group]=[])).push(e);return;}
+  if(e.studyOnly||!experienced(e.id)){(learning[e.group]||(learning[e.group]=[])).push(e);return;}
   if(!viable(e)){blocked.push({id:e.id,reason:e.equipment.some(k=>!p.equipment.includes(k))?'Equipamento ou supervisão não disponível':'Fundamentos ainda não praticados'});return;}
   if(p.ready&&experienced(e.id)){
-   const k=e.group+':'+e.family,old=chosen.get(k);
+   const k=path?e.id:e.group+':'+e.family,old=chosen.get(k);
    if(!old||a==='preferred'&&p.answers[old.id]!=='preferred')chosen.set(k,e);
   }
  });
  // A family is one movement pattern; don't assign multiple push-up/squat variants by default.
  chosen.forEach(e=>(groups[e.group]||(groups[e.group]=[])).push(e));
- return {profile:p,training:groups,learning,blocked,...fitnessMethodPlan_(p,groups)};
+ return {profile:p,training:groups,learning,blocked,...fitnessMethodPlan_(p,groups,learning)};
 }
 function fitnessProfileSheet_(){
  const ss=db_();let sh=ss.getSheetByName('PerfisTreino');
@@ -330,19 +464,19 @@ function fitnessReadProfile_(c){
 function fitnessWriteProfile_(c,p){
  // Do not retain the current medical/readiness response. Keep separate equipment per location.
  const sh=fitnessProfileSheet_(),last=sh.getLastRow(),rows=last>1?sh.getRange(2,1,last-1,3).getValues():[],idx=rows.findIndex(r=>r[0]===c.id);
- let old=idx>=0?JSON.parse(rows[idx][1]):{},record={location:p.location,groups:p.groups,answers:p.answers,method:p.method,equipmentByLocation:{...(old.equipmentByLocation||{}),[p.location]:p.equipment}};
+ let old=idx>=0?JSON.parse(rows[idx][1]):{},record={location:p.location,groups:p.groups,answers:p.answers,method:p.method,pathId:p.pathId,equipmentByLocation:{...(old.equipmentByLocation||{}),[p.location]:p.equipment}};
  const row=[c.id,JSON.stringify(record),now_()];
  if(idx>=0)sh.getRange(idx+2,1,1,3).setValues([row]);else sh.appendRow(row);
 }
 function getFitnessAssistant(){
- const email=auth_();return lock_(()=>{const c=requireChar_(email);return {catalog:FITNESS_CATALOG,groups:FITNESS_GROUPS,equipment:FITNESS_EQUIPMENT,locations:FITNESS_LOCATIONS,locationEquipment:FITNESS_LOCATION_EQUIPMENT,presets:FITNESS_PRESETS,methods:FITNESS_METHODS,paths:FITNESS_PATHS,answers:FITNESS_ANSWERS,profile:fitnessReadProfile_(c)};});
+ const email=auth_();return lock_(()=>{const c=requireChar_(email);return {catalog:FITNESS_CATALOG,groups:FITNESS_GROUPS,equipment:FITNESS_EQUIPMENT,locations:FITNESS_LOCATIONS,locationEquipment:FITNESS_LOCATION_EQUIPMENT,presets:FITNESS_PRESETS,methods:FITNESS_METHODS,paths:FITNESS_PATHS,skillTree:FITNESS_SKILLS,skillStatus:fitnessSkillStatus_(),answers:FITNESS_ANSWERS,profile:fitnessReadProfile_(c)};});
 }
 function previewFitness(input){
  const email=auth_();return lock_(()=>{const c=requireChar_(email),result=fitnessPlan_(input);fitnessWriteProfile_(c,result.profile);return result;});
 }
 function fitnessTask_(e,learning,activeSkills){
  const g=FITNESS_GROUPS[e.group],effects=[{type:'attribute',id:learning?'INT':g.attribute,difficulty:learning?'F':'M'}];
- if(activeSkills.includes(g.skill))effects.push({type:'skill',id:g.skill,difficulty:learning?'F':'M'});
+ for(const id of [g.skill,...(e.skillIds||[])])if(activeSkills.includes(id))effects.push({type:'skill',id,difficulty:learning?'F':'M'});
  return {title:(learning?'Estudar — ':'')+e.title,domain:learning?'study':'physical',
  instruction:learning?'Assista à demonstração da técnica (não à sessão inteira). Identifique a posição inicial, a execução e um erro a evitar. Foco da aula: '+e.cue+' Nesta tarefa apenas descreva o movimento; não execute nem siga metas do vídeo.':e.cue+' Faça somente a variante conhecida e adequada à orientação profissional; respire normalmente, sem prender o ar. Sem meta de séries, repetições, tempo, carga ou intensidade; pare diante de dor ou mal-estar. Não siga metas do vídeo.'+(e.equipment.length?' Confirme: '+e.equipment.map(k=>FITNESS_EQUIPMENT[k]).join(' · ')+'.':''),
  materials:[{type:'youtube',title:e.educator+' — '+e.title,videoId:e.videoId},...(e.id==='cycleout'?[{type:'youtube',title:'Global Cycling Network — técnica de frenagem',videoId:'wX4tFn4RzrU'}]:[])],effects,measurements:[],sets:0,reps:0,shareTitle:false};
@@ -352,25 +486,28 @@ function fitnessCampaignOptions_(options){
  if(!['none','open','closed'].includes(type))throw Error('Tipo de campanha inválido.');
  const interval=type==='open'?Number(o.interval):0;
  if(type==='open'&&(!Number.isInteger(interval)||interval<1||interval>365))throw Error('Informe um intervalo de reagendamento de 1 a 365 dias.');
- return {type,interval,study:o.studyCampaign===true};
+ return {type,interval,study:o.studyCampaign===true,path:o.pathCampaign===true};
 }
 function installFitness(input,selected,options){
  const email=auth_();return lock_(()=>{
   const c=requireChar_(email),plan=fitnessPlan_(input),groups=FITNESS_GROUPS,method=FITNESS_METHODS[plan.profile.method],cfg=fitnessCampaignOptions_(options);
   if(!Array.isArray(selected)||!selected.length||selected.length>30||new Set(selected).size!==selected.length||selected.some(x=>typeof x!=='string'))throw Error('Selecione os treinamentos ou aulas.');
+  const path=plan.profile.method==='path'?fitnessPath_(plan.profile.pathId):null,methodKey=path?'path:'+path.id:plan.profile.method,methodName=path?path.name:method.name;
+  if(cfg.path&&(!path||cfg.type!=='none'||cfg.study))throw Error('Selecione apenas a campanha fechada da trilha.');
   const selection=[];
   if(plan.profile.method==='free'){
    for(const [g,entries] of Object.entries(plan.training))selection.push({key:'training:'+g,kind:'training',id:g,title:'Treino — '+groups[g].name,attribute:groups[g].attribute,entries});
   }else{
-   for(const session of plan.sessions)selection.push({key:'session:'+session.id,kind:'session',id:session.id,title:method.name+' — '+session.title,attribute:session.attribute,entries:session.entries,missing:session.missing});
+   for(const session of plan.sessions)selection.push({key:'session:'+session.id,kind:'session',id:session.id,title:(path?'Prática':method.name)+' — '+session.title,attribute:session.attribute,entries:session.entries,missing:session.missing});
   }
-  for(const [g,entries] of Object.entries(plan.learning))selection.push({key:'learning:'+g,kind:'learning',id:g,title:'Academia — aprender: '+groups[g].name,attribute:'INT',entries});
+  if(path){for(const stage of plan.learningSessions)selection.push({key:'learn-session:'+stage.id,kind:'learning-session',id:stage.id,title:'Estudar — '+stage.title,attribute:'INT',entries:stage.entries});selection.sort((a,b)=>path.ids.indexOf(a.id)-path.ids.indexOf(b.id));}
+  else for(const [g,entries] of Object.entries(plan.learning))selection.push({key:'learning:'+g,kind:'learning',id:g,title:'Academia — aprender: '+groups[g].name,attribute:'INT',entries});
   if(selected.some(key=>!selection.some(x=>x.key===key)))throw Error('Seleção indisponível. Revise o questionário.');
   const picks=selection.filter(x=>selected.includes(x.key)),activeSkills=table_('Habilidades').filter(s=>s.ativo===true).map(s=>s.id);
   const allMissions=table_('Missoes'),allCampaigns=table_('Campanhas'),now=now_();
   const records=picks.map(x=>{
-   const learn=x.kind==='learning',structured=x.kind==='session',a=x.attribute;
-   const id=structured?'fitness-method:'+c.id+':'+plan.profile.method+':'+x.id+':'+x.entries.map(e=>e.id).join('.'):'fitness:'+c.id+':'+x.kind+':'+x.id+':'+x.entries.map(e=>e.id).join('.');
+   const learn=x.kind==='learning'||x.kind==='learning-session',structured=x.kind==='session',a=x.attribute;
+   const id=path?'fitness-path:'+c.id+':'+path.id+':'+(learn?'study':'practice')+':'+x.id:structured?'fitness-method:'+c.id+':'+plan.profile.method+':'+x.id+':'+x.entries.map(e=>e.id).join('.'):'fitness:'+c.id+':'+x.kind+':'+x.id+':'+x.entries.map(e=>e.id).join('.');
    const old=allMissions.find(m=>m.id===id);
    if(old){if(old.owner!==email||old.ativo!==true)throw Error('Missão arquivada ou indisponível: '+x.title);return {record:old,learn,existing:true};}
    const tasks=x.entries.map((e,i)=>{
@@ -388,16 +525,17 @@ function installFitness(input,selected,options){
    if(!batch.length)throw Error('Selecione missões da categoria '+(scope==='study'?'de estudo':'de treino')+' para criar a campanha.');
    if(batch.length>30)throw Error('Divida a campanha em partes menores.');
    const ids=batch.map(x=>x.record.id);
-   const id='fitness-campaign:'+c.id+':'+plan.profile.method+':'+scope+':'+type+':'+interval+':'+ids.join('|');
+   const id='fitness-campaign:'+c.id+':'+methodKey+':'+scope+':'+type+':'+interval+':'+ids.join('|');
    const old=allCampaigns.find(x=>x.id===id);
    if(old){if(old.owner!==email||old.ativo!==true)throw Error('Campanha arquivada ou indisponível. Restaure a campanha existente.');campaigns.push({record:old,existing:true});return;}
-   const title=(scope==='study'?'Academia — estudos: ':'Caminho de treino — ')+method.name;
+   const title=(scope==='path'?'Trilha técnica — ':scope==='study'?'Academia — estudos: ':'Caminho de treino — ')+methodName;
    const a=scope==='study'?'INT':batch[0].record.atributo;
    const snapshots=batch.map(x=>({id:x.record.id,snapshot:missionSnapshot_(x.record)}));
    const snapshotCfg={id,title,type,interval,measurements:[],group:'preview-00000000-0000-0000-0000-000000000000',batch:snapshots};
    if(snapshots.some(x=>JSON.stringify({...x.snapshot,campaign:snapshotCfg}).length>44000))throw Error('A campanha excede o limite da planilha. Selecione menos sessões ou instale as missões separadamente.');
-   campaigns.push({record:{id,owner:email,titulo:title,descricao:scope==='study'?'Percurso de estudo; não exige prática.':'Sessões escolhidas pelo jogador; respeite condições de prática e recuperação. Não há frequência de treino ou desempenho impostos.',atributo:a,tipo:type,intervalo_dias:interval,missoes_json:JSON.stringify(ids),medicoes_json:'[]',ativo:true,atualizado_em:now},existing:false});
+   campaigns.push({record:{id,owner:email,titulo:title,descricao:scope==='path'?'Estudo e prática conforme questionário, em ordem técnica. Uma aula não certifica capacidade física. Sem metas de desempenho.':scope==='study'?'Percurso de estudo; não exige prática.':'Sessões escolhidas pelo jogador; respeite condições de prática e recuperação. Não há frequência de treino ou desempenho impostos.',atributo:a,tipo:type,intervalo_dias:interval,missoes_json:JSON.stringify(ids),medicoes_json:'[]',ativo:true,atualizado_em:now},existing:false});
   }
+  if(cfg.path)prepareCampaign('path',records,'closed',0);
   if(cfg.type!=='none')prepareCampaign('training',records.filter(x=>!x.learn),cfg.type,cfg.interval);
   if(cfg.study)prepareCampaign('study',records.filter(x=>x.learn),'closed',0);
   for(const x of records)if(!x.existing){write_('Missoes',x.record);activityLog_(c,'mission',false,x.record.id);}

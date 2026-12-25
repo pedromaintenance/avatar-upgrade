@@ -18,7 +18,7 @@ assert(!fitnessPlan_({...home,location:'gym',equipment:[],answers:{boxshadow:'re
 const c=FITNESS_CATALOG;
 assert.equal(c.length,new Set(c.map(x=>x.id)).size);assert(c.every(x=>/^[A-Za-z0-9_-]{11}$/.test(x.videoId)));
 for(const e of c){for(const k of e.equipment)assert(k in FITNESS_EQUIPMENT);for(const k of e.prerequisites)assert(c.some(x=>x.id===k)); for(const learning of [true,false]){let t=fitnessTask_(e,learning,['musculacao','aerobica','mobilidade','artes-marciais']);assert.equal(t.sets,0);assert.equal(t.reps,0);assert.equal(t.domain,learning?'study':'physical');assert(t.materials[0].videoId);assert(t.effects.some(x=>x.type==='attribute'));}}
-assert.equal(c.length,76);assert.equal(Object.keys(FITNESS_GROUPS).length,16);
+assert.equal(c.length,96);assert.equal(Object.keys(FITNESS_GROUPS).length,16);
 assert.equal(Object.keys(FITNESS_PRESETS).length,7);
 for(const e of c){assert(e.cue&&e.cue.length>30);assert(e.locations.length);assert(e.locations.every(l=>FITNESS_GROUPS[e.group].locations.includes(l)&&e.equipment.every(k=>FITNESS_LOCATION_EQUIPMENT[l].includes(k))));}
 for(const preset of Object.values(FITNESS_PRESETS))assert(preset.groups.every(g=>g in FITNESS_GROUPS));
@@ -30,7 +30,7 @@ const mind={location:'home',groups:['pilates','yoga','taichi','dance','balance',
 let mp=fitnessPlan_(mind);assert(mp.training.pilates.some(e=>e.id==='pelvictilt'));assert(mp.training.yoga.some(e=>e.id==='chairyoga'));assert(mp.learning.taichi.some(e=>e.id==='taiintro'));assert(mp.blocked.some(e=>e.id==='cloudhands'));assert(mp.learning.strength.some(e=>e.id==='stepup'));
 assert(!fitnessPlan_({...mind,answers:{stepup:'ready'}}).training.strength);assert(fitnessPlan_({...mind,equipment:['step'],answers:{stepup:'ready'}}).training.strength.some(e=>e.id==='stepup'));
 assert(fitnessTask_(c.find(e=>e.id==='cycleout'),false,['aerobica']).materials.length===2);
-assert.equal(Object.keys(FITNESS_METHODS).length,13);assert.equal(FITNESS_PATHS.length,9);
+assert.equal(Object.keys(FITNESS_METHODS).length,14);assert.equal(FITNESS_PATHS.length,16);
 for(const ids of Object.values(FITNESS_PATTERNS))assert(ids.every(id=>c.some(e=>e.id===id)));
 for(const path of FITNESS_PATHS)assert(path.ids.every(id=>c.some(e=>e.id===id&&e.group===path.group)));
 for(const method of Object.values(FITNESS_METHODS)){
@@ -46,7 +46,7 @@ const full={location:'home',groups:['strength','core','gym'],equipment:[],method
 let fp=fitnessPlan_(full);assert.equal(fp.sessions.length,1);assert.deepEqual(fp.sessions[0].entries.map(e=>e.id),['wall','squat','hiphinge','bird','pronew']);assert(fp.sessions[0].missing.includes('Puxar'));assert(!fp.sessions[0].entries.some(e=>e.id==='rowmachine'));
 assert.equal(fitnessPlan_({...full,ready:false}).sessions.length,0);
 const all={location:'gym',groups:Object.keys(FITNESS_GROUPS),equipment:FITNESS_LOCATION_EQUIPMENT.gym,ready:true,answers:Object.fromEntries(c.map(e=>[e.id,'ready']))};
-for(const id of Object.keys(FITNESS_METHODS).filter(x=>x!=='free')){
+for(const id of Object.keys(FITNESS_METHODS).filter(x=>!['free','path'].includes(x))){
  const plan=fitnessPlan_({...all,method:id});
  assert(plan.sessions.length>0,id);
  assert.equal(new Set(plan.sessions.flatMap(s=>s.entries.map(e=>e.id))).size,plan.sessions.flatMap(s=>s.entries).length,id);
@@ -55,6 +55,15 @@ for(const id of Object.keys(FITNESS_METHODS).filter(x=>x!=='free')){
 const ppl=fitnessPlan_({...all,method:'ppl'});assert.deepEqual(ppl.sessions.map(s=>s.id),['push','pull','legs']);assert(ppl.sessions.find(s=>s.id==='pull').entries.some(e=>e.id==='rowmachine'));
 const kata=fitnessPlan_({location:'home',method:'martial',groups:['karate'],equipment:[],ready:true,answers:{karatebase:'ready',heian3:'ready',heian2:'unknown'}});assert(kata.blocked.some(b=>b.id==='heian3'));assert(kata.learning.karate.some(e=>e.id==='heian2'));
 assert.throws(()=>fitnessPlan_({...full,method:'forged'}),/inválido/);
+assert.equal(FITNESS_SKILLS.length,44);
+assert(c.every(e=>e.skillIds.length===2&&e.skillIds.every(id=>FITNESS_SKILLS.some(s=>s.id===id))));
+assert(c.every(e=>FITNESS_SKILLS.find(s=>s.id===e.skillIds[1]).pai_id===e.skillIds[0]));
+const pathPlan=fitnessPlan_({location:'home',method:'path',pathId:'flexoes',groups:['strength'],equipment:[],ready:true,answers:{wall:'ready',incline:'unknown',kneepush:'unknown',push:'ready'}});
+assert(pathPlan.sessions.some(x=>x.id==='wall'));
+assert(pathPlan.learningSessions.some(x=>x.id==='incline'));
+const godan=fitnessPlan_({...all,method:'path',pathId:'karate'});
+assert(godan.learningSessions.some(x=>x.id==='heian5'));assert(!godan.sessions.some(x=>x.id==='heian5'));
+assert.throws(()=>fitnessPlan_({...full,method:'path',pathId:'fake'}),/trilha/);
 return c.length;
 `)(assert);
 let html=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
@@ -77,7 +86,7 @@ initDatabase();save('character',{nome:'Pedro'});
 let q={location:'home',groups:['strength','yoga'],equipment:[],answers:{wall:'preferred',squat:'ready',chairyoga:'unknown'},ready:true};let res=previewFitness(q);
 assert.equal(res.training.strength.length,2);assert.equal(res.learning.yoga.length,1);
 assert.equal(getFitnessAssistant().profile.ready,undefined);
-assert.equal(getFitnessAssistant().catalog.length,76);
+assert.equal(getFitnessAssistant().catalog.length,96);
 assert.equal(installFitness(q,['training:strength','learning:yoga']).created,2);
 assert.equal(installFitness(q,['training:strength','learning:yoga']).created,0);
 assert.throws(()=>installFitness({...q,ready:false},['training:strength']),/indisponível/);
@@ -109,6 +118,23 @@ const open=installFitness(structured,selection.slice(0,3),{trainingCampaign:'ope
 const firstMission=getState().missions.find(x=>x.id===mids[0]);assert(JSON.parse(firstMission.tarefas_json)[0].materials.some(m=>m.type==='link'&&m.url.includes('acsm.org')));
 const group=start('campaign',camp.id);const instances=getState().instances.filter(x=>x.id.startsWith(group+':'));assert.equal(instances.length,3);assert.throws(()=>complete(instances[1].id,instances[1].snapshot.tasks[0].id,{}),/anterior/);
 email='c@example.test';assert.equal(getState().campaigns.length,0);assert.throws(()=>start('campaign',camp.id),/indisponível/);
+email='p@example.test';
+const sk=installFitnessSkills();assert.equal(sk.created,44);assert.equal(sk.status.available,44);assert.equal(installFitnessSkills().created,0);
+const leaf=table_('Habilidades').find(x=>x.id===FITNESS_CATALOG.find(e=>e.id==='wall').skillIds[1]);
+assert(leaf);write_('Habilidades',{...leaf,nome:'Nome personalizado'},leaf);
+assert.equal(installFitnessSkills().created,0);assert.equal(table_('Habilidades').find(x=>x.id===leaf.id).nome,'Nome personalizado');
+const pq={location:'home',method:'path',pathId:'flexoes',groups:['strength'],equipment:[],ready:true,answers:{wall:'preferred',incline:'unknown',kneepush:'unknown'}};
+const pp=previewFitness(pq);assert.equal(pp.sessions.length,1);assert.equal(pp.learningSessions.length,2);
+const prev=getState().instances.length;
+const run=installFitness(pq,['learn-session:kneepush','learn-session:incline','session:wall'],{pathCampaign:true});
+assert.equal(run.created,3);assert.equal(run.campaignsCreated,1);assert.equal(getState().instances.length,prev);
+const pc=getState().campaigns.find(x=>x.id===run.campaignIds[0]);const stages=JSON.parse(pc.missoes_json);assert(stages[0].endsWith(':wall'));assert(stages[1].endsWith(':incline'));assert(stages[2].endsWith(':kneepush'));
+const tasks=stages.map(id=>JSON.parse(getState().missions.find(m=>m.id===id).tarefas_json));assert(tasks.every(t=>t.length===1));assert(tasks[0][0].effects.some(e=>e.id===leaf.id));assert.equal(tasks[1][0].domain,'study');
+assert.equal(installFitness(pq,['session:wall','learn-session:incline','learn-session:kneepush'],{pathCampaign:true}).created,0);
+assert.throws(()=>installFitness(pq,['session:wall'],{pathCampaign:true,studyCampaign:true}),/apenas/);
+write_('Habilidades',{...table_('Habilidades').find(x=>x.id===leaf.id),ativo:false},table_('Habilidades').find(x=>x.id===leaf.id));assert.equal(installFitnessSkills().status.archived,1);
+email='c@example.test';assert.equal(getFitnessAssistant().skillStatus.archived,1);assert.equal(getState().xp.general,0);assert(!getState().campaigns.some(x=>x.id===pc.id));
+console.log('PASS: árvore compartilhada idempotente, preservação de edições, trilha mista fechada e XP separado.');
 console.log('PASS: 12 métodos, sessões estruturadas, lacunas, campanha fechada e aberta, aulas separadas, idempotência, prontidão e XP.');
 
 `)(assert);
@@ -119,7 +145,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const button=(title,action)=>'<button data-action="'+action+'">'+esc(title)+'</button>',el=(label,h)=>'<label>'+esc(label)+h+'</label>',sel=(name,opts,v)=>'<select name="'+name+'">'+opts.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===v?'selected':'')+'>'+esc(o.nome)+'</option>').join('')+'</select>';
 function render(){};function call(){throw Error('Unexpected server call');}
 `+code+ui+`
-fitOwner='test';fitData={catalog:FITNESS_CATALOG,groups:FITNESS_GROUPS,equipment:FITNESS_EQUIPMENT,locations:FITNESS_LOCATIONS,locationEquipment:FITNESS_LOCATION_EQUIPMENT,presets:FITNESS_PRESETS,methods:FITNESS_METHODS,paths:FITNESS_PATHS,answers:FITNESS_ANSWERS};
+fitOwner='test';fitData={catalog:FITNESS_CATALOG,groups:FITNESS_GROUPS,equipment:FITNESS_EQUIPMENT,locations:FITNESS_LOCATIONS,locationEquipment:FITNESS_LOCATION_EQUIPMENT,presets:FITNESS_PRESETS,methods:FITNESS_METHODS,paths:FITNESS_PATHS,skillTree:FITNESS_SKILLS,skillStatus:{available:0,missing:44,total:44,archived:0},answers:FITNESS_ANSWERS};
 fitInput={location:'home',groups:['strength','yoga','pilates'],equipment:[],answers:{wall:'preferred'},ready:true};
 let form=fitView();assert(form.includes('Flexão na parede'));assert(form.includes('Yoga sentado'));assert(form.includes('Atalho por modalidade'));assert(!form.includes('Cadeira extensora'));assert(!form.includes('data-fit-answer="walkout"'));
 fitInput={location:'outdoor',groups:['outdoor'],equipment:['route'],answers:{walkout:'ready',cycleout:'ready'},ready:true};form=fitView();assert(form.includes('Caminhada em percurso seguro'));assert(form.includes('Capacete de ciclismo'));assert(!form.includes('data-fit-answer="legpress"'));
@@ -127,8 +153,13 @@ fitResult=fitnessPlan_(fitInput);assert(fitView().includes('Caminhe em um trajet
 fitInput={location:'home',method:'fullbody',groups:['strength','core'],equipment:[],answers:{wall:'preferred',squat:'ready'},ready:true};
 fitResult=null;form=fitView();assert(form.includes('Método de organização'));assert(form.includes('Full Body'));assert(form.includes('Progressões técnicas recomendadas'));
 fitResult=fitnessPlan_(fitInput);let view=fitView();assert(view.includes('Sessão parcial'));assert(view.includes('Puxar'));assert(view.includes('Organizar em campanhas'));assert(view.includes('session:total'));
+fitInput={location:'home',method:'path',pathId:'flexoes',groups:['strength'],equipment:[],answers:{wall:'ready',incline:'unknown'},ready:true};fitResult=null;
+form=fitView();assert(form.includes('fitPath'));assert(form.includes('fitSkillsInstall'));assert(!form.includes('data-fit-answer="squat"'));assert(form.includes('data-fit-answer="wall"'));
+fitResult=fitnessPlan_(fitInput);view=fitView();assert(view.includes('fitPathCampaign'));assert(view.includes('learn-session:incline'));
 console.log('PASS: renderização do formulário para casa e ar livre, filtros e prévia específica.');
 `)(assert);
 const page=fs.readFileSync(path.join(__dirname,'../docs/fitness/index.html'),'utf8');for(const x of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(x[1]);
 const generated=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/fitness/catalog.json'),'utf8'));assert.equal(generated.exercises.length,result);assert(generated.exercises.every(x=>x.materials.length));
-assert.equal(Object.keys(generated.methods).length,13);assert.equal(generated.paths.length,9);
+assert.equal(Object.keys(generated.methods).length,14);assert.equal(generated.paths.length,16);
+
+assert.equal(generated.skillTree.length,44);assert(generated.exercises.every(e=>e.skillIds.length===2));
