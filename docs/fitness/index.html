@@ -14,6 +14,7 @@
 <h1>Biblioteca do Mestre de Treino</h1>
 <p class="muted">Catálogo público de técnicas, equipamentos e referências para montar missões personalizadas no aplicativo. Não contém perfis, medições ou treinos pessoais.</p>
 <p><a href="catalog.json">Catálogo JSON</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/">Orientações gerais de atividade física — AHA</a></p>
+<section class="card"><h2>Métodos e sessões</h2><label>Escolher método<select id="method"><option value="">Selecione</option></select></label><div id="method-detail"></div><details><summary>Progressões técnicas</summary><div id="paths"></div></details></section>
 <div class="toolbar">
 <label>Buscar movimento<input id="search" type="search" placeholder="Ex.: flexão, kata, bicicleta"></label>
 <label>Modalidade<select id="group"><option value="">Todas</option></select></label>
@@ -27,6 +28,20 @@
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 let data;
 const normalize=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function methodRender(){
+ if(!data)return;
+ const id=$('method').value,m=data.methods[id],box=$('method-detail');box.replaceChildren();
+ if(!m)return;
+ box.append(el('p',m.description));
+ if(m.perExercise)box.append(el('p','Uma sessão por exercício elegível na modalidade; o jogador escolhe na prévia.'));
+ const list=el('ul');
+ for(const session of m.sessions||[]){
+  const li=el('li'),content=session.slots?session.slots.map(x=>x[0]+(x[2]?' (opcional)':'')).join(' · '):session.entries.map(id=>data.exercises.find(e=>e.id===id)?.title||id).join(' · ');
+  li.append(el('b',session.title),el('p',content,'muted'));list.append(li);
+ }
+ if(list.children.length)box.append(list);
+ if(m.source){const a=el('a',m.source.title);a.href=m.source.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}
+}
 function render(){
  if(!data)return;
  const term=normalize($('search').value),group=$('group').value,loc=$('location').value;
@@ -42,7 +57,7 @@ function render(){
   const ul=el('ul',undefined,'materials');for(const m of e.materials){const li=el('li'),link=el('a',m.title);link.href='https://www.youtube.com/watch?v='+encodeURIComponent(m.videoId);link.target='_blank';link.rel='noopener noreferrer';li.append(link);ul.append(li)}a.append(ul);$('results').append(a)
  }
 }
-(async()=>{try{const response=await fetch('catalog.json');if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();for(const [id,g] of Object.entries(data.groups)){const o=el('option',g.name);o.value=id;$('group').append(o)}for(const [id,v] of Object.entries(data.locations)){const o=el('option',v);o.value=id;$('location').append(o)}for(const id of ['search','group','location'])$(id).addEventListener(id==='search'?'input':'change',render);render()}catch(e){$('count').textContent='Não foi possível carregar o catálogo: '+e.message}})();
+(async()=>{try{const response=await fetch('catalog.json');if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();for(const [id,m] of Object.entries(data.methods)){const o=el('option',m.name);o.value=id;$('method').append(o)}$('method').addEventListener('change',methodRender);$('method').value='fullbody';methodRender();for(const path of data.paths){$('paths').append(el('p',path.name+': '+path.ids.map(id=>data.exercises.find(e=>e.id===id)?.title||id).join(' → ')))}for(const [id,g] of Object.entries(data.groups)){const o=el('option',g.name);o.value=id;$('group').append(o)}for(const [id,v] of Object.entries(data.locations)){const o=el('option',v);o.value=id;$('location').append(o)}for(const id of ['search','group','location'])$(id).addEventListener(id==='search'?'input':'change',render);render()}catch(e){$('count').textContent='Não foi possível carregar o catálogo: '+e.message}})();
 </script>
 </body>
 </html>

@@ -265,6 +265,899 @@
       ]
     }
   },
+  "methods": {
+    "free": {
+      "name": "Livre — por modalidade",
+      "description": "Mantém o agrupamento original por área; escolha os movimentos individualmente.",
+      "groups": []
+    },
+    "fullbody": {
+      "name": "Full Body — corpo inteiro",
+      "description": "Uma sessão reúne padrões de empurrar, puxar, pernas e centro. Se faltar um padrão, a prévia identifica a lacuna.",
+      "groups": [
+        "strength",
+        "core",
+        "gym"
+      ],
+      "source": {
+        "title": "ACSM — princípios de treinamento resistido",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+      },
+      "sessions": [
+        {
+          "id": "total",
+          "title": "Corpo inteiro",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Empurrar",
+              [
+                "pushH",
+                "pushV"
+              ]
+            ],
+            [
+              "Puxar",
+              [
+                "pullH",
+                "pullV"
+              ]
+            ],
+            [
+              "Pernas — joelhos",
+              [
+                "squat",
+                "single"
+              ]
+            ],
+            [
+              "Quadril/posterior",
+              [
+                "posterior",
+                "ham"
+              ]
+            ],
+            [
+              "Centro",
+              [
+                "core"
+              ]
+            ],
+            [
+              "Controle escapular",
+              [
+                "scap"
+              ],
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    "ab": {
+      "name": "AB — superiores / inferiores",
+      "description": "Duas sessões: membros superiores e membros inferiores/centro. A e B são modelos, sem dias ou dose impostos.",
+      "groups": [
+        "strength",
+        "core",
+        "gym"
+      ],
+      "source": {
+        "title": "ACSM — princípios de treinamento resistido",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+      },
+      "sessions": [
+        {
+          "id": "a",
+          "title": "A — Superiores",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Empurrar horizontal",
+              [
+                "pushH"
+              ]
+            ],
+            [
+              "Puxar horizontal",
+              [
+                "pullH"
+              ]
+            ],
+            [
+              "Empurrar vertical",
+              [
+                "pushV"
+              ],
+              true
+            ],
+            [
+              "Puxar vertical",
+              [
+                "pullV"
+              ],
+              true
+            ],
+            [
+              "Controle escapular",
+              [
+                "scap"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "id": "b",
+          "title": "B — Inferiores e centro",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Agachar",
+              [
+                "squat"
+              ]
+            ],
+            [
+              "Quadril/posterior",
+              [
+                "posterior",
+                "ham"
+              ]
+            ],
+            [
+              "Unilateral",
+              [
+                "single"
+              ],
+              true
+            ],
+            [
+              "Panturrilhas",
+              [
+                "calf"
+              ],
+              true
+            ],
+            [
+              "Centro",
+              [
+                "core"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "abc": {
+      "name": "ABC — peito, costas, pernas e ombros",
+      "description": "A: peito e centro; B: costas; C: pernas e ombros. Uma divisão possível, não uma rotina semanal obrigatória.",
+      "groups": [
+        "strength",
+        "core",
+        "gym"
+      ],
+      "source": {
+        "title": "ACSM — princípios de treinamento resistido",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+      },
+      "sessions": [
+        {
+          "id": "a",
+          "title": "A — Peito e centro",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Empurrar horizontal",
+              [
+                "pushH"
+              ]
+            ],
+            [
+              "Centro",
+              [
+                "core"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "b",
+          "title": "B — Costas",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Puxar horizontal",
+              [
+                "pullH"
+              ]
+            ],
+            [
+              "Puxar vertical",
+              [
+                "pullV"
+              ]
+            ],
+            [
+              "Controle escapular",
+              [
+                "scap"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "id": "c",
+          "title": "C — Pernas e ombros",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Agachar",
+              [
+                "squat"
+              ]
+            ],
+            [
+              "Quadril/posterior",
+              [
+                "posterior",
+                "ham"
+              ]
+            ],
+            [
+              "Ombros",
+              [
+                "pushV"
+              ]
+            ],
+            [
+              "Unilateral",
+              [
+                "single"
+              ],
+              true
+            ],
+            [
+              "Panturrilhas",
+              [
+                "calf"
+              ],
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    "ppl": {
+      "name": "Push / Pull / Legs",
+      "description": "Três sessões por padrão: empurrar, puxar e pernas. A retração escapular não substitui uma puxada resistida.",
+      "groups": [
+        "strength",
+        "core",
+        "gym"
+      ],
+      "source": {
+        "title": "ACSM — princípios de treinamento resistido",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+      },
+      "sessions": [
+        {
+          "id": "push",
+          "title": "Push — Empurrar",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Empurrar horizontal",
+              [
+                "pushH"
+              ]
+            ],
+            [
+              "Empurrar vertical",
+              [
+                "pushV"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "pull",
+          "title": "Pull — Puxar",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Puxar horizontal",
+              [
+                "pullH"
+              ]
+            ],
+            [
+              "Puxar vertical",
+              [
+                "pullV"
+              ]
+            ],
+            [
+              "Controle escapular",
+              [
+                "scap"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "id": "legs",
+          "title": "Legs — Pernas e centro",
+          "attribute": "FOR",
+          "slots": [
+            [
+              "Agachar",
+              [
+                "squat"
+              ]
+            ],
+            [
+              "Quadril/posterior",
+              [
+                "posterior"
+              ]
+            ],
+            [
+              "Flexão de joelhos",
+              [
+                "ham"
+              ],
+              true
+            ],
+            [
+              "Extensão de joelhos",
+              [
+                "knee"
+              ],
+              true
+            ],
+            [
+              "Unilateral",
+              [
+                "single"
+              ],
+              true
+            ],
+            [
+              "Panturrilhas",
+              [
+                "calf"
+              ],
+              true
+            ],
+            [
+              "Centro",
+              [
+                "core"
+              ],
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    "circuit": {
+      "name": "Circuito funcional — estações",
+      "description": "Organização por estações de movimentos familiares, com pausas livres. Não há voltas, cronômetro, velocidade ou intensidade exigidos.",
+      "groups": [
+        "strength",
+        "core",
+        "cardio",
+        "mobility",
+        "balance",
+        "dance"
+      ],
+      "source": {
+        "title": "American Heart Association — atividade física e pressão arterial",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+      },
+      "cue": "Passe para a próxima estação somente após recuperar-se; não há circuito cronometrado nem obrigação de repetir estações.",
+      "sessions": [
+        {
+          "id": "stations",
+          "title": "Estações funcionais",
+          "attribute": "CON",
+          "slots": [
+            [
+              "Pernas",
+              [
+                "squat",
+                "single"
+              ]
+            ],
+            [
+              "Parte superior",
+              [
+                "pushH",
+                "scap"
+              ]
+            ],
+            [
+              "Coordenação de baixo impacto",
+              [
+                "cardioLow"
+              ]
+            ],
+            [
+              "Centro",
+              [
+                "core"
+              ]
+            ],
+            [
+              "Mobilidade ou equilíbrio",
+              [
+                "mobility",
+                "balance"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "continuous": {
+      "name": "Aeróbico contínuo",
+      "description": "Uma missão por modalidade aeróbica conhecida e de baixo impacto; escolha apenas a que pretende fazer. Sem duração ou ritmo numérico.",
+      "groups": [
+        "cardio",
+        "dance",
+        "outdoor",
+        "gymcardio"
+      ],
+      "source": {
+        "title": "American Heart Association — atividade física e pressão arterial",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+      },
+      "cue": "Faça a atividade escolhida em ritmo confortável e dentro das orientações aplicáveis; encerre quando precisar.",
+      "perExercise": "cardioLow"
+    },
+    "interval": {
+      "name": "Aeróbico alternado — esforço confortável e recuperação",
+      "description": "Uma missão por modalidade conhecida, alternando atividade confortável e recuperação conforme orientação. Não é HIIT, tiros ou treinamento exaustivo.",
+      "groups": [
+        "cardio",
+        "outdoor",
+        "gymcardio"
+      ],
+      "source": {
+        "title": "American Heart Association — atividade física e pressão arterial",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/"
+      },
+      "cue": "Se a alternância for adequada à sua orientação profissional, alterne trechos de atividade confortável e recuperação; não use tiros, períodos fixos ou aumento de intensidade por XP.",
+      "perExercise": "cardioLow"
+    },
+    "mobility": {
+      "name": "Mobilidade e equilíbrio",
+      "description": "Sessões distintas de mobilidade e controle postural; escolhas conforme a experiência, sem amplitudes ou sustentações máximas.",
+      "groups": [
+        "mobility",
+        "balance"
+      ],
+      "sessions": [
+        {
+          "id": "mobility",
+          "title": "Mobilidade articular",
+          "attribute": "DES",
+          "groups": [
+            "mobility"
+          ],
+          "entries": [
+            "cheststretch",
+            "calfstretch",
+            "quadstretch",
+            "hamstretch",
+            "hipankle",
+            "catcow",
+            "wallangel"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "Equilíbrio com apoio",
+          "attribute": "DES",
+          "groups": [
+            "balance"
+          ],
+          "entries": [
+            "tandem",
+            "singlebalance"
+          ]
+        }
+      ]
+    },
+    "yoga": {
+      "name": "Yoga — fundamentos e postura",
+      "description": "Sequência de posturas acessíveis, depois equilíbrio e inclinação. As práticas não exigem retenção da respiração.",
+      "groups": [
+        "yoga"
+      ],
+      "sessions": [
+        {
+          "id": "base",
+          "title": "Postura e mobilidade",
+          "attribute": "DES",
+          "groups": [
+            "yoga"
+          ],
+          "entries": [
+            "chairyoga",
+            "mountain",
+            "yogacat"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "Equilíbrio e mobilidade lateral",
+          "attribute": "DES",
+          "groups": [
+            "yoga"
+          ],
+          "entries": [
+            "yogatree",
+            "yogaside"
+          ]
+        }
+      ]
+    },
+    "pilates": {
+      "name": "Pilates solo — controle e estabilidade",
+      "description": "Fundamentos da posição pélvica e controle de membros inferiores; movimentos do solo, sem metas de repetições.",
+      "groups": [
+        "pilates"
+      ],
+      "sessions": [
+        {
+          "id": "base",
+          "title": "Controle da pelve",
+          "attribute": "FOR",
+          "groups": [
+            "pilates"
+          ],
+          "entries": [
+            "pelvictilt",
+            "heelslide",
+            "fallout"
+          ]
+        },
+        {
+          "id": "hip",
+          "title": "Estabilidade lateral do quadril",
+          "attribute": "FOR",
+          "groups": [
+            "pilates"
+          ],
+          "entries": [
+            "clam"
+          ]
+        }
+      ]
+    },
+    "taichi": {
+      "name": "Tai chi — formas em sequência",
+      "description": "Sessões por base de deslocamento e formas já conhecidas; a progressão não é concedida pelo XP.",
+      "groups": [
+        "taichi"
+      ],
+      "sessions": [
+        {
+          "id": "base",
+          "title": "Base e transferência de peso",
+          "attribute": "DES",
+          "groups": [
+            "taichi"
+          ],
+          "entries": [
+            "taiintro"
+          ]
+        },
+        {
+          "id": "forms",
+          "title": "Formas — mãos como nuvens e chicote simples",
+          "attribute": "DES",
+          "groups": [
+            "taichi"
+          ],
+          "entries": [
+            "cloudhands",
+            "singlewhip"
+          ]
+        }
+      ]
+    },
+    "martial": {
+      "name": "Artes marciais — trilhas técnicas",
+      "description": "Fundamentos, sombra, katas e prática supervisionada em sessões distintas por arte. Sem sparring ou metas de impacto.",
+      "groups": [
+        "boxing",
+        "muay",
+        "karate",
+        "bjj"
+      ],
+      "sessions": [
+        {
+          "id": "box-base",
+          "title": "Boxe — base e deslocamento",
+          "attribute": "DES",
+          "groups": [
+            "boxing"
+          ],
+          "entries": [
+            "boxbase"
+          ]
+        },
+        {
+          "id": "box-shadow",
+          "title": "Boxe — sombra e combinações",
+          "attribute": "DES",
+          "groups": [
+            "boxing"
+          ],
+          "entries": [
+            "boxjab",
+            "boxhook",
+            "boxshadow"
+          ]
+        },
+        {
+          "id": "box-supervised",
+          "title": "Boxe — material supervisionado",
+          "attribute": "DES",
+          "groups": [
+            "boxing"
+          ],
+          "entries": [
+            "boxmitt",
+            "boxbag"
+          ]
+        },
+        {
+          "id": "muay-base",
+          "title": "Muay Thai — base",
+          "attribute": "DES",
+          "groups": [
+            "muay"
+          ],
+          "entries": [
+            "muaibase"
+          ]
+        },
+        {
+          "id": "muay-shadow",
+          "title": "Muay Thai — sombra",
+          "attribute": "DES",
+          "groups": [
+            "muay"
+          ],
+          "entries": [
+            "muaishadow",
+            "muayteep"
+          ]
+        },
+        {
+          "id": "muay-supervised",
+          "title": "Muay Thai — material supervisionado",
+          "attribute": "DES",
+          "groups": [
+            "muay"
+          ],
+          "entries": [
+            "muaymitt",
+            "muaybag"
+          ]
+        },
+        {
+          "id": "karate-base",
+          "title": "Karatê — kihon e bases",
+          "attribute": "DES",
+          "groups": [
+            "karate"
+          ],
+          "entries": [
+            "karatebase"
+          ]
+        },
+        {
+          "id": "karate-kata",
+          "title": "Karatê — katas fundamentais",
+          "attribute": "DES",
+          "groups": [
+            "karate"
+          ],
+          "entries": [
+            "taikyoku",
+            "heian",
+            "heian2",
+            "heian3",
+            "heian4"
+          ]
+        },
+        {
+          "id": "bjj-base",
+          "title": "Jiu-jitsu — movimentação no tatame",
+          "attribute": "DES",
+          "groups": [
+            "bjj"
+          ],
+          "entries": [
+            "bjjshrimp",
+            "bjjbridge",
+            "bjjstand"
+          ]
+        }
+      ]
+    }
+  },
+  "patterns": {
+    "pushH": [
+      "push",
+      "wall",
+      "incline",
+      "chestpress"
+    ],
+    "pushV": [
+      "shoulderpress"
+    ],
+    "pullH": [
+      "rowmachine"
+    ],
+    "pullV": [
+      "pulldown"
+    ],
+    "scap": [
+      "pronew"
+    ],
+    "squat": [
+      "squat",
+      "chair",
+      "legpress"
+    ],
+    "single": [
+      "lunge",
+      "stepup"
+    ],
+    "posterior": [
+      "hiphinge",
+      "bridge"
+    ],
+    "knee": [
+      "kneeextension",
+      "legextension"
+    ],
+    "ham": [
+      "hamcurl",
+      "legcurl"
+    ],
+    "hip": [
+      "hipabduction"
+    ],
+    "calf": [
+      "calfraise"
+    ],
+    "core": [
+      "crunch",
+      "bird",
+      "deadbug"
+    ],
+    "cardioLow": [
+      "march",
+      "stepjack",
+      "steptap",
+      "boxstep",
+      "walkout",
+      "cycleout",
+      "treadmillwalk",
+      "stationarycycle",
+      "elliptical"
+    ],
+    "mobility": [
+      "cheststretch",
+      "calfstretch",
+      "quadstretch",
+      "hamstretch",
+      "hipankle",
+      "catcow",
+      "wallangel"
+    ],
+    "balance": [
+      "tandem",
+      "singlebalance"
+    ]
+  },
+  "paths": [
+    {
+      "name": "Flexões",
+      "group": "strength",
+      "ids": [
+        "wall",
+        "incline",
+        "push"
+      ]
+    },
+    {
+      "name": "Agachamentos e variantes",
+      "group": "strength",
+      "ids": [
+        "chair",
+        "squat",
+        "lunge"
+      ]
+    },
+    {
+      "name": "Controle pélvico",
+      "group": "pilates",
+      "ids": [
+        "pelvictilt",
+        "heelslide",
+        "fallout"
+      ]
+    },
+    {
+      "name": "Yoga em pé",
+      "group": "yoga",
+      "ids": [
+        "mountain",
+        "yogaside",
+        "yogatree"
+      ]
+    },
+    {
+      "name": "Tai chi",
+      "group": "taichi",
+      "ids": [
+        "taiintro",
+        "cloudhands",
+        "singlewhip"
+      ]
+    },
+    {
+      "name": "Boxe",
+      "group": "boxing",
+      "ids": [
+        "boxbase",
+        "boxjab",
+        "boxhook",
+        "boxshadow",
+        "boxmitt"
+      ]
+    },
+    {
+      "name": "Muay Thai",
+      "group": "muay",
+      "ids": [
+        "muaibase",
+        "muaishadow",
+        "muayteep",
+        "muaymitt"
+      ]
+    },
+    {
+      "name": "Katas Shotokan",
+      "group": "karate",
+      "ids": [
+        "karatebase",
+        "taikyoku",
+        "heian",
+        "heian2",
+        "heian3",
+        "heian4"
+      ]
+    },
+    {
+      "name": "Equilíbrio",
+      "group": "balance",
+      "ids": [
+        "tandem",
+        "singlebalance"
+      ]
+    }
+  ],
   "exercises": [
     {
       "id": "squat",
@@ -1796,6 +2689,305 @@
           "type": "youtube",
           "title": "Sensei Jason Leung — tutorial de Heian Nidan — Kata Heian Nidan",
           "videoId": "rgs1ysn0R-0"
+        }
+      ]
+    },
+    {
+      "id": "hiphinge",
+      "title": "Dobradiça de quadril sem peso",
+      "group": "strength",
+      "family": "hinge",
+      "videoId": "RNgwXYQ4F0s",
+      "educator": "KP Movement Institute — demonstração de hip hinge",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Em pé, flexione levemente os joelhos e leve os quadris para trás mantendo a coluna confortável; volte à posição em pé sem peso.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "KP Movement Institute — demonstração de hip hinge — Dobradiça de quadril sem peso",
+          "videoId": "RNgwXYQ4F0s"
+        }
+      ]
+    },
+    {
+      "id": "pronew",
+      "title": "Retração escapular em W no solo",
+      "group": "strength",
+      "family": "scapular",
+      "videoId": "CFt3WjCBbpc",
+      "educator": "Peak Form Health Center — posição W",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Deitado de bruços em superfície confortável, forme um W com os braços e mova suavemente as escápulas, sem elevar a cabeça ou forçar o pescoço. É controle escapular, não substitui remada com resistência.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Peak Form Health Center — posição W — Retração escapular em W no solo",
+          "videoId": "CFt3WjCBbpc"
+        }
+      ]
+    },
+    {
+      "id": "yogacat",
+      "title": "Yoga: gato-vaca (Marjaryasana/Bitilasana)",
+      "group": "yoga",
+      "family": "catcow",
+      "videoId": "y39PrKY_4JM",
+      "educator": "Yoga With Adriene — Cat-Cow",
+      "equipment": [],
+      "prerequisites": [],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Em quatro apoios, alterne suavemente a curvatura da coluna, sem forçar amplitude; respire normalmente.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Yoga With Adriene — Cat-Cow — Yoga: gato-vaca (Marjaryasana/Bitilasana)",
+          "videoId": "y39PrKY_4JM"
+        }
+      ]
+    },
+    {
+      "id": "yogatree",
+      "title": "Yoga: árvore com apoio (Vrksasana)",
+      "group": "yoga",
+      "family": "tree",
+      "videoId": "2oT3PJ-22RI",
+      "educator": "Erin Sampson / Five Parks Yoga — 21:26",
+      "equipment": [],
+      "prerequisites": [
+        "mountain"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Próximo de cadeira firme ou parede, transfira o peso a uma perna com suporte; mantenha o outro pé baixo, sem pressionar a articulação do joelho. Retorne e alterne sem buscar tempo de equilíbrio.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Erin Sampson / Five Parks Yoga — 21:26 — Yoga: árvore com apoio (Vrksasana)",
+          "videoId": "2oT3PJ-22RI"
+        }
+      ]
+    },
+    {
+      "id": "yogaside",
+      "title": "Yoga: inclinação lateral em pé",
+      "group": "yoga",
+      "family": "sidebend",
+      "videoId": "TG-OC6qOPMQ",
+      "educator": "Man Flow Yoga — tutorial de inclinação lateral",
+      "equipment": [],
+      "prerequisites": [
+        "mountain"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Com pés apoiados, incline suavemente o tronco para um lado, volte ao centro e alterne. Mantenha amplitude confortável e respiração natural.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Man Flow Yoga — tutorial de inclinação lateral — Yoga: inclinação lateral em pé",
+          "videoId": "TG-OC6qOPMQ"
+        }
+      ]
+    },
+    {
+      "id": "heelslide",
+      "title": "Pilates: deslize de calcanhar",
+      "group": "pilates",
+      "family": "heelslide",
+      "videoId": "OS7hvZLMsMA",
+      "educator": "ProBalance Physical Therapy & Pilates — Heel Slides",
+      "equipment": [],
+      "prerequisites": [
+        "pelvictilt"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Deitado de costas com joelhos flexionados, deslize um calcanhar no chão em amplitude confortável; retorne e alterne mantendo a pelve estável.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "ProBalance Physical Therapy & Pilates — Heel Slides — Pilates: deslize de calcanhar",
+          "videoId": "OS7hvZLMsMA"
+        }
+      ]
+    },
+    {
+      "id": "fallout",
+      "title": "Pilates: abertura de joelho deitado (bent knee fallout)",
+      "group": "pilates",
+      "family": "fallout",
+      "videoId": "OS7hvZLMsMA",
+      "educator": "ProBalance Physical Therapy & Pilates — Bent Knee Fall Outs",
+      "equipment": [],
+      "prerequisites": [
+        "pelvictilt"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Deitado de costas, pés apoiados, abra um joelho lateralmente em amplitude confortável sem girar o tronco; retorne e alterne.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "ProBalance Physical Therapy & Pilates — Bent Knee Fall Outs — Pilates: abertura de joelho deitado (bent knee fallout)",
+          "videoId": "OS7hvZLMsMA"
+        }
+      ]
+    },
+    {
+      "id": "singlewhip",
+      "title": "Tai chi: chicote simples (Single Whip)",
+      "group": "taichi",
+      "family": "singlewhip",
+      "videoId": "enk0bOv-gF8",
+      "educator": "Taiflow — módulo 2, Single Whip",
+      "equipment": [],
+      "prerequisites": [
+        "taiintro",
+        "cloudhands"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Pratique isoladamente o gesto de chicote simples que já aprendeu, com transferência suave de peso e passos curtos, sem procurar velocidade ou abertura extrema.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Taiflow — módulo 2, Single Whip — Tai chi: chicote simples (Single Whip)",
+          "videoId": "enk0bOv-gF8"
+        }
+      ]
+    },
+    {
+      "id": "boxhook",
+      "title": "Boxe: gancho na sombra",
+      "group": "boxing",
+      "family": "boxhook",
+      "videoId": "UFVDcNDnpoU",
+      "educator": "Tony Jeffries / SANABUL — técnica de gancho",
+      "equipment": [],
+      "prerequisites": [
+        "boxbase",
+        "boxjab"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise o movimento de gancho conhecido no ar, com controle e espaço livre, sem contato, impacto ou busca de potência.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Tony Jeffries / SANABUL — técnica de gancho — Boxe: gancho na sombra",
+          "videoId": "UFVDcNDnpoU"
+        }
+      ]
+    },
+    {
+      "id": "muayteep",
+      "title": "Muay Thai: teep na sombra, sem contato",
+      "group": "muay",
+      "family": "muayteep",
+      "videoId": "xoxnkg_poU8",
+      "educator": "Tawanchai — fundamentos técnicos",
+      "equipment": [],
+      "prerequisites": [
+        "muaibase",
+        "muaishadow"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Faça somente a trajetória de extensão frontal que já domina, em amplitude baixa e confortável, com equilíbrio e sem alvo ou potência. Use o vídeo para observar a técnica, não toda a sessão.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Tawanchai — fundamentos técnicos — Muay Thai: teep na sombra, sem contato",
+          "videoId": "xoxnkg_poU8"
+        }
+      ]
+    },
+    {
+      "id": "heian3",
+      "title": "Kata Heian Sandan",
+      "group": "karate",
+      "family": "heian3",
+      "videoId": "x4kdJap9HQ8",
+      "educator": "Global Karate Academy — tutorial passo a passo",
+      "equipment": [],
+      "prerequisites": [
+        "karatebase",
+        "heian2"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise a sequência conhecida de Heian Sandan em espaço livre, respeitando bases e equilíbrio, sem contato.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Global Karate Academy — tutorial passo a passo — Kata Heian Sandan",
+          "videoId": "x4kdJap9HQ8"
+        }
+      ]
+    },
+    {
+      "id": "heian4",
+      "title": "Kata Heian Yondan",
+      "group": "karate",
+      "family": "heian4",
+      "videoId": "k72E1u962Qg",
+      "educator": "Sensei Jason Leung / Ultimate Karate",
+      "equipment": [],
+      "prerequisites": [
+        "karatebase",
+        "heian3"
+      ],
+      "locations": [
+        "home",
+        "gym",
+        "outdoor"
+      ],
+      "cue": "Revise a sequência conhecida de Heian Yondan com controle, sem contato nem amplitude de chute forçada.",
+      "materials": [
+        {
+          "type": "youtube",
+          "title": "Sensei Jason Leung / Ultimate Karate — Kata Heian Yondan",
+          "videoId": "k72E1u962Qg"
         }
       ]
     }
