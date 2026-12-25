@@ -95,3 +95,14 @@ Validação local v0.5: Chromium headless, dados simulados e Chart.js com o mesm
 ### Revisão da biblioteca física e educativa
 
 O Caminho do Guerreiro contém quatro missões de exercícios identificados (força, aeróbica, mobilidade e abdômen), sem metas obrigatórias de intensidade ou repetições. Os dois cursos fechados de nutrição e educação física incluem diagramas, vídeos e fontes de referência. Os novos registros de repetições são quantidades efetivamente realizadas; XP não depende do número. O Caminho do Guerreiro lista os movimentos convencionais: agachamento livre, flexão no chão, abdominal, polichinelo, pulos e alongamentos. A prática depende de adequação e liberação individual; versões assistidas são opções de biblioteca separadas. Modelos já instalados não são sobrescritos por importação, preservando histórico e personalizações.
+
+## Mestre de Treino (Educação Física)
+
+A aba **Mestre de Treino** abre um questionário por personagem, sem API externa ou IA paga. O perfil de experiência e equipamentos é armazenado na aba do banco, com leitura e escrita limitadas ao personagem pelo app `PerfisTreino`, criada sob demanda. A confirmação de condições para exercício é renovada e não persistida. O perfil não é compartilhado na Companhia.
+
+- Casa: calistenia, mobilidade, sombra e kata. Academia/site: inventário confirmado, incluindo manoplas, tatame, saco, luvas e máquinas; os exercícios não são sugeridos sem os requisitos de equipamentos, base técnica e supervisão.
+- Experiência por variante: aprender, conhecer mas não praticar com segurança, praticar, preferir, evitar. O motor escolhe no máximo uma variante de cada família de movimento e separa aulas teóricas de práticas.
+- Prévia e criação de missões pessoais, idempotente para a mesma lista; nenhum início ou agendamento automático. Séries/reps são zero (sem meta), XP não depende do desempenho. Vídeos do catálogo são referências de técnica, não prescrições de volume.
+- Catálogo extensível em `apps-script/Fitness.gs`. Ao reconhecer os equipamentos do site, ampliar o inventário e as referências. Neste MVP, máquinas novas entram via código.
+
+Após `git pull` e `clasp push`, atualize a implantação web existente. A tabela de perfil é criada quando a aba for acessada; não é necessário reinicializar o banco.
