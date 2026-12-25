@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "psiconauta-02",
+  "revision": 1,
+  "master": "Mestre de Magia",
+  "title": "Manual do Psiconauta — Cap. 2: A arte dos espíritos",
+  "missionPrefix": "Psiconauta",
+  "description": "Ressonância, banimento, círculos, espíritos locais e invocação; estabeleça a linguagem ritual e seus limites. Trilha adaptada ao app; as práticas são autorais, opcionais e não exigem experiências extraordinárias. XP reconhece estudo e ação, não fenômenos. Estude primeiro o capítulo 1 ou retome este capítulo se já domina o anterior.",
+  "edition": "Bluefluke, The Psychonaut Field Manual, Fourth PDF Edition (DeviantArt). Os números indicam páginas do PDF original em inglês, contando a capa como 1; consulte a tradução pessoal em paralelo.",
+  "source": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584",
+  "attribute": "SAB",
+  "practiceLabel": "Prática do psiconauta",
+  "practiceDomain": "magic",
+  "referencesEveryTask": true,
+  "series": "Manual do Psiconauta",
+  "chapter": 2,
+  "topics": [
+    {
+      "id": "nivel-06",
+      "title": "Nível 6 · Limpando a câmara",
+      "summary": "Banimento e ressonância da alma como linguagem ritual.",
+      "requires": [],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "sigilizacao",
+        "pratica-ritualistica"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 6, PDF original p. 13–14",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 13–14: Leia o nível 6, incluindo a transformação de nomes em símbolos e a composição de um multissigilo. Observe como o autor compara banimento e ressonância.",
+      "check": "Explique a finalidade do banimento no sistema e como um conjunto de gestos pode funcionar como sequência ritual.",
+      "apply": "Escolha três palavras de início, foco e encerramento; transforme cada uma em um desenho e combine os três em uma sequência.",
+      "practice": "Em um espaço comum e seguro, trace as três figuras no papel ou no ar, com respiração natural. Associe cada gesto a organizar o espaço, escolher a atividade e encerrá-la; registre se a sequência ajudou na transição."
+    },
+    {
+      "id": "nivel-07",
+      "title": "Nível 7 · Círculos e duplo astral",
+      "summary": "Círculo ritual, estrelas e doppelgänger como figura de representação.",
+      "requires": [
+        "nivel-06"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "pratica-ritualistica"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 7, PDF original p. 14–16",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 14–16: Leia os diagramas do nível 7 e a seção sobre o duplo astral; localize os limites do círculo, o nome, a forma e os símbolos do avatar.",
+      "check": "Descreva a função atribuída ao círculo e ao duplo. Compare a representação de um mago com o avatar de um RPG.",
+      "apply": "Desenhe seu próprio círculo ritual e um avatar fictício; indique seu nome, um símbolo de início e um de encerramento.",
+      "practice": "Crie uma pequena ficha ilustrada para esse avatar, com aparência, função simbólica e limites. Posicione a ficha no círculo desenhado, componha uma cena imaginária e encerre o exercício guardando a ficha."
+    },
+    {
+      "id": "nivel-08",
+      "title": "Nível 8 · O segundo grande segredo",
+      "summary": "Taxonomia dos espíritos locais e discussão de autonomia.",
+      "requires": [
+        "nivel-07"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "filosofia"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 8, PDF original p. 17–18",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 17–18: Leia a taxonomia de espíritos locais e as considerações sobre liberdade, inteligência e segurança. Observe a analogia do autor entre mente e software.",
+      "check": "Compare servidor, companheiro, forma divina e egrégora conforme a classificação apresentada. Distinga a linguagem metafórica das hipóteses sobre consciência.",
+      "apply": "Monte uma tabela com função, origem e grau de autonomia narrado pelo autor para cada categoria; marque as afirmações como parte de seu sistema esotérico.",
+      "practice": "Desenhe quatro ícones próprios para representar as categorias na sua árvore de magia. Escreva uma regra de uso simbólico: as decisões e a responsabilidade permanecem com você."
+    },
+    {
+      "id": "nivel-09",
+      "title": "Nível 9 · Invocação básica",
+      "summary": "Diferença entre evocação e invocação; arquétipos e qualidades.",
+      "requires": [
+        "nivel-08"
+      ],
+      "skills": [
+        "magia-do-caos",
+        "simbolismo",
+        "pratica-ritualistica"
+      ],
+      "sources": [
+        {
+          "title": "Bluefluke — nível 9, PDF original p. 19",
+          "url": "https://www.deviantart.com/bluefluke/art/The-Psychonaut-Field-Manual-FOURTH-PDF-EDITION-530005584"
+        }
+      ],
+      "read": "PDF original, p. 19: Leia o nível 9 e identifique a diferença entre invocar uma qualidade e evocar uma figura no vocabulário do manual.",
+      "check": "Explique essa diferença usando um exemplo mitológico ou artístico, sem confundir personagem e identidade pessoal.",
+      "apply": "Escolha um arquétipo associado a uma habilidade de seu interesse, como Hefesto para artesanato. Identifique três qualidades concretas que você pode aplicar em uma tarefa.",
+      "practice": "Crie uma ficha do arquétipo e execute uma tarefa curta usando uma das qualidades como inspiração (por exemplo, planejar um conserto). Depois registre suas próprias escolhas e guarde a ficha, sem substituir sua identidade."
+    }
+  ],
+  "previousTrack": "psiconauta-01"
+}
