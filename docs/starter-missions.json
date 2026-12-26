@@ -936,6 +936,40 @@
           "shareTitle": true
         }
       ]
+    },
+    {
+      "id": "walk-distance",
+      "titulo": "Caminhada — Registro de distância",
+      "atributo": "CON",
+      "descricao": "Registre uma caminhada já realizada, na orla ou em outro percurso. A distância é apenas uma medição do que aconteceu: não há meta de quilômetros, ritmo ou tempo.",
+      "school": "Educação Física",
+      "tasks": [
+        {
+          "title": "Registrar caminhada realizada",
+          "instruction": "Informe a distância total realmente percorrida em quilômetros (por exemplo, 2,5 km). Use o seu registro ou uma estimativa razoável do percurso, sem inventar um valor. A tarefa não exige caminhar novamente.",
+          "domain": "physical",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CON",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "aerobica",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [
+            "walking-distance"
+          ],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
     }
   ]
 }
