@@ -737,6 +737,14 @@
         true
       ],
       [
+        "walking-distance",
+        "Distância caminhada",
+        "km",
+        "number",
+        "privado",
+        true
+      ],
+      [
         "load",
         "Carga utilizada",
         "kg",
