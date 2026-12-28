@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='avatar-upgrade-portal-v1';
-const STATIC=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const VERSION='avatar-upgrade-portal-v2';
+const STATIC=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-e2.svg','./icon-e2-192.png','./icon-e2-512.png','./icon-e2-maskable-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('avatar-upgrade-portal-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
