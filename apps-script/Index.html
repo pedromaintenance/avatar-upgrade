@@ -74,13 +74,15 @@ header .brand-row{display:flex;align-items:center;gap:12px;min-width:0}header .b
  .day-rail-slot:focus-visible,.day-rail-expand:focus-visible{outline-offset:-2px}
 }
 
-/* Desktop Ficha: character, attributes, charts and compact mission queue. */
+/* Desktop Ficha: character, attributes, skills and searchable right-hand catalog. */
 @media(min-width:960px){
  #workspace:has(.home-dashboard){max-width:1840px}
  .home-dashboard{container-type:inline-size;display:grid;gap:10px;min-width:0}
  .home-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
  .home-toolbar h2{margin:0}.home-toolbar .chart-range{font-size:12px;min-width:120px}
- .home-overview{display:grid;grid-template-columns:minmax(145px,.85fr) minmax(0,1.5fr);gap:10px;align-items:stretch;min-width:0}
+ .home-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(196px,22%);gap:10px;align-items:start;min-width:0}
+ .home-core{container-type:inline-size;display:grid;gap:8px;min-width:0}
+ .home-overview{display:grid;grid-template-columns:minmax(130px,.9fr) minmax(0,1.2fr);gap:8px;align-items:stretch;min-width:0}
  .home-profile{min-width:0;display:flex;flex-direction:column;gap:9px;padding:10px}
  .home-profile .avatar{display:grid;place-items:center;font-size:0;min-height:0}
  .home-profile .avatar-portrait{width:clamp(102px,15cqw,152px);max-width:100%}
@@ -95,22 +97,51 @@ header .brand-row{display:flex;align-items:center;gap:12px;min-width:0}header .b
  .home-lifetime>div{display:grid;gap:1px;min-width:0}.home-lifetime b{font-size:16px;line-height:1.1}
  .home-lifetime small{font-size:10.5px;line-height:1.25}
  .home-attributes{display:flex;flex-direction:column;min-width:0;gap:6px}
- .home-attributes>h3,.home-charts>h3{margin:0;font-size:15px;line-height:1.2}
- .home-attribute-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1;align-content:stretch}
+ .home-attributes>h3{margin:0;font-size:15px;line-height:1.2}
+ .home-attribute-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:start}
  .home-attribute{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;min-width:0;box-shadow:none}
  .home-attribute .title-icon{font-size:12px;gap:5px;line-height:1.2;overflow-wrap:anywhere}
  .home-attribute .game-icon{width:23px;height:23px}
  .home-attribute .row{gap:3px}.home-attribute .row b{font-size:11.5px}.home-attribute small{font-size:10.5px;white-space:nowrap}
  .home-attribute .bar,.home-level .bar,.home-mission .bar{height:6px}
- .home-charts{grid-column:1/-1;display:flex;flex-direction:column;min-width:0;gap:6px}
- .home-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start;min-width:0;flex:1}
- .home-chart-grid .card{padding:7px 8px;gap:4px;box-shadow:none}
- .home-chart-grid h3{font-size:12px;line-height:1.25}.home-chart-grid .chart-card>small{font-size:10.5px;line-height:1.25}
- .home-chart-grid .chart-wrap{height:138px}
- .home-chart-grid .chart-fallback{max-height:138px;font-size:11px}
- .home-chart-grid .chart-data{font-size:10.5px}.home-chart-grid .chart-data summary{padding:0}
- .home-chart-grid .chart-table{font-size:10.5px}.home-chart-grid .chart-table th,.home-chart-grid .chart-table td{padding:3px 2px}
- .home-chart-grid .chart-data[open]{max-height:180px;overflow:auto}
+ .home-skills{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0;align-items:start}
+ .home-rank{padding:8px;gap:6px;min-width:0;box-shadow:none}
+ .home-rank-head{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .home-rank-head h3{font-size:13px;margin:0}.home-rank-head select{width:auto;font-size:11px;padding:3px 4px;min-width:0}
+ .home-rank-list{display:grid;gap:2px;max-height:228px;overflow:auto;scrollbar-width:thin}
+ .home-rank-row{display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:4px;align-items:center;padding:4px 2px;border-bottom:1px solid var(--line);font-size:11px}
+ .home-rank-row .home-rank-num{color:var(--muted);font-variant-numeric:tabular-nums}
+ .home-rank-row .home-rank-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink)}
+ .home-rank-row small{font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+ .home-rank-row b{font-size:11px;color:var(--accent);font-weight:650;white-space:nowrap}
+ .home-rank-footer{font-size:11px;padding:5px 7px}
+ .home-radar{min-width:0}
+ .home-radar .card{padding:7px 8px;gap:4px;box-shadow:none}
+ .home-radar h3{font-size:12px;line-height:1.2}.home-radar .chart-card>small{font-size:10.5px;line-height:1.2}
+ .home-radar .chart-wrap{height:153px}
+ .home-radar .chart-fallback{max-height:153px;overflow:auto;font-size:11px}
+ .home-radar .chart-data{font-size:10.5px}.home-radar .chart-data summary{padding:0}
+ .home-radar .chart-data[open]{max-height:180px;overflow:auto}
+ .home-radar .chart-table{font-size:10.5px}.home-radar .chart-table th,.home-radar .chart-table td{padding:3px 2px}
+ .home-catalog{position:sticky;top:calc(var(--au-header-height,100px) + 12px);height:min(620px,calc(100vh - var(--au-header-height,100px) - 35px));height:min(620px,calc(100dvh - var(--au-header-height,100px) - 35px));min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px;overflow:hidden;box-shadow:none}
+ .home-catalog h3{margin:0;font-size:15px}
+ .home-catalog-head{display:grid;gap:4px}
+ .home-catalog-head select{font-size:11px;padding:5px;min-width:0}
+ .home-catalog-list{display:grid;align-content:start;gap:4px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+ .home-catalog-group{border:1px solid var(--line);background:var(--field);min-width:0}
+ .home-catalog-group summary{cursor:pointer;font-weight:650;font-size:12px;line-height:1.25;padding:6px;overflow-wrap:anywhere}
+ .home-catalog-group summary small{font-weight:400;margin-left:4px;font-size:10px}
+ .home-catalog-group[open] summary{border-bottom:1px solid var(--line);color:var(--title-accent)}
+ .home-catalog-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:start;text-align:left;padding:5px 6px;border:0;border-bottom:1px solid var(--line);width:100%;font-weight:500;font-size:11px;line-height:1.3;background:transparent;overflow-wrap:anywhere}
+ .home-catalog-entry:last-child{border-bottom:0}
+ .home-catalog-entry:hover,.home-catalog-entry:focus-visible{background:var(--selection)}
+ .home-catalog-entry small{font-size:10px;line-height:1.3;color:var(--muted)}
+ .home-catalog-search{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:5px;margin-top:auto}
+ .home-catalog-search input{font-size:12px;padding:6px 7px}
+ .home-catalog-search .home-catalog-count{font-size:10.5px;line-height:1.2}
+ .home-catalog-search-row{display:flex;gap:4px;align-items:center}.home-catalog-search-row input{flex:1;min-width:0}
+ .home-catalog-search-row button{flex:none;font-size:11px;padding:5px}
+ .home-catalog-empty{padding:8px;font-size:12px;color:var(--muted)}
  .home-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .home-kpi{padding:8px 10px;gap:3px;box-shadow:none;align-content:start}
  .home-kpi .stats-num{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -121,23 +152,31 @@ header .brand-row{display:flex;align-items:center;gap:12px;min-width:0}header .b
  .home-mission-title{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
  .home-mission-meta{font-size:11px;line-height:1.25;display:flex;gap:5px 8px;flex-wrap:wrap;color:var(--muted)}
  .home-mission button,.home-queue>div:first-child button{font-size:11px;padding:5px 7px}
- @container (min-width:900px){
-  .home-overview{grid-template-columns:minmax(160px,.83fr) minmax(248px,1.22fr) minmax(340px,1.85fr)}
-  .home-charts{grid-column:auto}
-  .home-profile .avatar-portrait{width:clamp(102px,12cqw,164px)}
-  .home-chart-grid .chart-wrap,.home-chart-grid .chart-fallback{height:133px;max-height:none}
-  .home-chart-grid .chart-fallback{overflow:auto}
+ @container (min-width:740px){
+  .home-overview{grid-template-columns:minmax(142px,.9fr) minmax(210px,1.15fr) minmax(170px,.96fr)}
+  .home-skills{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:start;grid-template-rows:auto auto}
+  .home-profile .avatar-portrait{width:clamp(100px,17cqw,175px)}
+  .home-attribute{padding:8px}
  }
- @container (min-width:1200px){
-  .home-chart-grid .chart-wrap,.home-chart-grid .chart-fallback{height:154px}
-  .home-attribute{padding:10px}.home-attribute .title-icon{font-size:14px}.home-attribute .game-icon{width:28px;height:28px}
-  .home-profile .avatar-portrait{width:174px}
+ @container (min-width:1050px){
+  .home-attribute .title-icon{font-size:14px}.home-attribute .game-icon{width:28px;height:28px}
+  .home-profile .avatar-portrait{width:185px}
+  .home-radar .chart-wrap{height:172px}
   .home-queue-list{grid-template-columns:repeat(3,minmax(0,1fr))}
  }
- @container (max-width:620px){
+ @container (max-width:740px){
+  .home-overview{grid-template-columns:minmax(130px,.9fr) minmax(0,1.2fr)}
+  .home-skills{grid-column:1/-1}
+ }
+ @container (max-width:790px){
+  .home-shell{grid-template-columns:minmax(0,1fr)}
+  .home-catalog{position:static;height:380px;max-height:420px}
+ }
+ @container (max-width:510px){
   .home-overview{grid-template-columns:minmax(0,1fr)}
   .home-profile{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
   .home-profile .avatar{grid-row:span 3}.home-level{margin-top:0}
+  .home-skills{grid-template-columns:1fr}
   .home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-queue-list{grid-template-columns:1fr}
  }
@@ -368,7 +407,7 @@ function pressureDetails(value){if(!value||typeof value!=='object'||!('systolic'
 function measurementInputs(ids,scope){return ids.map((id,i)=>{let m=s.metrics.find(x=>x.id===id),name=scope+'_'+i,pressure=m.tipo==='pressure';return '<div class="fields" data-measure="'+esc(id)+'" data-scope="'+scope+'"'+(pressure?' data-pressure="true"':'')+'>'+(pressure?el(m.nome+' sistólica (mmHg)',inp(name+'_s','','number'))+el('Diastólica (mmHg)',inp(name+'_d','','number'))+el('Tipo de aferição',sel(name+'_setting',[{id:'',nome:'Selecione…'},...PRESSURE_SETTINGS]))+el('Aparelho utilizado',sel(name+'_device',[{id:'',nome:'Selecione…'},...PRESSURE_DEVICES]))+el('Braço utilizado',sel(name+'_arm',[{id:'',nome:'Selecione…'},...PRESSURE_ARMS])):el(m.nome+' '+m.unidade,(m.tipo==='number'?'<input name="'+esc(name)+'" type="number" step="any" inputmode="decimal" placeholder="0">':inp(name,'',m.tipo==='date'?'date':'text'))))+ '</div>'}).join('')}
 function readMeasurementForm(scope){let result={};document.querySelectorAll('[data-scope="'+scope+'"]').forEach(n=>{let a=[...n.querySelectorAll('input')];if(n.dataset.pressure==='true'){let selects=[...n.querySelectorAll('select')];let setting=selects[0].value,device=selects[1].value,arm=selects[2].value;if(!setting||!device||!arm)throw Error('Selecione o tipo de aferição, o aparelho e o braço utilizado.');result[n.dataset.measure]={systolic:a[0].value,diastolic:a[1].value,setting,device,arm};}else result[n.dataset.measure]=a[0].value;});return result}
 function completeForm(id){let [rid,tid]=id.split('|'),r=s.instances.find(x=>x.id===rid),t=r.snapshot.tasks.find(x=>x.id===tid),c=r.snapshot.campaign,last=r.snapshot.tasks.every(x=>x.id===tid||s.events.some(e=>e.instancia_id===rid&&e.alvo_id===x.id)),lastCampaign=last&&c&&s.instances.filter(x=>x.snapshot.campaign?.group===c.group&&x.ciclo===r.ciclo&&x.id!==rid).every(x=>s.done.includes(x.id));draft={kind:'complete',rid,tid};let h='<h3>'+esc(t.title)+'</h3>'+lessonMaterials(t);if(t.domain==='physical')h+='<div class="card"><b>Segurança primeiro</b><p>Se houver suspeita de pressão elevada ou outra condição não avaliada, não inicie ou intensifique o treino sem orientação profissional. Pare se sentir mal. Sem esforço até a falha ou prender a respiração.</p><label class="row"><input type="checkbox" name="confirmPhysical"> Confirme que a atividade foi realizada em condições adequadas e respeitando seus limites.</label></div>';if(t.sets)h+='<h3>Séries realizadas</h3>'+Array.from({length:t.sets},(_,i)=>'<div class="fields set">'+el('Série '+(i+1)+' · repetições',inp('reps',t.reps,'number'))+el('Carga (kg, opcional)',inp('load','','number'))+'</div>').join('');h+=measurementInputs(t.measurements,'task');if(last&&r.snapshot.measurements.length)h+='<h3>Medições da missão</h3>'+measurementInputs(r.snapshot.measurements,'mission');if(lastCampaign&&c.measurements.length)h+='<h3>Medições da campanha</h3>'+measurementInputs(c.measurements,'campaign');openModal('Concluir tarefa',h+button('Registrar conclusão','confirmComplete','','class="primary"'))}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b||busy)return;let a=b.dataset.action,id=b.dataset.id;try{if(a.startsWith('study'))studyHandle(a).catch(err=>toast(err.message));else if(a.startsWith('fit'))fitHandle(a).catch(err=>toast(err.message));else if(a.startsWith('plan'))planAction(a,id);else if(a.startsWith('lib'))libAction(a,id);else if(a==='homeMissions')homeOpenMissions();else if(a==='walkRecord')walkRecord();else if(a==='tab'){tab=id;render();window.scrollTo(0,0)}else if(a==='mobileMore'){let m=$('mobileMore');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));}else if(['character','mission','skill','metric','campaign'].includes(a))edit(a,id);else if(a==='close'){if(returnCampaign){let old=returnCampaign;returnCampaign=null;closeModal();edit('campaign',old.id,old)}else closeModal();}else if(a==='avatarRandomize'){updateAvatar(Object.fromEntries(AVATAR_KEYS.map(k=>[k,Math.floor(Math.random()*AVATAR_SPEC[k].length)])),true);}else if(a==='avatarReset'){updateAvatar({...AVATAR_DEFAULT},true);}else if(a==='socialOpen')socialForm(id);else if(a==='socialSend'){action('sendInteraction',{recipient:draft.recipient,type:draft.type,message:field('socialMessage'),missionId:field('socialMission'),instanceId:field('socialAchievement'),reportDelivery:true});}else if(a==='socialAccept')action('respondChallenge',id,'accepted',true);else if(a==='socialDecline')action('respondChallenge',id,'declined',true);else if(a==='socialEmailToggle')action('setSocialEmail',id==='on');else if(a==='socialRefresh')load();else if(a==='pauseMission')action('pauseMission',id);else if(a==='installStarterCampaign'){action('installStarterCampaign',id)}else if(a==='installStarter'){let ids=[...document.querySelectorAll('[name=starterMission]:checked')].map(x=>x.value);if(!ids.length)throw Error('Selecione pelo menos uma missão.');action('installStarter',ids);}else if(a==='loadMedia')loadLessonMedia(b);else if(a==='addTask')addTask();else if(a==='addEffect'){b.closest('.taskEdit').querySelector('.effects').insertAdjacentHTML('beforeend',effectRow({}))}else if(a==='addMetric'){b.parentElement.insertAdjacentHTML('beforebegin',metricSelect(''))}else if(a==='removeRow')b.parentElement.remove();else if(a==='removeTask')b.closest('.taskEdit').remove();else if(a==='toggleSets'){let d=b.closest('.taskEdit').querySelector('.sets');d.hidden=!d.hidden;if(!d.hidden&&field('sets',d)==='0')d.querySelector('[name=sets]').value=1}else if(a==='addCampaignMission')addCampaignMission();else if(a==='moveUp'){let n=b.parentElement;if(n.previousElementSibling)n.parentElement.insertBefore(n,n.previousElementSibling)}else if(a==='moveDown'){let n=b.parentElement;if(n.nextElementSibling)n.parentElement.insertBefore(n.nextElementSibling,n)}else if(a==='newCampaignMission'){returnCampaign=collect();edit('mission','',{atributo:returnCampaign.atributo})}else if(a==='saveDraft'&&returnCampaign&&draft.kind==='mission'){let payload=collect();busy=true;call('save','mission',payload).then(async mid=>{let saved=returnCampaign;returnCampaign=null;s=await call('getState');saved.missions.push(mid);closeModal();edit('campaign',saved.id,saved);toast('Missão criada e adicionada.')}).catch(err=>toast(err.message)).finally(()=>busy=false)}else if(a==='saveDraft')action('save',draft.kind,collect());else if(a==='startMission')action('start','mission',id);else if(a==='startCampaign')action('start','campaign',id);else if(a==='complete')completeForm(id);else if(a==='confirmComplete'){let input={confirmPhysical:check('confirmPhysical'),taskMeasurements:readMeasurementForm('task'),missionMeasurements:readMeasurementForm('mission'),campaignMeasurements:readMeasurementForm('campaign'),sets:[...document.querySelectorAll('.set')].map(n=>({reps:field('reps',n),load:field('load',n)}))};action('complete',draft.rid,draft.tid,input)}else if(a==='measure'){draft={kind:'measure',id};openModal('Registrar '+metricName(id),measurementInputs([id],'manual')+button('Registrar','confirmMeasure','','class="primary"'))}else if(a==='confirmMeasure')action('measure',draft.id,readMeasurementForm('manual')[draft.id]);else if(a==='goal'){draft={kind:'goal',id};openModal('Meta de '+metricName(id),el('Valor alvo pessoal',inp('value',s.goals.find(x=>x.caracteristica_id===id)?.valor_alvo||'','number'))+button('Salvar meta','confirmGoal','','class="primary"'))}else if(a==='confirmGoal')action('save','goal',{caracteristica_id:draft.id,valor_alvo:field('value')});else if(a==='importMission'||a==='importSkill'||a==='importCampaign'){let o=JSON.parse(document.querySelector('[name=importJson]').value);delete o.id;edit(a==='importMission'?'mission':a==='importCampaign'?'campaign':'skill','',o)}}catch(err){toast(err.message)}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b||busy)return;let a=b.dataset.action,id=b.dataset.id;try{if(a.startsWith('study'))studyHandle(a).catch(err=>toast(err.message));else if(a.startsWith('fit'))fitHandle(a).catch(err=>toast(err.message));else if(a.startsWith('plan'))planAction(a,id);else if(a.startsWith('lib'))libAction(a,id);else if(a==='homeMissions')homeOpenMissions();else if(a==='homeCatalogItem')homeCatalogItem(id);else if(a==='homeCatalogClear'){homeCatalogQuery='';if($('homeCatalogQuery'))$('homeCatalogQuery').value='';homeCatalogRefresh();$('homeCatalogQuery')?.focus();}else if(a==='walkRecord')walkRecord();else if(a==='tab'){tab=id;render();window.scrollTo(0,0)}else if(a==='mobileMore'){let m=$('mobileMore');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));}else if(['character','mission','skill','metric','campaign'].includes(a))edit(a,id);else if(a==='close'){if(returnCampaign){let old=returnCampaign;returnCampaign=null;closeModal();edit('campaign',old.id,old)}else closeModal();}else if(a==='avatarRandomize'){updateAvatar(Object.fromEntries(AVATAR_KEYS.map(k=>[k,Math.floor(Math.random()*AVATAR_SPEC[k].length)])),true);}else if(a==='avatarReset'){updateAvatar({...AVATAR_DEFAULT},true);}else if(a==='socialOpen')socialForm(id);else if(a==='socialSend'){action('sendInteraction',{recipient:draft.recipient,type:draft.type,message:field('socialMessage'),missionId:field('socialMission'),instanceId:field('socialAchievement'),reportDelivery:true});}else if(a==='socialAccept')action('respondChallenge',id,'accepted',true);else if(a==='socialDecline')action('respondChallenge',id,'declined',true);else if(a==='socialEmailToggle')action('setSocialEmail',id==='on');else if(a==='socialRefresh')load();else if(a==='pauseMission')action('pauseMission',id);else if(a==='installStarterCampaign'){action('installStarterCampaign',id)}else if(a==='installStarter'){let ids=[...document.querySelectorAll('[name=starterMission]:checked')].map(x=>x.value);if(!ids.length)throw Error('Selecione pelo menos uma missão.');action('installStarter',ids);}else if(a==='loadMedia')loadLessonMedia(b);else if(a==='addTask')addTask();else if(a==='addEffect'){b.closest('.taskEdit').querySelector('.effects').insertAdjacentHTML('beforeend',effectRow({}))}else if(a==='addMetric'){b.parentElement.insertAdjacentHTML('beforebegin',metricSelect(''))}else if(a==='removeRow')b.parentElement.remove();else if(a==='removeTask')b.closest('.taskEdit').remove();else if(a==='toggleSets'){let d=b.closest('.taskEdit').querySelector('.sets');d.hidden=!d.hidden;if(!d.hidden&&field('sets',d)==='0')d.querySelector('[name=sets]').value=1}else if(a==='addCampaignMission')addCampaignMission();else if(a==='moveUp'){let n=b.parentElement;if(n.previousElementSibling)n.parentElement.insertBefore(n,n.previousElementSibling)}else if(a==='moveDown'){let n=b.parentElement;if(n.nextElementSibling)n.parentElement.insertBefore(n.nextElementSibling,n)}else if(a==='newCampaignMission'){returnCampaign=collect();edit('mission','',{atributo:returnCampaign.atributo})}else if(a==='saveDraft'&&returnCampaign&&draft.kind==='mission'){let payload=collect();busy=true;call('save','mission',payload).then(async mid=>{let saved=returnCampaign;returnCampaign=null;s=await call('getState');saved.missions.push(mid);closeModal();edit('campaign',saved.id,saved);toast('Missão criada e adicionada.')}).catch(err=>toast(err.message)).finally(()=>busy=false)}else if(a==='saveDraft')action('save',draft.kind,collect());else if(a==='startMission')action('start','mission',id);else if(a==='startCampaign')action('start','campaign',id);else if(a==='complete')completeForm(id);else if(a==='confirmComplete'){let input={confirmPhysical:check('confirmPhysical'),taskMeasurements:readMeasurementForm('task'),missionMeasurements:readMeasurementForm('mission'),campaignMeasurements:readMeasurementForm('campaign'),sets:[...document.querySelectorAll('.set')].map(n=>({reps:field('reps',n),load:field('load',n)}))};action('complete',draft.rid,draft.tid,input)}else if(a==='measure'){draft={kind:'measure',id};openModal('Registrar '+metricName(id),measurementInputs([id],'manual')+button('Registrar','confirmMeasure','','class="primary"'))}else if(a==='confirmMeasure')action('measure',draft.id,readMeasurementForm('manual')[draft.id]);else if(a==='goal'){draft={kind:'goal',id};openModal('Meta de '+metricName(id),el('Valor alvo pessoal',inp('value',s.goals.find(x=>x.caracteristica_id===id)?.valor_alvo||'','number'))+button('Salvar meta','confirmGoal','','class="primary"'))}else if(a==='confirmGoal')action('save','goal',{caracteristica_id:draft.id,valor_alvo:field('value')});else if(a==='importMission'||a==='importSkill'||a==='importCampaign'){let o=JSON.parse(document.querySelector('[name=importJson]').value);delete o.id;edit(a==='importMission'?'mission':a==='importCampaign'?'campaign':'skill','',o)}}catch(err){toast(err.message)}});
 const MOBILE_ICONS={Ficha:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/>',Missões:'<path d="m4 20 5-5m-1-1L19 3l2 2L10 16M3 17l4 4m6-12 3 3"/>',Desempenho:'<path d="M4 3v17h17M8 16l4-6 4 3 5-8"/><path d="M17 5h4v4"/>',Companhia:'<path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"/>',Mais:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
 function renderMobileNav(tabs){
  let primary=['Ficha','Missões','Desempenho','Companhia'],other=tabs.filter(t=>!primary.includes(t));
@@ -397,7 +436,7 @@ async function mountCharts(){
  let token=chartGeneration,jobs=chartJobs.slice();if(!jobs.length)return;let C;try{C=await chartLibrary()}catch(e){return}if(token!==chartGeneration||!['Desempenho','Ficha'].includes(tab))return;
  let css=getComputedStyle(document.documentElement),color=k=>css.getPropertyValue('--'+k).trim(),accent=color('accent'),ink=color('ink'),muted=color('muted'),line=color('line'),palette=[accent,'#399aaf','#9b79dc','#d3a34f','#64a66d','#df84ad','#9c9cae','#d67c53','#79b7c8','#aab85f','#b08765','#738ac4'];
  for(let j of jobs){let canvas=$(j.id);if(!canvas)continue;let radial=['radar','doughnut'].includes(j.type),doughnut=j.type==='doughnut';let datasets=j.sets.map((x,i)=>{let c=palette[i%palette.length];return {label:x.label,data:x.data,type:x.type,backgroundColor:doughnut?j.labels.map((_,i)=>palette[i%palette.length]):j.type==='bar'?c:c+'33',borderColor:c,borderWidth:doughnut?1:2,pointRadius:j.opts.compact?(j.labels.length>14?0:2):j.labels.length>40?1:3,pointHoverRadius:5,tension:.18,fill:x.fill??false,spanGaps:false}});
- let ticks={color:muted,maxRotation:0,autoSkip:true,maxTicksLimit:j.opts.compact?4:7,font:j.opts.compact?{size:9}:undefined};let scales=doughnut?{}:j.type==='radar'?{r:{beginAtZero:true,grid:{color:line},angleLines:{color:line},pointLabels:{color:ink,font:{size:j.opts.compact?9:10}},ticks:{color:muted,backdropColor:'transparent',maxTicksLimit:j.opts.compact?3:4,font:j.opts.compact?{size:9}:undefined}}}:{x:{ticks,grid:{display:false}},y:{beginAtZero:!j.opts.metric,ticks:{color:muted,maxTicksLimit:j.opts.compact?4:6,font:j.opts.compact?{size:9}:undefined,precision:j.opts.integer?0:undefined},grid:{color:line}}};
+ let ticks={color:muted,maxRotation:0,autoSkip:true,maxTicksLimit:j.opts.compact?4:7,font:j.opts.compact?{size:9}:undefined};let scales=doughnut?{}:j.type==='radar'?{r:{beginAtZero:true,suggestedMax:j.opts.levels?2:undefined,grid:{color:line},angleLines:{color:line},pointLabels:{color:ink,font:{size:j.opts.compact?9:10}},ticks:{color:muted,backdropColor:'transparent',maxTicksLimit:j.opts.compact?3:4,precision:j.opts.levels?0:undefined,font:j.opts.compact?{size:9}:undefined}}}:{x:{ticks,grid:{display:false}},y:{beginAtZero:!j.opts.metric,ticks:{color:muted,maxTicksLimit:j.opts.compact?4:6,font:j.opts.compact?{size:9}:undefined,precision:j.opts.integer?0:undefined},grid:{color:line}}};
  try{canvas.parentElement.hidden=false;let chart=new C(canvas,{type:j.type,data:{labels:j.labels,datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,indexAxis:j.opts.horizontal?'y':'x',interaction:{mode:'nearest',intersect:false},plugins:{legend:{display:j.sets.length>1||doughnut,labels:{color:ink,boxWidth:j.opts.compact?8:10,font:{size:j.opts.compact?9:11}}},tooltip:{enabled:true}},scales}});chartInstances.push(chart);$(j.id+'Fallback').hidden=true;$(j.id+'Data').hidden=false}catch(e){canvas.parentElement.hidden=true;}
  }
 }
@@ -458,24 +497,70 @@ function homeMissionCard(r){
 function homeOpenMissions(){
  tab='Missões';libSetView('missions','ongoing');const p=libDefaults('ongoing');p.status='all';libCache.set(libKey('missions','ongoing'),p);render();window.scrollTo(0,0);
 }
+
+let homeRankLimit=10,homeCatalogQuery='',homeCatalogKind='all',homeCatalogOwner='',homeCatalogExpanded=new Set();
+function homeSkillRanking(state){
+ return state.skills.filter(active).map(x=>{const raw=Number(state.xp.skill[x.id]),xp=Number.isFinite(raw)?Math.max(0,raw):0;return {id:x.id,name:x.nome,category:x.categoria,xp,level:lvl(xp).level}}).filter(x=>x.xp>0).sort((a,b)=>b.level-a.level||b.xp-a.xp||String(a.name).localeCompare(String(b.name),'pt-BR')||String(a.id).localeCompare(String(b.id)));
+}
+function homeSkillPanel(rows){
+ const shown=rows.slice(0,homeRankLimit);
+ const list=shown.length?'<div class="home-rank-list">'+shown.map((r,i)=>'<div class="home-rank-row"><span class="home-rank-num">'+(i+1)+'</span><span class="home-rank-name" title="'+esc(r.name)+'">'+esc(r.name)+'</span><small><b>Nv. '+r.level+'</b> · '+esc(fmt(r.xp))+' XP</small></div>').join('')+'</div>':'<p class="muted">Ainda não há habilidades com XP registrado.</p>';
+ return '<section class="card home-rank"><div class="home-rank-head"><h3>Principais habilidades</h3><select id="homeRankLimit" aria-label="Quantidade de habilidades">'+[10,20].map(n=>'<option value="'+n+'" '+(n===homeRankLimit?'selected':'')+'>Top '+n+'</option>').join('')+'</select></div>'+list+button('Todas as habilidades','tab','Habilidades','class="ghost home-rank-footer"')+'</section>';
+}
+function homeCatalogEnsureOwner(){
+ const owner=s.character.id;
+ if(homeCatalogOwner!==owner){homeCatalogOwner=owner;homeCatalogQuery='';homeCatalogKind='all';homeCatalogExpanded.clear();homeRankLimit=10}
+}
+function homeCatalogRows(){
+ return ['missions','campaigns'].flatMap(kind=>libRows(kind,'library').filter(r=>r.status==='active').map(r=>({...r,kind})));
+}
+function homeCatalogModel(rows,query='',kind='all'){
+ const tokens=libNorm(query).split(/\s+/).filter(Boolean),groups=new Map();
+ const matches=rows.filter(r=>r.status==='active'&&(kind==='all'||r.kind===kind)&&tokens.every(t=>libNorm([r.words,r.title,r.primary,r.kind==='missions'?'Missão':'Campanha'].join(' ')).includes(t)));
+ for(const r of matches){const key=r.primary||'Geral';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+ const collator=new Intl.Collator('pt-BR',{sensitivity:'base'});
+ return {total:rows.filter(r=>r.status==='active').length,count:matches.length,groups:[...groups].sort((a,b)=>collator.compare(a[0],b[0])).map(([name,items])=>({name,items:items.sort((a,b)=>collator.compare(a.title,b.title)||collator.compare(a.kind,b.kind)||String(a.id).localeCompare(String(b.id)))}))};
+}
+function homeCatalogResults(model){
+ return model.groups.length?model.groups.map(g=>'<details class="home-catalog-group" data-category="'+esc(g.name)+'" '+(homeCatalogQuery.trim()||homeCatalogExpanded.has(g.name)?'open':'')+'><summary>'+esc(g.name)+' <small>('+g.items.length+')</small></summary>'+g.items.map(r=>'<button type="button" class="home-catalog-entry" data-action="homeCatalogItem" data-id="'+esc(r.kind+'|'+r.id)+'"><span>'+esc(r.title)+'</span><small>'+ (r.kind==='missions'?'Missão':'Campanha')+'</small></button>').join('')+'</details>').join(''):'<p class="home-catalog-empty">Nenhum resultado.</p>';
+}
+function homeCatalogPanel(){
+ const model=homeCatalogModel(homeCatalogRows(),homeCatalogQuery,homeCatalogKind);
+ return '<aside class="card home-catalog" aria-label="Cardápio de missões e campanhas"><div class="home-catalog-head"><h3>Cardápio</h3><select id="homeCatalogKind" aria-label="Tipo de conteúdo">'+[['all','Missões e campanhas'],['missions','Só missões'],['campaigns','Só campanhas']].map(([v,l])=>'<option value="'+v+'" '+(homeCatalogKind===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="home-catalog-list" id="homeCatalogResults">'+homeCatalogResults(model)+'</div><div class="home-catalog-search"><label for="homeCatalogQuery">Pesquisar</label><div class="home-catalog-search-row"><input id="homeCatalogQuery" type="search" value="'+esc(homeCatalogQuery)+'" placeholder="Nome, área, habilidade…" autocomplete="off">'+button('Limpar','homeCatalogClear','','aria-label="Limpar pesquisa"')+'</div><small id="homeCatalogCount" class="home-catalog-count" role="status" aria-live="polite">'+model.count+' de '+model.total+' itens</small></div></aside>';
+}
+function homeCatalogRefresh(){
+ const list=$('homeCatalogResults');if(!list)return;
+ const model=homeCatalogModel(homeCatalogRows(),homeCatalogQuery,homeCatalogKind);
+ list.innerHTML=homeCatalogResults(model);list.scrollTop=0;$('homeCatalogCount').textContent=model.count+' de '+model.total+' itens';
+}
+function homeCatalogItem(key){
+ const r=homeCatalogRows().find(x=>x.kind+'|'+x.id===key);
+ if(!r)throw Error('Conteúdo indisponível.');
+ openModal(r.kind==='missions'?'Missão':'Campanha',libCard(r,r.kind).replace('<details class="lesson lib-detail">','<details class="lesson lib-detail" open>'));
+}
+document.addEventListener('input',e=>{if(e.target.id==='homeCatalogQuery'){homeCatalogQuery=e.target.value;homeCatalogRefresh()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='homeCatalogKind'){homeCatalogKind=e.target.value;homeCatalogRefresh()}
+ if(e.target.id==='homeRankLimit'){homeRankLimit=Number(e.target.value)===20?20:10;render()}
+});
+document.addEventListener('toggle',e=>{
+ const d=e.target;if(d.matches?.('.home-catalog-group')&&d.isConnected&&!homeCatalogQuery.trim()){if(d.open)homeCatalogExpanded.add(d.dataset.category);else homeCatalogExpanded.delete(d.dataset.category)}
+},true);
+
 function homeDashboard(){
- const c=s.character,level=lvl(s.xp.general),{days,a,labels,rolling}=performanceWindow(perfDays),sum=a.totals;
- const lifetimeTasks=s.events.filter(e=>e.tipo==='task').length,missions=homeMissionsModel(s),set=(label,data,extra={})=>({label,data,...extra}),vals=k=>days.map(d=>d[k]),opts={compact:true,integer:true};
+ homeCatalogEnsureOwner();
+ const c=s.character,level=lvl(s.xp.general),{a}=performanceWindow(perfDays),sum=a.totals;
+ const lifetimeTasks=s.events.filter(e=>e.tipo==='task').length,missions=homeMissionsModel(s),skills=homeSkillRanking(s),top=skills.slice(0,6),opts={compact:true,integer:true,levels:true};
  const diff=k=>{const d=sum[k]-a.prior[k];return d===0?'Estável vs período anterior':(d>0?'+':'')+fmt(d)+' vs período anterior'};
  const kpis=[['XP geral',fmt(sum.xp),diff('xp')],['Missões concluídas',fmt(sum.missions),diff('missions')],['Tarefas realizadas',fmt(sum.tasks),diff('tasks')],['Dias ativos',a.active+'/'+perfDays,'Com tarefas registradas']];
- const chart= (title,desc,type,labels,sets,extra={})=>chartPanel(title,desc,type,labels,sets,{...opts,...extra});
- const charts=[
-  chart('Ritmo de atividade','Tarefas e média móvel de 7 dias','bar',labels,[set('Tarefas',vals('tasks')),set('Média 7 dias',rolling,{type:'line'})]),
-  chart('Atributos em evolução','XP específico no período','radar',a.attributes.map(x=>x.name),[set('XP específico',a.attributes.map(x=>x.xp),{fill:true})]),
-  chart('Missões por dia','Conclusões registradas','bar',labels,[set('Missões',vals('missions'))]),
-  chart('Horários de registro','Hora da conclusão, não duração','bar',['00–03h','04–07h','08–11h','12–15h','16–19h','20–23h'],[set('Tarefas',a.hours)])
- ].join('');
+ const attrRadar=chartPanel('Atributos · nível atual','Nível acumulado, independente do período','radar',s.attributes.map(x=>x.nome),[{label:'Nível atual',data:s.attributes.map(x=>lvl(s.xp.attribute[x.id]||0).level),fill:true}],opts);
+ const skillRadar=top.length?chartPanel('Habilidades · nível atual',top.length>=3?'Até as 6 habilidades mais evoluídas':'Radar disponível com 3 habilidades evoluídas',top.length>=3?'radar':'bar',top.map(x=>x.name),[{label:'Nível atual',data:top.map(x=>x.level),fill:true}],opts):'<article class="card"><h3>Habilidades · nível atual</h3><small>O radar aparece ao desenvolver pelo menos 3 habilidades.</small></article>';
  return '<div class="home-dashboard"><div class="home-toolbar"><h2>Ficha</h2><div class="row"><select id="perfDays" class="chart-range" aria-label="Período do desempenho">'+[7,30,90].map(n=>'<option value="'+n+'" '+(n===perfDays?'selected':'')+'>Últimos '+n+' dias</option>').join('')+'</select>'+button('Desempenho completo','tab','Desempenho','class="ghost"')+'</div></div>'+
- '<div class="home-overview"><section class="card home-profile"><div class="avatar">'+avatarView(c.avatar)+'</div><div class="home-identity"><h2>'+esc(c.nome)+'</h2><p>'+esc(c.classe||'Aventureiro')+'</p></div>'+button('Personalizar personagem','character')+'<div class="home-level"><small>Progressão geral</small><div class="home-level-num"><strong>Nível '+level.level+'</strong><small>'+fmt(s.xp.general)+' XP</small></div><div class="bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="'+Math.round(level.progress)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+level.progress+'%"></i></div><small>'+fmt(level.base-(s.xp.general%level.base))+' XP para o próximo nível</small><div class="home-lifetime"><div><b>'+fmt(s.done.length)+'</b><small>Missões no total</small></div><div><b>'+fmt(lifetimeTasks)+'</b><small>Tarefas no total</small></div></div></div></section>'+
- '<section class="home-attributes"><h3>Atributos</h3><div class="home-attribute-grid">'+s.attributes.map(x=>'<article class="card home-attribute"><h3 class="title-icon">'+icon(x.id)+' '+esc(x.nome)+'</h3>'+progress(s.xp.attribute[x.id]||0)+'</article>').join('')+'</div></section>'+
- '<section class="home-charts"><h3>Desempenho no período</h3><div class="home-chart-grid">'+charts+'</div></section></div>'+
+ '<div class="home-shell"><div class="home-core"><div class="home-overview"><section class="card home-profile"><div class="avatar">'+avatarView(c.avatar)+'</div><div class="home-identity"><h2>'+esc(c.nome)+'</h2><p>'+esc(c.classe||'Aventureiro')+'</p></div>'+button('Personalizar personagem','character')+'<div class="home-level"><small>Progressão geral</small><div class="home-level-num"><strong>Nível '+level.level+'</strong><small>'+fmt(s.xp.general)+' XP</small></div><div class="bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="'+Math.round(level.progress)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+level.progress+'%"></i></div><small>'+fmt(level.base-(s.xp.general%level.base))+' XP para o próximo nível</small><div class="home-lifetime"><div><b>'+fmt(s.done.length)+'</b><small>Missões no total</small></div><div><b>'+fmt(lifetimeTasks)+'</b><small>Tarefas no total</small></div></div></div></section>'+
+ '<section class="home-attributes"><h3>Atributos</h3><div class="home-attribute-grid">'+s.attributes.map(x=>'<article class="card home-attribute"><h3 class="title-icon">'+icon(x.id)+' '+esc(x.nome)+'</h3>'+progress(s.xp.attribute[x.id]||0)+'</article>').join('')+'</div><div class="home-radar">'+attrRadar+'</div></section>'+
+ '<section class="home-skills">'+homeSkillPanel(skills)+'<div class="home-radar">'+skillRadar+'</div></section></div>'+
  '<section class="home-kpis" aria-label="Indicadores do período">'+kpis.map(([label,value,meta])=>'<article class="card home-kpi"><small>'+esc(label)+'</small><div class="stats-num">'+esc(value)+'</div><small>'+esc(meta)+'</small></article>').join('')+'</section>'+
- '<section class="card home-queue"><div class="row between"><h3>Missões em andamento ('+missions.length+')</h3>'+button('Ver todas','homeMissions','','class="ghost"')+'</div>'+(missions.length?'<div class="home-queue-list">'+missions.slice(0,6).map(homeMissionCard).join('')+'</div>':'<p class="muted">Nenhuma missão em andamento.</p>')+(missions.length>6?'<small>Exibindo 6 de '+missions.length+' missões em andamento.</small>':'')+'</section></div>';
+ '<section class="card home-queue"><div class="row between"><h3>Missões em andamento ('+missions.length+')</h3>'+button('Ver todas','homeMissions','','class="ghost"')+'</div>'+(missions.length?'<div class="home-queue-list">'+missions.slice(0,6).map(homeMissionCard).join('')+'</div>':'<p class="muted">Nenhuma missão em andamento.</p>')+(missions.length>6?'<small>Exibindo 6 de '+missions.length+' missões em andamento.</small>':'')+'</section></div>'+homeCatalogPanel()+'</div></div>';
 }
 
 function performanceView(){
