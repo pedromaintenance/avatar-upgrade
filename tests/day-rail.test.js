@@ -27,7 +27,7 @@ const test = new Function('assert', planning + editor + `
  const nodes={dayRail:rail,workspace:{classList:{toggle(){}}}};
  const $=id=>nodes[id];
  const document={activeElement:null};
- const matchMedia=()=>({matches:true});
+ let desktop=true;const matchMedia=()=>({matches:desktop});
  const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const button=(text,action,id='',extra='')=>'<button data-action="'+action+'" data-id="'+id+'" '+extra+'>'+esc(text)+'</button>';
  const planDateLabel=d=>d;
@@ -65,6 +65,10 @@ const test = new Function('assert', planning + editor + `
  // Day rollover resets disclosures and uses the new date.
  fixed='2026-12-29T03:00:00Z';renderDayRail(current());assert.equal(dayRailOpen.size,0);
  assert.doesNotMatch(rail.innerHTML,/day-rail-past/);planRailSchedule('0');assert.match(modal.body,/name="planStart" value="2026-12-29T00:00"/);
- console.log('PASS: day rail, time zone, rollover, grouping, privacy escaping, schedule editor');
+ desktop=false;renderDayRail(current());assert.match(rail.innerHTML,/aria-expanded="false"/);assert.match(rail.innerHTML,/id="mobileAgendaBody" hidden/);
+mobileDayRailExpanded=true;renderDayRail(current());assert.match(rail.innerHTML,/aria-expanded="true"/);assert.doesNotMatch(rail.innerHTML,/id="mobileAgendaBody" hidden/);
+desktop=true;renderDayRail(current());assert.doesNotMatch(rail.innerHTML,/mobileAgendaBody/);
+console.log('PASS: mobile rail expands and collapses without changing desktop');
+console.log('PASS: day rail, time zone, rollover, grouping, privacy escaping, schedule editor');
 `);
 test(assert);

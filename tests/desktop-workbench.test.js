@@ -21,4 +21,16 @@ assert.match(vm.runInContext("auStats([['<tag>',2]])",ctx),/&lt;tag&gt;/);
 assert.match(vm.runInContext("auFilter('skills','<search>')",ctx),/aria-label="&lt;search&gt;"/);
 for(const name of ['au-library','au-social','au-planning','au-reminders','au-measurements','au-import','au-mentor','au-fit-preview'])assert.ok(code.includes(name),name);
 assert.match(code, /tab==='Ficha'\?h:/);
+// Switching a mobile pane toggles visibility without removing or rebuilding form elements.
+const paneA={matches:()=>true,inputValue:'draft',toggleAttribute(n,v){this[n]=v}};
+const paneB={matches:()=>true,inputValue:'answers',toggleAttribute(n,v){this[n]=v}};
+const controls=[{setAttribute(n,v){this[n]=v}},{setAttribute(n,v){this[n]=v}}];
+ctx.split={children:[paneA,paneB],previousElementSibling:{querySelectorAll:()=>controls}};
+vm.runInContext('mobilePaneSet(split,1)',ctx);
+assert.equal(paneA['data-mobile-pane-hidden'],true);assert.equal(paneB['data-mobile-pane-hidden'],false);assert.equal(controls[1]['aria-pressed'],'true');
+vm.runInContext('mobilePaneSet(split,0)',ctx);
+assert.equal(paneA.inputValue,'draft');assert.equal(paneB.inputValue,'answers');assert.equal(paneA['data-mobile-pane-hidden'],false);
+assert.match(html,/@media\(max-width:959px\)/);
+assert.match(code,/data-mobile-plan-day/);assert.match(code,/data-mobile-chart-hidden/);
+console.log('PASS: mobile segmented panels preserve inputs, keyboard state and selected panel');
 console.log('PASS: desktop workspace coverage, local accent-insensitive search, group visibility, isolation, escaping and Ficha preservation');
