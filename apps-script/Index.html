@@ -760,10 +760,10 @@ function ranking(rows,max){return rows.length?rows.map(r=>'<div class="stack"><d
 let chartJobs=[],chartInstances=[],chartGeneration=0,chartLoader;
 function clearCharts(){chartGeneration++;chartInstances.forEach(c=>c.destroy());chartInstances=[];chartJobs=[]}
 function chartLibrary(){if(window.Chart)return Promise.resolve(window.Chart);if(!chartLoader)chartLoader=new Promise((resolve,reject)=>{let el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js';el.integrity='sha384-4W8gMhOYqk0FPg9sAMkb3g/P2fXtzbUyDUUgMlA1EEig8z/U/13EYUjErc1H382b';el.crossOrigin='anonymous';el.referrerPolicy='no-referrer';el.onload=()=>window.Chart?resolve(window.Chart):reject(Error('Chart.js indisponível'));el.onerror=()=>reject(Error('Chart.js indisponível'));document.head.appendChild(el)}).catch(e=>{chartLoader=null;throw e});return chartLoader}
-function tableData(labels,sets){return '<table class="chart-table"><thead><tr><th>Período / categoria</th>'+sets.map(x=>'<th>'+esc(x.label)+'</th>').join('')+'</tr></thead><tbody>'+labels.map((l,i)=>'<tr><th>'+esc(l)+'</th>'+sets.map(x=>'<td>'+esc(x.data[i]==null?'—':fmt(x.data[i]))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function tableData(labels,sets,recentFirst=false){const indices=labels.map((_,i)=>i);if(recentFirst)indices.reverse();return '<table class="chart-table"><thead><tr><th>Período / categoria</th>'+sets.map(x=>'<th>'+esc(x.label)+'</th>').join('')+'</tr></thead><tbody>'+indices.map(i=>'<tr><th>'+esc(labels[i])+'</th>'+sets.map(x=>'<td>'+esc(x.data[i]==null?'—':fmt(x.data[i]))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
 function chartPanel(title,description,type,labels,sets,opts={}){
  if(!labels.length)return '<article class="card"><h3>'+esc(title)+'</h3><p class="muted">'+esc(description)+'</p><p class="muted">Sem registros no período.</p></article>';
- let id='auChart'+chartJobs.length;chartJobs.push({id,title,type,labels,sets,opts});let data=tableData(labels,sets);
+ let id='auChart'+chartJobs.length;chartJobs.push({id,title,type,labels,sets,opts});let data=tableData(labels,sets,opts.recentFirst);
  return '<article class="card chart-card"><h3>'+esc(title)+'</h3><small>'+esc(description)+'</small><div id="'+id+'Fallback" class="chart-fallback">'+data+'</div><div class="chart-wrap" hidden><canvas id="'+id+'" role="img" aria-label="'+esc(title)+'"></canvas></div><details class="chart-data" id="'+id+'Data" hidden><summary>Ver valores</summary>'+data+'</details></article>'
 }
 async function mountCharts(){
@@ -958,7 +958,7 @@ function metricExplorerModel(state,metric,prefs,now=new Date()){
  const agg=prefs.group==='raw'&&prefs.view!=='radar'?'last':prefs.aggregate;
  const sets=keys.map(key=>({label:names[key],data:groups.map(g=>metricAggregate(g,key,agg)),fill:prefs.view==='area'||prefs.view==='radar'}));
  const description=(prefs.view==='radar'?MEASURE_AGG[agg]+' por dia da semana':prefs.group==='raw'?'Valores registrados, em ordem cronológica':MEASURE_AGG[agg]+' por '+({day:'dia',week:'semana (a partir de segunda)',month:'mês'}[prefs.group]||'período'))+'. Histórico pessoal; não é avaliação clínica.';
- return {rows,error,heat,labels,sets,type,description,opts:{metric:true,points:prefs.view==='points'}};
+ return {rows,error,heat,labels,sets,type,description,opts:{metric:true,points:prefs.view==='points',recentFirst:prefs.view!=='radar'}};
 }
 function metricHeatmapView(title,model){
  const max=Math.max(1,...model.heat.flat());
@@ -1002,11 +1002,11 @@ function performanceView(){
  let change=(k)=>sum[k]===a.prior[k]?'estável':(sum[k]>a.prior[k]?'+':'')+fmt(sum[k]-a.prior[k])+' vs período anterior';
  let top=a.attributes.filter(x=>x.xp>0).sort((x,y)=>y.xp-x.xp)[0],insights=[sum.tasks? 'Você registrou tarefas em '+a.active+' de '+perfDays+' dias; maior sequência no período: '+a.best+' dia(s).':'Ainda não há tarefas registradas neste período.',top?'Maior XP específico: '+top.name+' ('+fmt(top.xp)+' XP).':'Os atributos ganham forma conforme as missões são registradas.',a.pauses?a.pauses+' pausa(s) voluntária(s) registrada(s); retomar é opcional.':'Use o histórico para planejar atividades e descanso, sem obrigação de manter sequências.'];
  return metricExplorerView()+'<div class="row between"><h2>Desempenho</h2><select id="perfDays" class="chart-range" aria-label="Período">'+[7,30,90].map(n=>'<option value="'+n+'" '+(n===perfDays?'selected':'')+'>Últimos '+n+' dias</option>').join('')+'</select></div><div class="stats-grid">'+[['XP geral',sum.xp,change('xp')],['Missões',sum.missions,change('missions')],['Tarefas',sum.tasks,change('tasks')],['Dias ativos',a.active+'/'+perfDays,'Com tarefas registradas']].map(([l,v,c])=>'<div class="card"><small>'+esc(l)+'</small><div class="stats-num">'+esc(v)+'</div><small>'+esc(c)+'</small></div>').join('')+'</div><section class="card section insights"><h3>Leitura da jornada</h3>'+insights.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section><div class="chart-layout">'+
- chartPanel('XP acumulado','XP geral conquistado dentro do período.','line',labels,[set('XP acumulado',vals('xp').map(v=>cumulative+=v),{fill:true})],{integer:true})+
- chartPanel('Ritmo de atividade','Tarefas por dia e média móvel dos últimos 7 dias.','bar',labels,[set('Tarefas',vals('tasks')),set('Média 7 dias',rolling,{type:'line'})])+
+ chartPanel('XP acumulado','XP geral conquistado dentro do período.','line',labels,[set('XP acumulado',vals('xp').map(v=>cumulative+=v),{fill:true})],{integer:true,recentFirst:true})+
+ chartPanel('Ritmo de atividade','Tarefas por dia e média móvel dos últimos 7 dias.','bar',labels,[set('Tarefas',vals('tasks')),set('Média 7 dias',rolling,{type:'line'})],{recentFirst:true})+
  chartPanel('Atributos em evolução','XP específico acumulado no período por atributo.','radar',a.attributes.map(x=>x.name),[set('XP específico',a.attributes.map(x=>x.xp),{fill:true})])+
  chartPanel('Distribuição de atividades','Subitens concluídos por área; não representa tempo ou intensidade.','doughnut',domainKeys.map(k=>names[k]||k),[set('Tarefas',domainKeys.map(k=>a.domains[k]))])+
- chartPanel('Missões por dia','Conclusões registradas no período.','bar',labels,[set('Missões',vals('missions'))],{integer:true})+
+ chartPanel('Missões por dia','Conclusões registradas no período.','bar',labels,[set('Missões',vals('missions'))],{integer:true,recentFirst:true})+
  chartPanel('Horários de registro','Horário em que você registrou conclusões (não duração).','bar',['00–03h','04–07h','08–11h','12–15h','16–19h','20–23h'],[set('Tarefas',a.hours)],{integer:true})+
  '<article class="card"><h3>Calendário de atividade</h3>'+heatCalendar(days)+'</article>'+
  '<article class="card"><h3>Habilidades · XP no período</h3>'+ranking(skRows,Math.max(...skRows.map(x=>x.xp),1))+'<h3>Séries registradas</h3><div class="row"><span class="pill">'+fmt(a.sets)+' séries</span><span class="pill">'+fmt(a.reps)+' repetições</span></div><small>Somatório dos registros, sem recomendação de intensidade.</small></article></div>'
