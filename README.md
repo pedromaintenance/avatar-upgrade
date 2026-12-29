@@ -1,10 +1,12 @@
-# AvatarUpgrade · v1.0.0
+# AvatarUpgrade · v1.1.0
 
-**RPG cooperativo de desenvolvimento pessoal** · primeira versão principal · 28/12/2026
+**RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
 O AvatarUpgrade transforma atividades reais de aprendizagem, cuidado, trabalho criativo e desenvolvimento pessoal em missões, habilidades, experiência e campanhas. Acompanhe o progresso individual, planeje compromissos e compartilhe conquistas voluntariamente com outros personagens autorizados.
 
 A versão 1.0.0 consolida a base da 0.9.5 e acrescenta a biblioteca de produção criativa: 18 missões, 3 campanhas opcionais e 14 habilidades disponíveis por importação. O foco permanece planejar, executar atividades reais dentro ou fora do app e registrar o progresso, sem transformar o jogo em plataforma de cursos. A promoção foi aprovada pelo mantenedor; a publicação do Apps Script e a homologação real permanecem etapas operacionais.
+
+A v1.1 acrescenta o **Avatar Forge**, estúdio de sete famílias artísticas com prévias reais, editor por peças, cores personalizadas e preservação das aparências por estilo. Veja o [manual de Avatar Forge](docs/avatar-forge.md).
 
 ## Acessos
 
@@ -20,6 +22,7 @@ O [suplemento de lançamento 1.0](docs/release-v1.0.md) atualiza a documentaçã
 
 | Documento | Conteúdo |
 |---|---|
+| [Avatar Forge v1.1.0](docs/avatar-forge.md) | Estúdio, sete estilos, exportação, compatibilidade, licenças e testes |
 | [Release 1.0.0](docs/release-v1.0.md) | Escopo atual, biblioteca criativa, migração, testes e implantação |
 | [Catálogo criativo JSON](docs/creative-production.json) | Definições dos 18 modelos, 3 campanhas e 14 habilidades |
 | [Manual do jogador](docs/manual-v0.9.5.md) | Todas as abas, desktop, mobile, PWA, XP, missões, medições e cooperação |
@@ -35,7 +38,7 @@ O [README anterior](https://github.com/pedromaintenance/avatar-upgrade/blob/645f
 
 ## Funcionalidades ativas
 
-- **Ficha:** avatar 2D low-poly personalizável, seis atributos, rankings e radars por nível, indicadores por período, missões em andamento, cardápio pesquisável e agenda do dia.
+- **Ficha:** Avatar Forge com sete estilos (incluindo low-poly original), seis atributos, rankings e radars por nível, indicadores por período, missões em andamento, cardápio pesquisável e agenda do dia.
 - **Desempenho:** histórico pessoal, gráficos Chart.js, indicadores de XP/tarefas/missões, comparação de períodos, filtros e tabelas cronológicas do mais recente ao mais antigo.
 - **Companhia:** retratos, interações, desafios com aceite, crônica de atividades e notificações por e-mail.
 - **Missões e Campanhas:** modelos, execuções, histórico, pesquisa, filtros, agrupamento, edição, registro de caminhada, sequenciamento e recorrência.
@@ -97,7 +100,7 @@ node scripts/build-fitness-catalog.js --check
 node scripts/build-study-catalog.js --check
 ```
 
-A release foi verificada com 15 arquivos de testes automatizados e dois verificadores de catálogo. Isso não substitui a homologação real de OAuth, notificações, sincronização Google Agenda e navegadores/dispositivos.
+A release foi verificada com 16 arquivos de testes automatizados e dois verificadores de catálogo. Isso não substitui a homologação real de OAuth, notificações, sincronização Google Agenda e navegadores/dispositivos.
 
 ## Privacidade e limites
 

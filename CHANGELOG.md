@@ -2,6 +2,17 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.0] — 2026-12-29
+
+### Avatar Forge
+- Novo estúdio integrado à ficha, com sete estilos independentes e preservação do editor low-poly clássico (15 controles, 133 opções).
+- Seis bibliotecas de arte distribuídas localmente através do DiceBear 9.4.3: Adventurer, Lorelei, Avataaars, Open Peeps, Pixel Art e Bottts. Nenhuma geração depende de API externa.
+- Galeria de estilos, seleção visual por categoria e miniaturas paginadas, cores de paleta e livres, aleatorização e restauração apenas do estilo selecionado.
+- Aparências armazenadas por estilo no campo avatar (`af2:`); leitura de `lp1:` preservada, sem alteração de schema, conta, nível, XP ou histórico.
+- Exportação da arte ativa em SVG e das configurações em JSON; créditos, licenças, gerador reproducível e validação de servidor por lista permitida.
+- Layout desktop e mobile, painel de prévia, categorias com rolagem independente.
+- 16 testes Node.js, catálogos de estudo/treino e verificação de interface Chromium em 1440/390 px. A implantação e a homologação com contas reais são etapas separadas.
+
 ## [1.0.0] — 2026-12-28
 
 ### Adicionado

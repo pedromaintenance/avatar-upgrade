@@ -1,0 +1,22 @@
+{
+  "name": "avatarforge",
+  "version": "1.0.0",
+  "description": "Local Avatar Forge renderer build (DiceBear 9.4.3)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@dicebear/adventurer": "9.4.3",
+    "@dicebear/avataaars": "9.4.3",
+    "@dicebear/bottts": "9.4.3",
+    "@dicebear/core": "9.4.3",
+    "@dicebear/lorelei": "9.4.3",
+    "@dicebear/open-peeps": "9.4.3",
+    "@dicebear/pixel-art": "9.4.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}
