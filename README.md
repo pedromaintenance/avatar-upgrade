@@ -1,10 +1,10 @@
-# AvatarUpgrade · v0.9.5
+# AvatarUpgrade · v1.0.0
 
-**RPG cooperativo de desenvolvimento pessoal** · versão pré-1.0 · 28/12/2026
+**RPG cooperativo de desenvolvimento pessoal** · primeira versão principal · 28/12/2026
 
 O AvatarUpgrade transforma atividades reais de aprendizagem, cuidado, trabalho criativo e desenvolvimento pessoal em missões, habilidades, experiência e campanhas. Acompanhe o progresso individual, planeje compromissos e compartilhe conquistas voluntariamente com outros personagens autorizados.
 
-A versão 0.9.5 consolida a identidade visual E2, a ficha em formato de dashboard, as estações de trabalho desktop e a interface móvel, a agenda diária, o explorador de medições, as bibliotecas e os mestres. **Não é uma versão 1.0 nem uma garantia de estabilidade de produção.**
+A versão 1.0.0 consolida a base da 0.9.5 e acrescenta a biblioteca de produção criativa: 18 missões, 3 campanhas opcionais e 14 habilidades disponíveis por importação. O foco permanece planejar, executar atividades reais dentro ou fora do app e registrar o progresso, sem transformar o jogo em plataforma de cursos. A promoção foi aprovada pelo mantenedor; a publicação do Apps Script e a homologação real permanecem etapas operacionais.
 
 ## Acessos
 
@@ -14,10 +14,14 @@ A versão 0.9.5 consolida a identidade visual E2, a ficha em formato de dashboar
 - [Catálogo dos Mestres de Estudo](https://pedromaintenance.github.io/avatar-upgrade/masters/) — trilhas e módulos.
 - [Configuração do destino atual](docs/app/config.json) — única fonte do URL /exec para o portal. O link não é uma credencial; a conta Google e a allowlist controlam o acesso.
 
-## Documentação oficial desta versão
+## Documentação oficial
+
+O [suplemento de lançamento 1.0](docs/release-v1.0.md) atualiza a documentação técnica da 0.9.5, preservada como referência histórica da base funcional.
 
 | Documento | Conteúdo |
 |---|---|
+| [Release 1.0.0](docs/release-v1.0.md) | Escopo atual, biblioteca criativa, migração, testes e implantação |
+| [Catálogo criativo JSON](docs/creative-production.json) | Definições dos 18 modelos, 3 campanhas e 14 habilidades |
 | [Manual do jogador](docs/manual-v0.9.5.md) | Todas as abas, desktop, mobile, PWA, XP, missões, medições e cooperação |
 | [Arquitetura e dados](docs/architecture-v0.9.5.md) | Componentes, tabelas, contratos, segurança, privacidade e limitações |
 | [Manual de operação e implantação](docs/operations-v0.9.5.md) | Configuração inicial, atualização, Google Agenda, e-mails, backup e recuperação |
@@ -39,7 +43,7 @@ O [README anterior](https://github.com/pedromaintenance/avatar-upgrade/blob/645f
 - **Mestre de Treino:** questionário, 96 movimentos em 16 áreas, métodos estruturados, trilhas técnicas, aulas e prévia de campanhas.
 - **Mestres de Estudo:** cinco trilhas de magia, questionários por tópico, pré-requisitos e geração de campanhas.
 - **Habilidades e Medições:** catálogos, evolução, registros privados, características, metas pessoais e séries/repetições.
-- **Importar:** biblioteca inicial e conteúdo JSON revisável.
+- **Importar:** 82 modelos de missão, 19 modelos de campanha, incluindo as novas escolas Produção de software, Desenvolvimento de jogos e Desenho e ilustração; conteúdo JSON revisável.
 
 ## Estrutura do repositório
 
@@ -56,6 +60,7 @@ docs/
   app/               Portal instalável, ícones E2 e configuração
   schema.json        Referência de sementes e cabeçalhos
   starter-missions.json  Recorte público inicial de modelos
+  creative-production.json Catálogo criativo 1.0, sincronizado com runtime
   fitness/           Catálogo público de treino
   masters/           Contrato e catálogos JSON de estudo
 scripts/             Geradores de catálogos sem dependências npm
@@ -92,10 +97,10 @@ node scripts/build-fitness-catalog.js --check
 node scripts/build-study-catalog.js --check
 ```
 
-A release foi verificada com 14 arquivos de testes automatizados e dois verificadores de catálogo. Isso não substitui a homologação real de OAuth, notificações, sincronização Google Agenda e navegadores/dispositivos.
+A release foi verificada com 15 arquivos de testes automatizados e dois verificadores de catálogo. Isso não substitui a homologação real de OAuth, notificações, sincronização Google Agenda e navegadores/dispositivos.
 
 ## Privacidade e limites
 
 O app executa como o usuário autenticado e valida `ALLOWED_EMAILS` no servidor. Registros privados são filtrados por personagem; os catálogos de habilidades e características são compartilhados. **Quem tem acesso direto à planilha pode ver e modificar todos os dados nela.** Não é um prontuário, nem um sistema de isolamento forte entre usuários da mesma planilha. Não publique e-mails, tokens, IDs de planilhas ou dados pessoais no repositório. Medições e XP não são avaliações clínicas ou recomendações de saúde.
 
-Consulte o [roadmap pré-v1](ROADMAP.md) para o que ainda não está implementado.
+Consulte o [roadmap pós-v1](ROADMAP.md) para o que ainda não está implementado.

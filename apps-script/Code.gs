@@ -1073,6 +1073,871 @@ const STARTER_MISSIONS=[{"id":"cuidar-guerreiro","titulo":"Cuidar do Guerreiro",
 const WALK_RECORD_MISSION={"id":"walk-distance","titulo":"Caminhada — Registro de distância","atributo":"CON","descricao":"Registre uma caminhada já realizada, na orla ou em outro percurso. A distância é apenas uma medição do que aconteceu: não há meta de quilômetros, ritmo ou tempo.","school":"Educação Física","tasks":[{"title":"Registrar caminhada realizada","instruction":"Informe a distância total realmente percorrida em quilômetros (por exemplo, 2,5 km). Use o seu registro ou uma estimativa razoável do percurso, sem inventar um valor. A tarefa não exige caminhar novamente.","domain":"physical","materials":[],"effects":[{"type":"attribute","id":"CON","difficulty":"M"},{"type":"skill","id":"aerobica","difficulty":"M"}],"measurements":["walking-distance"],"sets":0,"reps":0,"shareTitle":false}],"measurements":[]};
 STARTER_MISSIONS.push(WALK_RECORD_MISSION);
 const STARTER_CAMPAIGNS=[{"id":"s1-guerreiro","titulo":"O Caminho do Guerreiro","atributo":"FOR","tipo":"open","intervalo_dias":7,"descricao":"Agachamentos livres, flexões no chão, abdominais tradicionais, polichinelos, pulos e alongamentos variados. Movimentos na versão convencional, para prática quando liberado para este tipo de exercício. Não há meta obrigatória de intensidade, repetições ou saltos. Se pressão elevada ou sintomas ainda não foram avaliados, adie o treino até orientação profissional.","missions":["s1-treino-forca","s1-caminhada","s1-mobilidade-registro","core-base"],"measurements":[]},{"id":"s1-erudito","titulo":"Disciplina do Erudito","atributo":"INT","tipo":"open","intervalo_dias":2,"descricao":"Ciclo flexível de estudo, aplicação e revisão.","missions":["s1-capitulo","s1-exercicios","s1-revisao"],"measurements":[]},{"id":"s1-bardo","titulo":"O Ofício do Bardo","atributo":"CAR","tipo":"open","intervalo_dias":7,"descricao":"Prática artística recorrente; personalize os instrumentos e objetivos.","missions":["s1-guitarra","s1-canto","s1-teoria-musical","s1-compor"],"measurements":[]},{"id":"s1-guardiao","titulo":"O Cultivo do Lar","atributo":"SAB","tipo":"open","intervalo_dias":7,"descricao":"Ciclo doméstico e familiar sem obrigações relativas ao jogo.","missions":["s1-organizar","s1-refeicao","s1-familia","s1-semana"],"measurements":[]},{"id":"s1-mago","titulo":"A Disciplina do Mago","atributo":"SAB","tipo":"open","intervalo_dias":7,"descricao":"Exploração simbólica e contemplativa voluntária.","missions":["s1-meditacao","s1-diario-magico","s1-reflexao"],"measurements":[]},{"id":"s1-expedicao-mina","titulo":"Expedição à Mina","atributo":"SAB","tipo":"open","intervalo_dias":14,"descricao":"Modelo individual para o período de trabalho em escala 14×14. O intervalo conta após a conclusão do ciclo, não determina o embarque.","missions":["s1-semana","s1-capitulo","s1-recuperacao"],"measurements":[]},{"id":"s1-retorno-lar","titulo":"Retorno ao Lar","atributo":"CAR","tipo":"open","intervalo_dias":14,"descricao":"Modelo para a folga; personalize o ciclo conforme convivência, estudo e descanso.","missions":["s1-familia","s1-encontro","s1-organizar","s1-compor"],"measurements":[]},{"id":"s1-equilibrio","titulo":"A Trégua do Aventureiro","atributo":"CON","tipo":"open","intervalo_dias":3,"descricao":"Ciclo opcional de descanso e reflexão, sem metas de peso ou desempenho físico.","missions":["s1-recuperacao","s1-meditacao","s1-reflexao"],"measurements":[]},{"id":"s1-forja-hefesto","titulo":"A Forja de Hefesto","atributo":"INT","tipo":"closed","intervalo_dias":0,"descricao":"Do problema à solução testada e documentada.","missions":["s1-problema","s1-referencias","s1-prototipo","s1-teste-doc"],"measurements":[]},{"id":"s1-expedicao-arqueologica","titulo":"A Expedição Arqueológica","atributo":"INT","tipo":"closed","intervalo_dias":0,"descricao":"Trilha reutilizável de pesquisa arqueológica.","missions":["s1-arqueo-objeto","s1-arqueo-biblio","s1-arqueo-registro","s1-arqueo-sintese"],"measurements":[]},{"id":"s1-criacao-obra","titulo":"A Criação da Obra","atributo":"CAR","tipo":"closed","intervalo_dias":0,"descricao":"Da ideia musical original à versão registrada.","missions":["s1-compor","s1-arranjo","s1-ensaio-musical","s1-gravacao"],"measurements":[]},{"id":"s1-jornada-conhecimento","titulo":"A Jornada do Conhecimento","atributo":"INT","tipo":"closed","intervalo_dias":0,"descricao":"Trilha reutilizável para livros, cursos e disciplinas.","missions":["s1-capitulo","s1-exercicios","s1-revisao","s1-simulado"],"measurements":[]},{"id":"s1-ciclo-planetario","titulo":"O Ciclo Planetário","atributo":"SAB","tipo":"closed","intervalo_dias":0,"descricao":"Sete contemplações em sequência simbólica, da Lua ao Sol. Não é agendamento por dia fixo da semana.","missions":["s1-planet-lua","s1-planet-marte","s1-planet-mercurio","s1-planet-jupiter","s1-planet-venus","s1-planet-saturno","s1-planet-sol"],"measurements":[]},{"id":"s1-refugio","titulo":"A Construção do Refúgio","atributo":"DES","tipo":"closed","intervalo_dias":0,"descricao":"Pequeno projeto seguro de melhoria doméstica.","missions":["s1-semana","s1-projeto-domestico","s1-organizar"],"measurements":[]},{"id":"v2-nutricao","titulo":"Alquimia dos Alimentos — Fundamentos","atributo":"INT","tipo":"closed","intervalo_dias":0,"descricao":"Campanha fechada de aprendizagem. Aulas, demonstrações e exercícios de fixação, sem exigir atividade física ou alteração alimentar.","missions":["alimentos","rotulos","nutricao-composicao"],"measurements":[]},{"id":"v2-educacao-fisica","titulo":"Academia dos Heróis — Educação Física","atributo":"INT","tipo":"closed","intervalo_dias":0,"descricao":"Campanha fechada de aprendizagem. Aulas, demonstrações e exercícios de fixação, sem exigir atividade física ou alteração alimentar.","missions":["educacao-fisica","educacao-biomecanica","educacao-impacto"],"measurements":[]}];
+// Biblioteca 1.0: produção real, sem aulas obrigatórias. Importação voluntária.
+// Mantida em sincronia com docs/creative-production.json.
+const CREATIVE_SKILLS=[
+  [
+    "producao-software",
+    "Produção de Software",
+    "Tecnologia",
+    "INT",
+    "",
+    "Definição, coordenação e entrega de aplicações; não equivale a programação.",
+    true
+  ],
+  [
+    "arquitetura-software",
+    "Arquitetura de Software",
+    "Tecnologia",
+    "INT",
+    "producao-software",
+    "Decisões sobre componentes, dados, integrações e trade-offs.",
+    true
+  ],
+  [
+    "design-interfaces",
+    "Design de Interfaces",
+    "Tecnologia",
+    "INT",
+    "producao-software",
+    "Fluxos, composição visual e usabilidade de interfaces.",
+    true
+  ],
+  [
+    "qualidade-software",
+    "Qualidade de Software",
+    "Tecnologia",
+    "INT",
+    "producao-software",
+    "Testes, critérios de aceite e investigação de defeitos.",
+    true
+  ],
+  [
+    "documentacao-software",
+    "Documentação de Software",
+    "Tecnologia",
+    "INT",
+    "producao-software",
+    "Registro de decisões, instruções e mudanças.",
+    true
+  ],
+  [
+    "producao-ia",
+    "Produção Assistida por IA",
+    "Tecnologia",
+    "INT",
+    "producao-software",
+    "Especificação, supervisão crítica e integração de resultados gerados por IA.",
+    true
+  ],
+  [
+    "producao-jogos",
+    "Produção de Jogos",
+    "Jogos",
+    "INT",
+    "",
+    "Criação, planejamento e integração de jogos.",
+    true
+  ],
+  [
+    "game-design",
+    "Game Design",
+    "Jogos",
+    "INT",
+    "producao-jogos",
+    "Regras, sistemas, balanceamento e experiência do jogador.",
+    true
+  ],
+  [
+    "level-design",
+    "Level Design",
+    "Jogos",
+    "INT",
+    "producao-jogos",
+    "Mapas, fluxo espacial e desafios.",
+    true
+  ],
+  [
+    "design-personagens",
+    "Design de Personagens",
+    "Jogos",
+    "CAR",
+    "producao-jogos",
+    "Concepção visual, função e personalidade de personagens.",
+    true
+  ],
+  [
+    "narrativa-jogos",
+    "Narrativa de Jogos",
+    "Jogos",
+    "CAR",
+    "producao-jogos",
+    "Histórias, personagens, diálogos e escolhas.",
+    true
+  ],
+  [
+    "playtest",
+    "Playtest",
+    "Jogos",
+    "INT",
+    "producao-jogos",
+    "Teste jogável e avaliação fundamentada da experiência.",
+    true
+  ],
+  [
+    "ilustracao",
+    "Ilustração",
+    "Arte",
+    "DES",
+    "desenho",
+    "Composição e execução manual de imagens.",
+    true
+  ],
+  [
+    "conceito-visual",
+    "Concepção Visual",
+    "Arte",
+    "CAR",
+    "",
+    "Pesquisa de linguagem visual e direção criativa; pode incluir IA.",
+    true
+  ]
+];
+const CREATIVE_MISSIONS=[
+  {
+    "id": "creative-feature",
+    "school": "Produção de software",
+    "titulo": "Software — Produzir uma funcionalidade",
+    "descricao": "Conduza uma melhoria real em qualquer aplicação, com ou sem IA. Não é necessário escrever código.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Definir e produzir",
+        "instruction": "Delimite a funcionalidade e o resultado esperado. Conduza a implementação ou integração na ferramenta que preferir.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "producao-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      },
+      {
+        "title": "Verificar a entrega",
+        "instruction": "Experimente a funcionalidade no contexto real e registre o resultado ou próximo ajuste.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "qualidade-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-architecture",
+    "school": "Produção de software",
+    "titulo": "Software — Projetar arquitetura",
+    "descricao": "Decida como partes de um sistema devem trabalhar juntas.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Desenhar a solução",
+        "instruction": "Identifique componentes, fluxo de dados, dependências e alternativas. Registre as decisões e seus motivos.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "arquitetura-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-interface",
+    "school": "Produção de software",
+    "titulo": "Software — Redesenhar interface",
+    "descricao": "Melhore uma tela, fluxo ou dashboard real.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Produzir e avaliar a interface",
+        "instruction": "Crie ou revise a interface; verifique se a mudança facilita o objetivo do usuário, sem exigir ferramenta específica.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "design-interfaces",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-quality",
+    "school": "Produção de software",
+    "titulo": "Software — Testar e homologar",
+    "descricao": "Valide uma entrega ou investigue um defeito.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Executar testes",
+        "instruction": "Teste cenários relevantes, incluindo falhas quando aplicável. Registre evidências e pendências.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "qualidade-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-release",
+    "school": "Produção de software",
+    "titulo": "Software — Publicar uma versão",
+    "descricao": "Entregue uma versão real, identificada e verificável.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Consolidar alterações",
+        "instruction": "Identifique o escopo e a versão a entregar.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "producao-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      },
+      {
+        "title": "Validar",
+        "instruction": "Execute os testes relevantes e avalie bloqueadores.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "qualidade-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      },
+      {
+        "title": "Publicar",
+        "instruction": "Realize a implantação ou entrega e confirme o acesso ao resultado.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "producao-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      },
+      {
+        "title": "Atualizar documentação",
+        "instruction": "Registre mudanças, instruções e limitações.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "documentacao-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-docs",
+    "school": "Produção de software",
+    "titulo": "Software — Documentar projeto",
+    "descricao": "Registre conhecimento útil para manter ou usar um sistema.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Produzir documentação",
+        "instruction": "Atualize um guia, diagrama, contrato, README ou registro de decisão que represente o sistema real.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "documentacao-software",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-ai",
+    "school": "Produção de software",
+    "titulo": "Software — Produzir com assistência de IA",
+    "descricao": "Oriente a IA e avalie entregas reais. Esta missão não credita XP de Programação.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Produzir e validar uma entrega com IA",
+        "instruction": "Especifique uma necessidade, acompanhe a geração, revise criticamente e integre ou rejeite o resultado com fundamento.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "producao-ia",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-code",
+    "school": "Produção de software",
+    "titulo": "Software — Praticar programação",
+    "descricao": "Prática direta de escrever, alterar ou depurar código; distinta da coordenação de uma IA.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Programar diretamente",
+        "instruction": "Implemente ou depure pessoalmente uma parte do código e rode um teste que comprove o comportamento.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "programacao",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-mechanic",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Desenvolver uma mecânica",
+    "descricao": "Crie ou ajuste uma regra jogável em um jogo.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Prototipar e experimentar",
+        "instruction": "Defina uma regra, produza um protótipo jogável e verifique seu efeito na experiência.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "game-design",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-map",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Construir um mapa",
+    "descricao": "Produza uma área jogável, cenário ou fase.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Construir e percorrer",
+        "instruction": "Crie o espaço, organize obstáculos e pontos de interesse, percorra o mapa e ajuste o fluxo.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "level-design",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-character",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Criar personagem",
+    "descricao": "Crie um personagem original para um projeto de jogo.",
+    "atributo": "CAR",
+    "tasks": [
+      {
+        "title": "Definir e produzir o personagem",
+        "instruction": "Estabeleça sua função, personalidade e linguagem visual; produza uma representação utilizável.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "CAR",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "design-personagens",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-story",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Escrever narrativa",
+    "descricao": "Produza parte de uma história, diálogo ou missão narrativa.",
+    "atributo": "CAR",
+    "tasks": [
+      {
+        "title": "Escrever e revisar",
+        "instruction": "Desenvolva uma cena ou conteúdo narrativo e confira coerência com o universo e a experiência do jogo.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "CAR",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "narrativa-jogos",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-playtest",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Realizar playtest",
+    "descricao": "Teste uma versão jogável e obtenha aprendizados de design.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Jogar, observar e registrar",
+        "instruction": "Jogue uma sequência relevante ou acompanhe alguém jogando; anote problemas e melhorias priorizadas.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "playtest",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-build",
+    "school": "Desenvolvimento de jogos",
+    "titulo": "Jogos — Integrar uma versão jogável",
+    "descricao": "Coordene ativos, regras e conteúdo para entregar uma build.",
+    "atributo": "INT",
+    "tasks": [
+      {
+        "title": "Integrar e verificar uma build",
+        "instruction": "Combine as partes necessárias e execute o jogo; identifique o que funciona e o que falta.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "INT",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "producao-jogos",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-sketch",
+    "school": "Desenho e ilustração",
+    "titulo": "Desenho — Produzir esboços",
+    "descricao": "Pratique manualmente desenho, formas e composição.",
+    "atributo": "DES",
+    "tasks": [
+      {
+        "title": "Esboçar à mão ou com ferramentas digitais de desenho",
+        "instruction": "Produza um ou mais esboços próprios. Explore formas, proporções ou gestos sem obrigação de acabamento.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "DES",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "desenho",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-illustration",
+    "school": "Desenho e ilustração",
+    "titulo": "Desenho — Criar uma ilustração",
+    "descricao": "Produza uma imagem desenhada por você.",
+    "atributo": "DES",
+    "tasks": [
+      {
+        "title": "Construir a ilustração",
+        "instruction": "Desenhe e desenvolva composição, forma, luz ou cor de uma ilustração própria.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "DES",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "ilustracao",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-concept",
+    "school": "Desenho e ilustração",
+    "titulo": "Arte — Desenvolver conceito visual",
+    "descricao": "Defina uma direção visual, com ou sem ferramentas de IA.",
+    "atributo": "CAR",
+    "tasks": [
+      {
+        "title": "Explorar e selecionar uma proposta",
+        "instruction": "Crie alternativas visuais e escolha uma direção fundamentada para um personagem, cenário, interface ou obra.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "CAR",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "conceito-visual",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-finish",
+    "school": "Desenho e ilustração",
+    "titulo": "Desenho — Finalizar uma obra",
+    "descricao": "Conclua uma obra que você desenhou, sem exigir publicação.",
+    "atributo": "DES",
+    "tasks": [
+      {
+        "title": "Refinar e finalizar",
+        "instruction": "Revise a composição, faça os ajustes finais manualmente e guarde ou exporte a obra.",
+        "domain": "",
+        "materials": [],
+        "effects": [
+          {
+            "type": "attribute",
+            "id": "DES",
+            "difficulty": "M"
+          },
+          {
+            "type": "skill",
+            "id": "ilustracao",
+            "difficulty": "M"
+          }
+        ],
+        "measurements": [],
+        "sets": 0,
+        "reps": 0,
+        "shareTitle": false
+      }
+    ],
+    "measurements": []
+  }
+];
+const CREATIVE_CAMPAIGNS=[
+  {
+    "id": "creative-software-campaign",
+    "titulo": "A Oficina do Arquiteto",
+    "descricao": "Ciclo opcional: arquitetura, produção, homologação e publicação de software. Importe apenas quando tiver um projeto; as missões também funcionam separadamente.",
+    "atributo": "INT",
+    "tipo": "closed",
+    "intervalo_dias": 0,
+    "missions": [
+      "creative-architecture",
+      "creative-feature",
+      "creative-release"
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-game-campaign",
+    "titulo": "A Forja dos Mundos",
+    "descricao": "Construa uma pequena versão jogável: mecânica, mapa, integração e playtest. Adapte a ordem ao seu projeto.",
+    "atributo": "INT",
+    "tipo": "closed",
+    "intervalo_dias": 0,
+    "missions": [
+      "creative-mechanic",
+      "creative-map",
+      "creative-build",
+      "creative-playtest"
+    ],
+    "measurements": []
+  },
+  {
+    "id": "creative-art-campaign",
+    "titulo": "O Ateliê do Artífice",
+    "descricao": "Da direção visual à obra desenhada: conceito, esboços, ilustração e acabamento.",
+    "atributo": "DES",
+    "tipo": "closed",
+    "intervalo_dias": 0,
+    "missions": [
+      "creative-concept",
+      "creative-sketch",
+      "creative-illustration",
+      "creative-finish"
+    ],
+    "measurements": []
+  }
+];
+STARTER_MISSIONS.push(...CREATIVE_MISSIONS);
+STARTER_CAMPAIGNS.push(...CREATIVE_CAMPAIGNS);
+
+// Migração aditiva, somente quando um modelo criativo é importado.
+// Preserva habilidades e XP existentes, incluindo personalizações/arquivamentos.
+function ensureCreativeSkills_(missions){
+ const incoming=missions.filter(m=>CREATIVE_MISSIONS.some(x=>x.id===m.id));
+ if(!incoming.length)return;
+ const h=SEED.Habilidades[0],rows=[...SEED.Habilidades.slice(1),...CREATIVE_SKILLS];
+ const defs=new Map(rows.map(r=>[r[0],Object.fromEntries(h.map((k,i)=>[k,r[i]]))]));
+ const existing=new Map(table_('Habilidades').map(r=>[r.id,r])),needed=new Map();
+ function requireSkill(id,direct=false){
+  const old=existing.get(id);
+  if(old){if(direct&&old.ativo!==true)throw Error('Restaure a habilidade arquivada: '+old.nome);return;}
+  if(needed.has(id))return;
+  const row=defs.get(id);if(!row)throw Error('Habilidade de produção indisponível: '+id);
+  if(row.pai_id)requireSkill(row.pai_id);
+  needed.set(id,row);
+ }
+ for(const m of incoming)for(const t of m.tasks)for(const e of t.effects)if(e.type==='skill')requireSkill(e.id,true);
+ for(const row of needed.values())write_('Habilidades',row);
+}
+
 function cleanDomain_(x){return ['physical','magic','study','care'].includes(x)?x:'';}
 function cleanMaterials_(input){
  if(input===undefined||input===null)return [];
@@ -1132,13 +1997,19 @@ function prepareWalkRecord(){
 function installStarter(ids){const email=auth_();return lock_(()=>{
  const c=requireChar_(email);
  if(!Array.isArray(ids)||!ids.length||ids.length>STARTER_MISSIONS.length||new Set(ids).size!==ids.length||ids.some(id=>!STARTER_MISSIONS.some(m=>m.id===id)))throw new Error('Seleção inválida.');
- let n=0;for(const m of STARTER_MISSIONS.filter(x=>ids.includes(x.id)))if(m.id===WALK_RECORD_MISSION.id?installWalkRecord_(c,email):installStarterMission_(c,email,m))n++;return n;
+ const selected=STARTER_MISSIONS.filter(x=>ids.includes(x.id));
+ ensureCreativeSkills_(selected.filter(m=>!by_('Missoes','starter:'+c.id+':'+m.id)));
+ let n=0;for(const m of selected)if(m.id===WALK_RECORD_MISSION.id?installWalkRecord_(c,email):installStarterMission_(c,email,m))n++;return n;
  });}
 function installStarterCampaign(id){const email=auth_();return lock_(()=>{
  const c=requireChar_(email),camp=STARTER_CAMPAIGNS.find(x=>x.id===id);
  if(!camp)throw new Error('Campanha de biblioteca inválida.');
  const cid='starter-campaign:'+c.id+':'+id;
  if(by_('Campanhas',cid))return false;
+ const selected=camp.missions.map(mid=>STARTER_MISSIONS.find(x=>x.id===mid));
+ if(selected.some(m=>!m))throw new Error('Modelo de missão indisponível.');
+ for(const m of selected){const existing=by_('Missoes','starter:'+c.id+':'+m.id);if(existing&&(!existing.ativo||existing.owner!==email))throw new Error('Uma missão está arquivada ou indisponível. Restaure antes de importar.');}
+ ensureCreativeSkills_(selected.filter(m=>!by_('Missoes','starter:'+c.id+':'+m.id)));
  const batch=camp.missions.map(mid=>{
   const m=STARTER_MISSIONS.find(x=>x.id===mid),existing=by_('Missoes','starter:'+c.id+':'+mid);
   if(!m)throw new Error('Modelo de missão indisponível.');

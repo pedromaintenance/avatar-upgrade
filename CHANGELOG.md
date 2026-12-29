@@ -2,6 +2,19 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.0.0] — 2026-12-28
+
+### Adicionado
+- 18 modelos editáveis na biblioteca inicial: produção de software, desenvolvimento de jogos e desenho/ilustração; 82 modelos no total.
+- 3 campanhas fechadas opcionais: A Oficina do Arquiteto, A Forja dos Mundos e O Ateliê do Artífice; 19 modelos no total.
+- 14 habilidades criativas com instalação aditiva, sob demanda, ao importar os modelos; distinção entre produção assistida por IA, programação direta, concepção visual e desenho manual.
+- Catálogo público `docs/creative-production.json` e testes de paridade, migração, idempotência, isolamento e XP.
+- Suplemento de lançamento 1.0, versão do produto atualizada, documentação histórica preservada.
+ 
+### Direção do produto
+- O jogo coordena atividades reais, agenda e progresso; flashcards, estudo aprofundado e ferramentas produtivas especializadas podem ficar em aplicações externas. Nenhum recurso anterior foi removido.
+- Promoção 1.0 aprovada pelo mantenedor; a implantação Apps Script e a homologação real são separadas da release do repositório. O link do PWA só muda após a nova implantação.
+
 ## [0.9.5] — 2026-12-28 (pré-v1)
 
 ### Adicionado e aprimorado desde a documentação v0.6

@@ -1,0 +1,843 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    [
+      "producao-software",
+      "Produção de Software",
+      "Tecnologia",
+      "INT",
+      "",
+      "Definição, coordenação e entrega de aplicações; não equivale a programação.",
+      true
+    ],
+    [
+      "arquitetura-software",
+      "Arquitetura de Software",
+      "Tecnologia",
+      "INT",
+      "producao-software",
+      "Decisões sobre componentes, dados, integrações e trade-offs.",
+      true
+    ],
+    [
+      "design-interfaces",
+      "Design de Interfaces",
+      "Tecnologia",
+      "INT",
+      "producao-software",
+      "Fluxos, composição visual e usabilidade de interfaces.",
+      true
+    ],
+    [
+      "qualidade-software",
+      "Qualidade de Software",
+      "Tecnologia",
+      "INT",
+      "producao-software",
+      "Testes, critérios de aceite e investigação de defeitos.",
+      true
+    ],
+    [
+      "documentacao-software",
+      "Documentação de Software",
+      "Tecnologia",
+      "INT",
+      "producao-software",
+      "Registro de decisões, instruções e mudanças.",
+      true
+    ],
+    [
+      "producao-ia",
+      "Produção Assistida por IA",
+      "Tecnologia",
+      "INT",
+      "producao-software",
+      "Especificação, supervisão crítica e integração de resultados gerados por IA.",
+      true
+    ],
+    [
+      "producao-jogos",
+      "Produção de Jogos",
+      "Jogos",
+      "INT",
+      "",
+      "Criação, planejamento e integração de jogos.",
+      true
+    ],
+    [
+      "game-design",
+      "Game Design",
+      "Jogos",
+      "INT",
+      "producao-jogos",
+      "Regras, sistemas, balanceamento e experiência do jogador.",
+      true
+    ],
+    [
+      "level-design",
+      "Level Design",
+      "Jogos",
+      "INT",
+      "producao-jogos",
+      "Mapas, fluxo espacial e desafios.",
+      true
+    ],
+    [
+      "design-personagens",
+      "Design de Personagens",
+      "Jogos",
+      "CAR",
+      "producao-jogos",
+      "Concepção visual, função e personalidade de personagens.",
+      true
+    ],
+    [
+      "narrativa-jogos",
+      "Narrativa de Jogos",
+      "Jogos",
+      "CAR",
+      "producao-jogos",
+      "Histórias, personagens, diálogos e escolhas.",
+      true
+    ],
+    [
+      "playtest",
+      "Playtest",
+      "Jogos",
+      "INT",
+      "producao-jogos",
+      "Teste jogável e avaliação fundamentada da experiência.",
+      true
+    ],
+    [
+      "ilustracao",
+      "Ilustração",
+      "Arte",
+      "DES",
+      "desenho",
+      "Composição e execução manual de imagens.",
+      true
+    ],
+    [
+      "conceito-visual",
+      "Concepção Visual",
+      "Arte",
+      "CAR",
+      "",
+      "Pesquisa de linguagem visual e direção criativa; pode incluir IA.",
+      true
+    ]
+  ],
+  "missions": [
+    {
+      "id": "creative-feature",
+      "school": "Produção de software",
+      "titulo": "Software — Produzir uma funcionalidade",
+      "descricao": "Conduza uma melhoria real em qualquer aplicação, com ou sem IA. Não é necessário escrever código.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Definir e produzir",
+          "instruction": "Delimite a funcionalidade e o resultado esperado. Conduza a implementação ou integração na ferramenta que preferir.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "producao-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Verificar a entrega",
+          "instruction": "Experimente a funcionalidade no contexto real e registre o resultado ou próximo ajuste.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "qualidade-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-architecture",
+      "school": "Produção de software",
+      "titulo": "Software — Projetar arquitetura",
+      "descricao": "Decida como partes de um sistema devem trabalhar juntas.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Desenhar a solução",
+          "instruction": "Identifique componentes, fluxo de dados, dependências e alternativas. Registre as decisões e seus motivos.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "arquitetura-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-interface",
+      "school": "Produção de software",
+      "titulo": "Software — Redesenhar interface",
+      "descricao": "Melhore uma tela, fluxo ou dashboard real.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Produzir e avaliar a interface",
+          "instruction": "Crie ou revise a interface; verifique se a mudança facilita o objetivo do usuário, sem exigir ferramenta específica.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "design-interfaces",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-quality",
+      "school": "Produção de software",
+      "titulo": "Software — Testar e homologar",
+      "descricao": "Valide uma entrega ou investigue um defeito.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Executar testes",
+          "instruction": "Teste cenários relevantes, incluindo falhas quando aplicável. Registre evidências e pendências.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "qualidade-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-release",
+      "school": "Produção de software",
+      "titulo": "Software — Publicar uma versão",
+      "descricao": "Entregue uma versão real, identificada e verificável.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Consolidar alterações",
+          "instruction": "Identifique o escopo e a versão a entregar.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "producao-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Validar",
+          "instruction": "Execute os testes relevantes e avalie bloqueadores.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "qualidade-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Publicar",
+          "instruction": "Realize a implantação ou entrega e confirme o acesso ao resultado.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "producao-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        },
+        {
+          "title": "Atualizar documentação",
+          "instruction": "Registre mudanças, instruções e limitações.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "documentacao-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-docs",
+      "school": "Produção de software",
+      "titulo": "Software — Documentar projeto",
+      "descricao": "Registre conhecimento útil para manter ou usar um sistema.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Produzir documentação",
+          "instruction": "Atualize um guia, diagrama, contrato, README ou registro de decisão que represente o sistema real.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "documentacao-software",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-ai",
+      "school": "Produção de software",
+      "titulo": "Software — Produzir com assistência de IA",
+      "descricao": "Oriente a IA e avalie entregas reais. Esta missão não credita XP de Programação.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Produzir e validar uma entrega com IA",
+          "instruction": "Especifique uma necessidade, acompanhe a geração, revise criticamente e integre ou rejeite o resultado com fundamento.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "producao-ia",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-code",
+      "school": "Produção de software",
+      "titulo": "Software — Praticar programação",
+      "descricao": "Prática direta de escrever, alterar ou depurar código; distinta da coordenação de uma IA.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Programar diretamente",
+          "instruction": "Implemente ou depure pessoalmente uma parte do código e rode um teste que comprove o comportamento.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "programacao",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-mechanic",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Desenvolver uma mecânica",
+      "descricao": "Crie ou ajuste uma regra jogável em um jogo.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Prototipar e experimentar",
+          "instruction": "Defina uma regra, produza um protótipo jogável e verifique seu efeito na experiência.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "game-design",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-map",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Construir um mapa",
+      "descricao": "Produza uma área jogável, cenário ou fase.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Construir e percorrer",
+          "instruction": "Crie o espaço, organize obstáculos e pontos de interesse, percorra o mapa e ajuste o fluxo.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "level-design",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-character",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Criar personagem",
+      "descricao": "Crie um personagem original para um projeto de jogo.",
+      "atributo": "CAR",
+      "tasks": [
+        {
+          "title": "Definir e produzir o personagem",
+          "instruction": "Estabeleça sua função, personalidade e linguagem visual; produza uma representação utilizável.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CAR",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "design-personagens",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-story",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Escrever narrativa",
+      "descricao": "Produza parte de uma história, diálogo ou missão narrativa.",
+      "atributo": "CAR",
+      "tasks": [
+        {
+          "title": "Escrever e revisar",
+          "instruction": "Desenvolva uma cena ou conteúdo narrativo e confira coerência com o universo e a experiência do jogo.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CAR",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "narrativa-jogos",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-playtest",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Realizar playtest",
+      "descricao": "Teste uma versão jogável e obtenha aprendizados de design.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Jogar, observar e registrar",
+          "instruction": "Jogue uma sequência relevante ou acompanhe alguém jogando; anote problemas e melhorias priorizadas.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "playtest",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-build",
+      "school": "Desenvolvimento de jogos",
+      "titulo": "Jogos — Integrar uma versão jogável",
+      "descricao": "Coordene ativos, regras e conteúdo para entregar uma build.",
+      "atributo": "INT",
+      "tasks": [
+        {
+          "title": "Integrar e verificar uma build",
+          "instruction": "Combine as partes necessárias e execute o jogo; identifique o que funciona e o que falta.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "INT",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "producao-jogos",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-sketch",
+      "school": "Desenho e ilustração",
+      "titulo": "Desenho — Produzir esboços",
+      "descricao": "Pratique manualmente desenho, formas e composição.",
+      "atributo": "DES",
+      "tasks": [
+        {
+          "title": "Esboçar à mão ou com ferramentas digitais de desenho",
+          "instruction": "Produza um ou mais esboços próprios. Explore formas, proporções ou gestos sem obrigação de acabamento.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "desenho",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-illustration",
+      "school": "Desenho e ilustração",
+      "titulo": "Desenho — Criar uma ilustração",
+      "descricao": "Produza uma imagem desenhada por você.",
+      "atributo": "DES",
+      "tasks": [
+        {
+          "title": "Construir a ilustração",
+          "instruction": "Desenhe e desenvolva composição, forma, luz ou cor de uma ilustração própria.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "ilustracao",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-concept",
+      "school": "Desenho e ilustração",
+      "titulo": "Arte — Desenvolver conceito visual",
+      "descricao": "Defina uma direção visual, com ou sem ferramentas de IA.",
+      "atributo": "CAR",
+      "tasks": [
+        {
+          "title": "Explorar e selecionar uma proposta",
+          "instruction": "Crie alternativas visuais e escolha uma direção fundamentada para um personagem, cenário, interface ou obra.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "CAR",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "conceito-visual",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-finish",
+      "school": "Desenho e ilustração",
+      "titulo": "Desenho — Finalizar uma obra",
+      "descricao": "Conclua uma obra que você desenhou, sem exigir publicação.",
+      "atributo": "DES",
+      "tasks": [
+        {
+          "title": "Refinar e finalizar",
+          "instruction": "Revise a composição, faça os ajustes finais manualmente e guarde ou exporte a obra.",
+          "domain": "",
+          "materials": [],
+          "effects": [
+            {
+              "type": "attribute",
+              "id": "DES",
+              "difficulty": "M"
+            },
+            {
+              "type": "skill",
+              "id": "ilustracao",
+              "difficulty": "M"
+            }
+          ],
+          "measurements": [],
+          "sets": 0,
+          "reps": 0,
+          "shareTitle": false
+        }
+      ],
+      "measurements": []
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "creative-software-campaign",
+      "titulo": "A Oficina do Arquiteto",
+      "descricao": "Ciclo opcional: arquitetura, produção, homologação e publicação de software. Importe apenas quando tiver um projeto; as missões também funcionam separadamente.",
+      "atributo": "INT",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "missions": [
+        "creative-architecture",
+        "creative-feature",
+        "creative-release"
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-game-campaign",
+      "titulo": "A Forja dos Mundos",
+      "descricao": "Construa uma pequena versão jogável: mecânica, mapa, integração e playtest. Adapte a ordem ao seu projeto.",
+      "atributo": "INT",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "missions": [
+        "creative-mechanic",
+        "creative-map",
+        "creative-build",
+        "creative-playtest"
+      ],
+      "measurements": []
+    },
+    {
+      "id": "creative-art-campaign",
+      "titulo": "O Ateliê do Artífice",
+      "descricao": "Da direção visual à obra desenhada: conceito, esboços, ilustração e acabamento.",
+      "atributo": "DES",
+      "tipo": "closed",
+      "intervalo_dias": 0,
+      "missions": [
+        "creative-concept",
+        "creative-sketch",
+        "creative-illustration",
+        "creative-finish"
+      ],
+      "measurements": []
+    }
+  ]
+}
