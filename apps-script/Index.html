@@ -444,6 +444,18 @@ header .brand-row h1.au-brand{display:flex;align-items:center;gap:7px;font:750 1
 .forge-art{min-width:0;max-width:100%}
 .forge-credit{overflow-wrap:anywhere}
 @media(max-width:720px){.forge-workbench,.forge-parts{grid-template-columns:minmax(0,1fr)}.forge-stage{grid-template-columns:minmax(90px,110px) minmax(0,1fr);position:sticky;top:0;z-index:4}.forge-variants{grid-template-columns:repeat(3,minmax(0,1fr))}.forge-gallery{width:100%}}
+/* Color categories: dedicate more space to the part menu, not a mostly empty color panel. */
+.forge-swatches{grid-template-columns:repeat(auto-fill,28px);justify-content:start;gap:6px}
+.forge-swatches button{width:28px;min-width:28px;height:28px;min-height:28px}
+.forge-part-heading{flex-wrap:wrap}
+@media(min-width:721px){
+ .forge-parts{grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:start}
+ .forge-category-list{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(28px,auto);align-content:start;max-height:445px;overflow-x:hidden;overflow-y:auto}
+ .forge-category-list button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:6px}
+ .forge-parts-colors{grid-template-columns:minmax(0,1fr) minmax(0,min(310px,46%))}
+ .forge-parts-colors .forge-category-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible}
+ .forge-parts-colors .forge-part-panel{align-self:start}
+}
 </style>
 <?!= HtmlService.createHtmlOutputFromFile('AvatarForgeArt1').getContent(); ?>
 <?!= HtmlService.createHtmlOutputFromFile('AvatarForgeArt2').getContent(); ?>
@@ -653,7 +665,7 @@ function forgeControlPanel(a){
  if(spec.values){const options=spec.optional?['none',...spec.values]:spec.values,n=options.length,per=12,pages=Math.ceil(n/per);forgePage=Math.max(0,Math.min(forgePage,pages-1));body+='<div class="forge-variants">'+options.slice(forgePage*per,(forgePage+1)*per).map((v,i)=>{let sample={...look,parts:{...look.parts,[key]:v}};return '<button type="button" data-action="forgePart" data-id="'+esc(key+':'+v)+'" class="forge-variant '+(selected===v?'selected':'')+'" aria-pressed="'+(selected===v)+'"><span class="forge-variant-art">'+forgeArt(id,sample)+'</span><span>'+esc(forgeVariantName(v,forgePage*per+i))+'</span></button>'}).join('')+'</div>';
   if(pages>1)body+='<div class="forge-pages">'+button('Anterior','forgePage','prev',forgePage===0?'disabled':'')+'<small>'+(forgePage+1)+' / '+pages+' · '+n+' opções</small>'+button('Próxima','forgePage','next',forgePage===pages-1?'disabled':'')+'</div>';
  }else{const colors=[...new Set([...spec.colors,...FORGE_PALETTE])].filter(x=>/^[0-9a-fA-F]{6}$/.test(x));body+='<div class="forge-swatches">'+colors.map(v=>'<button type="button" title="#'+v+'" aria-label="Cor #'+v+'" data-action="forgePart" data-id="'+key+':'+v+'" class="'+(selected===v?'selected':'')+'" aria-pressed="'+(selected===v)+'" style="--forge-color:#'+v+'"></button>').join('')+'</div><label class="forge-color-custom">Cor personalizada <input id="forgeColor" type="color" data-forge-color="'+key+'" value="#'+(selected||colors[0]||'ffffff')+'"></label>'}
- return '<div class="forge-parts"><nav class="forge-category-list" aria-label="Partes do personagem">'+keys.map(k=>button(forgeLabel(k),'forgeCategory',k,'class="'+(k===key?'selected':'')+'" aria-pressed="'+(k===key)+'"')).join('')+'</nav><section class="avatar-section forge-part-panel">'+body+'</section></div>';
+ return '<div class="forge-parts'+(spec.values?'':' forge-parts-colors')+'"><nav class="forge-category-list" aria-label="Partes do personagem">'+keys.map(k=>button(forgeLabel(k),'forgeCategory',k,'class="'+(k===key?'selected':'')+'" aria-pressed="'+(k===key)+'"')).join('')+'</nav><section class="avatar-section forge-part-panel">'+body+'</section></div>';
 }
 function forgeContent(){return '<div class="forge-intro"><h3>Estúdio de personagens</h3><small>Escolha um estilo. Cada aparência fica guardada separadamente.</small></div>'+forgeGallery(forgeDraft)+'<div class="avatar-customizer forge-workbench">'+forgeStage(forgeDraft)+'<div id="forgeControls">'+forgeControlPanel(forgeDraft)+'</div></div>'}
 function forgeRefresh(full=true){
