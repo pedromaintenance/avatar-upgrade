@@ -34,7 +34,7 @@ email='p@example.test';const metric=by_('Caracteristicas','walking-distance');wr
 console.log('PASS: caminhada, distância decimal privada, seed legado, XP fixo, idempotência, arquivamento e isolamento.');
 `)(assert);
 const html=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
-const src=html.split('<script>')[1].split('</script>')[0].replace(/setupAppearance\(\);\s*load\(\);/,'');
+const src=html.split('<script>')[1].split('</script>')[0].replace(/setupAppearance\(\);\s*setupDayRail\(\);\s*load\(\);/,'');
 const uiMock=`const localStorage={data:{},getItem(k){return this.data[k]},setItem(k,v){this.data[k]=v}};const document={addEventListener(){}};`;
 new Function('assert',uiMock+src+`
 const T=(title,domain,skill,measurements=[])=>({id:title,title,domain,measurements,effects:[{type:'attribute',id:'CON',difficulty:'M'},...(skill?[{type:'skill',id:skill,difficulty:'M'}]:[])]});

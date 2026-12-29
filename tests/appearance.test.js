@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let source=fs.readFileSync(require('node:path').join(__dirname,'../apps-script/Index.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];new Function(source);
-source=source.replace(/\nsetupAppearance\(\);\nload\(\);\s*$/,'');
+source=source.replace(/\nsetupAppearance\(\);\s*setupDayRail\(\);\s*load\(\);\s*$/,'');
 const styles={},data={},storage={};const dialog={open:false};let context=vm.createContext({document:{addEventListener(){},getElementById:()=>dialog,documentElement:{style:{setProperty:(k,v)=>styles[k]=v},dataset:data}},localStorage:{setItem:(k,v)=>storage[k]=v,getItem:k=>storage[k]},console});
 vm.runInContext(source,context);
 let results=vm.runInContext('THEME_PALETTES.flatMap(p=>["dark","light"].map(m=>({id:p.id,mode:m,colors:themeTokens(p.id,m)})))',context);

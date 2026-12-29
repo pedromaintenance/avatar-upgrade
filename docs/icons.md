@@ -20,3 +20,7 @@
 - sword: [winged-sword.svg](https://github.com/game-icons/icons/blob/master/lorc/winged-sword.svg) — Lorc.
 - medal: [medal.svg](https://github.com/game-icons/icons/blob/master/lorc/medal.svg) — Lorc.
 - time: [stopwatch.svg](https://github.com/game-icons/icons/blob/master/lorc/stopwatch.svg) — Lorc.
+
+## Identidade visual AvatarUpgrade (v0.9.5)
+
+A marca E2 (capuz vermelho, rosto em forma de seta negra e olhos) é um desenho vetorial original desenvolvido para o projeto; não é um ícone da biblioteca Game-icons.net. A mesma geometria foi incorporada ao cabeçalho de Index.html e ao portal PWA. Recursos: [SVG](app/icon-e2.svg), [PNG 192](app/icon-e2-192.png), [PNG 512](app/icon-e2-512.png) e [PNG 512 maskable](app/icon-e2-maskable-512.png). A variante maskable usa fundo opaco e desenho reduzido para permitir recorte do sistema operacional. As cores do avatar 2D e as paletas da interface permanecem independentes da marca.

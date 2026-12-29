@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const h=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
 let source=h.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(source);
-source=source.replace(/\nsetupAppearance\(\);\nload\(\);\s*$/,'');
+source=source.replace(/\nsetupAppearance\(\);\s*setupDayRail\(\);\s*load\(\);\s*$/,'');
 const context=vm.createContext({document:{addEventListener(){}},console});
 vm.runInContext(source,context);
 const run=x=>vm.runInContext(x,context);

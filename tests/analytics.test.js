@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
-const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nsetupAppearance\(\);\nload\(\);\s*$/,'');
+const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nsetupAppearance\(\);\s*setupDayRail\(\);\s*load\(\);\s*$/,'');
 const context=vm.createContext({document:{addEventListener(){}},console});vm.runInContext(source,context);
 const result=vm.runInContext(`(()=>{
  const days=[{day:'2026-12-24',xp:0,tasks:0,missions:0},{day:'2026-12-25',xp:0,tasks:0,missions:0}],prev=[{day:'2026-12-22',xp:0,tasks:0,missions:0},{day:'2026-12-23',xp:0,tasks:0,missions:0}];

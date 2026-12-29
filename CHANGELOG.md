@@ -1,0 +1,50 @@
+# Changelog — AvatarUpgrade
+
+Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
+
+## [0.9.5] — 2026-12-28 (pré-v1)
+
+### Adicionado e aprimorado desde a documentação v0.6
+- Biblioteca de missões e campanhas com visões, filtros, pesquisa textual, paginação, cards, ordenação e agrupamento; registro de caminhada em km.
+- Mestre de Treino: 96 movimentos, 16 áreas, 7 atalhos, 12 métodos, 16 trilhas e árvore de 44 habilidades opcionais; prévia e criação de campanhas sem início automático.
+- Mestres de Estudo: cinco trilhas, 9 módulos do Principia Discordia e 20 níveis do Manual do Psiconauta; diagnóstico, pré-requisitos, prévia e pacotes versionados.
+- Medição de pressão registra tipo de aferição, dispositivo e braço; atalhos pelas três últimas medições e busca de características.
+- Canal de e-mail de Companhia separado de lembretes de missão; envio após interações e respostas, controlado pelo destinatário.
+- Agenda lateral em 12 blocos de duas horas no desktop, agregação dos blocos passados e agendamento direto.
+- Ficha desktop reorganizada em dashboard com seis atributos por nível, radar, Top 10/20 habilidades, cardápio de missões/campanhas, indicadores e fila de missões.
+- Desempenho: explorador configurável de medições no topo, filtros por período, tipo/dispositivo/braço, horário, agregação, série e diversas visualizações.
+- Layout compacto para as 11 abas restantes: filtros laterais, painéis paralelos, históricos e busca, questionários e prévias reorganizados, indicadores.
+- Identidade visual E2: SVG, PNG, maskable, favicon, cache do portal, título do cabeçalho em tipografia sem serifa.
+- Interface mobile dedicada: Hoje/Evolução/Cardápio, agenda recolhível, seletores de painéis, filtros recolhíveis, calendário selecionável por data, categorias expansíveis, navegação inferior e menu Mais.
+- Ver valores dos gráficos cronológicos: **mais recentes primeiro**, sem alterar a ordem dos gráficos nem categorias.
+- Atualização de endereço da implantação e documentação consolidada; correção dos adaptadores de quatro testes antigos e verificação dos 14 arquivos de testes e dois catálogos.
+
+### Commits de referência
+- [Redesign desktop](https://github.com/pedromaintenance/avatar-upgrade/commit/8dcf6581c58f721b4282ec83ab4a6c70412860c5)
+- [Ícone E2](https://github.com/pedromaintenance/avatar-upgrade/commit/b226d50ff396fe8579b397ea0a8736b35222ab7c)
+- [Cabeçalho](https://github.com/pedromaintenance/avatar-upgrade/commit/06776428e8da61fff942f872aad8ce4d8caf7d15)
+- [Mobile](https://github.com/pedromaintenance/avatar-upgrade/commit/59c6239ebc0e4415c52e79ec72fdc66d5390b509)
+- [Ordenação dos valores](https://github.com/pedromaintenance/avatar-upgrade/commit/645fe3f88a8fd0b33920ef62b6ecea6872732a05)
+
+### Compatibilidade
+Sem migração destrutiva, alteração de regra de XP ou mudança de versão de banco nesta consolidação. Registros antigos continuam disponíveis; dados ausentes de pressão podem ser filtrados como não informados. O link permanente do PWA permanece o mesmo. Homologação real ainda necessária; ver [QA](docs/qa-v0.9.5.md).
+
+## 0.6 — Planejamento e lembretes
+Agenda diária/semanal/mensal, compromisso associado a execução, Google Agenda opcional, avisos nativos e e-mail individual, gatilho e estado de sincronização.
+
+## 0.5 — Portal PWA e análise
+Portal GitHub Pages com config central, manifesto/cache restritos, navegação responsiva, gráficos Chart.js, períodos e comparação, valores em tabelas.
+
+## 0.4 — Biblioteca, materiais e crônica
+Missões com aulas/material, YouTube/imagem sob demanda, biblioteca inicial, pausas e mentores, atividade e resumos cooperativos.
+
+## 0.3 — Avatar e aparência
+Avatar vetorial low-poly, editor, compatibilidade com emblemas antigos; paletas e modos configuráveis.
+
+## 0.2 — Companhia e Desempenho
+Ícones de biblioteca, interações, desafios, indicadores e histórico privado.
+
+## 0.1 — Motor inicial
+Personagens, atributos, habilidades, características, missões e campanhas, instâncias/snapshots, XP, eventos, medições, metas e importação JSON.
+
+Histórico detalhado: [README anterior fixado no commit do código](https://github.com/pedromaintenance/avatar-upgrade/blob/645fe3f88a8fd0b33920ef62b6ecea6872732a05/README.md).
