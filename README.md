@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.2
+# AvatarUpgrade · v1.1.3
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -9,6 +9,8 @@ A versão 1.0.0 consolida a base da 0.9.5 e acrescenta a biblioteca de produçã
 A v1.1 acrescenta o **Avatar Forge**, estúdio de sete famílias artísticas com prévias reais, editor por peças, cores personalizadas e preservação das aparências por estilo. Veja o [manual de Avatar Forge](docs/avatar-forge.md).
 
 A v1.1.2 permite cancelar execuções de missões e campanhas, reagendar sem duplicar e consultar cancelamentos no histórico. O cancelamento preserva XP de tarefas já concluídas, não concede bônus de conclusão e encerra agendamentos e lembretes vinculados. O modelo da biblioteca permanece disponível. Em campanhas, a confirmação encerra o grupo em andamento, inclusive suas recorrências futuras.
+
+A v1.1.3 rebalanceia os níveis geral, de atributos e de habilidades com uma curva exponencial: o primeiro nível custa 100 XP (base configurável) e cada avanço custa 35% a mais, arredondado para cima. Todo XP histórico permanece intacto e os níveis são recalculados automaticamente, sem migração de dados. O estado retorna `levels` com nível, custo, limiar, XP restante e progresso; `xp` permanece inalterado.
 
 ## Acessos
 

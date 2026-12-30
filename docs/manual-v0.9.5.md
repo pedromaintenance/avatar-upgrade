@@ -40,7 +40,7 @@ Cada missão é um modelo; iniciar cria instância com snapshot imutável da def
 
 - Cada tarefa tem ao menos um efeito de atributo e pode ter efeitos de habilidade. Não há XP automático para ancestrais na árvore.
 - A missão concluída concede 100 XP geral uma única vez. Completar uma tarefa repetidamente na mesma instância não duplica XP.
-- Nível inicial 1; a cada 100 XP (padrão), +1 nível. XP de atributos/habilidades é independente de XP geral.
+- Nível inicial 1. Desde a v1.1.3, o custo para avançar do nível N é `ceil(base × 1,35^(N−1))` (base padrão 100 XP). Os limiares acumulados são 0, 100, 235, 418, 665, 998, 1447… XP. O XP de atributos/habilidades é independente do XP geral. O nível é calculado a partir do XP acumulado, sem excluir registros; o progresso considera o intervalo entre os limiares atual e seguinte.
 - Campanhas não concedem XP geral extra. Medições avulsas e criação de conteúdo não concedem XP.
 - Pausar sessão registra a tentativa, preserva o progresso e não exige compensação. Metas de saúde, cargas, repetições e valores individuais não são critérios de prêmio.
 

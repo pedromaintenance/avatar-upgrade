@@ -2,6 +2,12 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.3] — 2026-12-30
+
+- Curva de progressão exponencial: +35% no custo por avanço de nível, arredondado para cima. Aplicada ao nível geral, atributos e habilidades, com XP e recompensas existentes preservados.
+- Barras, XP restante, rankings e radares recalculados em desktop e mobile; estado do servidor inclui níveis derivados para integrações.
+- Sem alteração de schema ou reinicialização de banco. Testes de limiares, progresso e paridade cliente/servidor.
+
 ## [1.1.2] — 2026-12-29
 
 - Cancelamento de execuções individuais e de campanhas em andamento, com confirmação e histórico separado de conclusões.
