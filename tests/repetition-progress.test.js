@@ -1,0 +1,48 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../apps-script/Index.html'),'utf8');
+const server=fs.readFileSync(path.join(__dirname,'../apps-script/Code.gs'),'utf8');
+const shared=html.slice(html.indexOf('function repetitionMode('),html.indexOf('function repetitionPanel('));
+const {repetitionMode,repetitionStats}=new Function(shared+`
+const dayKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d));
+return {repetitionMode,repetitionStats};`)();
+const modeServer=new Function(server.slice(server.indexOf('function repetitionMode('),server.indexOf('function cleanTasks_('))+';return repetitionMode;')();
+const t={id:'t',title:'Flexão na parede',domain:'physical',sets:2,reps:12},tasks=[t];
+const state={instances:[],cancelledInstances:[],events:[]};
+function entry(day,values,effort,mission='m',task=t,load=null,cancelled=false){
+ const id='r'+state.events.length,tt={...task,id:'task'+id};
+ (cancelled?state.cancelledInstances:state.instances).push({id,missao_id:mission,snapshot:{tasks:[tt]}});
+ state.events.push({tipo:'task',instancia_id:id,alvo_id:tt.id,data_hora:day+'T12:00:00Z',payload:{repEffort:effort,sets:values.map(reps=>({reps,load}))}});
+ return state.events.at(-1);
+}
+const get=()=>repetitionStats(state,'m',t,tasks);
+assert.deepEqual(get(),[]);
+entry('2026-12-01',[20,18],'challenging');
+assert.equal(get()[0].record,20);assert.equal(get()[0].comfort,null);assert.equal(get()[0].next,null);
+entry('2026-12-02',[10,12],'comfortable');
+entry('2026-12-03',[12,12],'comfortable');
+assert.equal(get()[0].next,null);
+entry('2026-12-03',[12,12],'comfortable');
+assert.equal(get()[0].next,null,'same day does not count twice');
+entry('2026-12-04',[12,12],'comfortable');
+assert.equal(get()[0].comfort,11.75);assert.equal(get()[0].record,20);assert.equal(get()[0].next,12);
+entry('2026-12-05',[8,8],'challenging');
+assert.equal(get()[0].next,null,'no pressure to increase after harder session');
+entry('2026-12-06',[100,100],'comfortable','other-mission');
+entry('2026-12-06',[90,90],'comfortable','m',{...t,title:'Flexão de joelhos'});
+assert.equal(get()[0].record,20,'variants and missions isolated');
+entry('2026-12-07',[5,6],'comfortable','m',t,10);
+assert.equal(get().length,2);assert.equal(get()[0].load,'10');assert.equal(get()[0].record,6);
+entry('2026-12-08',[21,10],'','m',t,null,true);
+assert.equal(get().find(x=>x.load==='').record,21,'completed task in cancelled mission remains real');
+const free={id:'f',title:'Agachamento assistido',domain:'physical'},metric={id:'q',title:'Abdominal',domain:'physical',measurements:['reps-realizadas']};
+for(const task of [t,free,metric,{title:'Alongamento',domain:'physical'},{title:'Flexão de braço',domain:'study'},{title:'Exercício novo',trackReps:true},{...free,trackReps:false}])assert.equal(repetitionMode(task),modeServer(task));
+const ef=entry('2026-12-01',[],'comfortable','free',free);ef.payload.actualReps=15;ef.payload.actualLoad=2;
+assert.equal(repetitionStats(state,'free',free,[free])[0].record,15);
+const em=entry('2026-12-02',[],'','metric',metric);em.payload.measures=[{scope:'task',id:'reps-realizadas',value:14}];
+assert.equal(repetitionStats(state,'metric',metric,[metric])[0].record,14);
+assert.equal(repetitionStats(state,'metric',metric,[metric])[0].comfort,null);
+assert.match(html,/function repetitionFields/);
+assert.match(html,/repEffort:field\('repEffort',document\.querySelector/);
+assert.match(html,/actualLoad:field\('actualLoad',document\.querySelector/);
+assert.match(html,/repetitionPanel\(r\.missao_id,t,snap\.tasks\)/);
+console.log('PASS: repetition history, real values, comfort, progression, separate days, no aggressive target, variant/mission/load isolation, free reps, cancelled and legacy measurement history, UI wiring.');

@@ -2,6 +2,12 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.5] — 2026-12-30
+
+- Progressão individual de repetições nas fichas da biblioteca e da execução, bem como nos formulários de conclusão individual e em lote. Registros reais de séries, medições de repetições e repetições livres; carga externa opcional e classificação de conforto.
+- Média de conforto das cinco últimas sessões marcadas como confortáveis; recorde no mesmo contexto (missão, subitem/variante, modo e carga); próximo patamar opcional somente após três dias distintos de registros confortáveis recentes. Nenhuma meta altera XP, exige recorde ou preenche automaticamente o realizado.
+- Aproveita eventos anteriores para o recorde, sem inferir conforto retroativamente. Sem alteração de schema nem reinicialização. Testes de cálculo e persistência.
+
 ## [1.1.4] — 2026-12-30
 
 - Conclusão rápida em cartões de missões ativas, agenda, planejamento, biblioteca e lembretes; ação **Concluir todas** na missão expandida, mantendo a conclusão por tarefa.

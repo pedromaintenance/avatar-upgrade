@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.4
+# AvatarUpgrade · v1.1.5
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -11,6 +11,8 @@ A v1.1 acrescenta o **Avatar Forge**, estúdio de sete famílias artísticas com
 A v1.1.2 permite cancelar execuções de missões e campanhas, reagendar sem duplicar e consultar cancelamentos no histórico. O cancelamento preserva XP de tarefas já concluídas, não concede bônus de conclusão e encerra agendamentos e lembretes vinculados. O modelo da biblioteca permanece disponível. Em campanhas, a confirmação encerra o grupo em andamento, inclusive suas recorrências futuras.
 
 A v1.1.3 rebalanceia os níveis geral, de atributos e de habilidades com uma curva exponencial: o primeiro nível custa 100 XP (base configurável) e cada avanço custa 35% a mais, arredondado para cima. Todo XP histórico permanece intacto e os níveis são recalculados automaticamente, sem migração de dados. O estado retorna `levels` com nível, custo, limiar, XP restante e progresso; `xp` permanece inalterado.
+
+A v1.1.5 registra progressão de repetições por personagem, missão, movimento e carga: média de conforto, último recorde e próximo patamar opcional. Informe as repetições reais e classifique a sessão como confortável ou exigente no formulário de conclusão. A média usa até cinco sessões confortáveis recentes; o patamar só é exibido após três dias distintos com registros confortáveis recentes, usando a menor referência recente arredondada para baixo + 1. Séries são comparadas por série e medições/repetições livres por sessão; registros antigos contribuem para o recorde, não para uma estimativa de conforto. Não há meta obrigatória ou aumento automático do esforço, nem mudança de XP. Para movimentos sem séries fixas, habilite **Registrar repetições livres** na edição do subitem se ainda não aparecer.
 
 A v1.1.4 oferece conclusão rápida de missões ativas na ficha, agenda, planejamento (inclusive sem horário), lembretes e biblioteca. **Concluir todas** registra as tarefas ainda pendentes de uma vez. Se houver medições ou séries, um formulário único reúne os dados exigidos. A confirmação de atividades físicas continua obrigatória. Cada tarefa conserva seu evento e XP; a conclusão geral é concedida uma única vez.
 
