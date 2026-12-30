@@ -992,15 +992,39 @@ else if(kind==='campaign'){old=input.id?owned_('Campanhas',input.id,email):null;
 else if(kind==='goal'){let c=requireChar_(email);let m=by_('Caracteristicas',input.caracteristica_id);if(!m||m.tipo!=='number'||!m.ativo)throw new Error('Meta numérica inválida.');old=table_('Metas').find(r=>r.personagem_id===c.id&&r.caracteristica_id===m.id);record={id:old?.id||id_(),personagem_id:c.id,caracteristica_id:m.id,valor_alvo:num_(input.valor_alvo,0,1e9),unidade:m.unidade,atualizado_em:now};write_('Metas',record,old);}else throw new Error('Tipo inválido.');const actor=kind==='character'?record:char_(email);if(actor){const changed=!old||Object.keys(record).some(k=>!['atualizado_em','criado_em'].includes(k)&&String(old[k]??'')!==String(record[k]??''));if(changed)activityLog_(actor,kind,!!old,record.id);}return record.id;});}
 function missionSnapshot_(m){return {title:m.titulo,description:m.descricao,attribute:m.atributo,tasks:json_(m.tarefas_json),measurements:json_(m.medicoes_json),references:m.referencias,shareTitle:json_(m.tarefas_json).every(t=>t.shareTitle===true)};}
 function instance_(id,c,m,camp,order,cycle,due,snap){if(by_('Instancias',id))return;write_('Instancias',{id,personagem_id:c.id,campanha_id:camp?.id||'',missao_id:m,ordem:order,ciclo:cycle,disponivel_em:due,snapshot_json:JSON.stringify(snap),criado_em:now_()});}
-function start(kind,id){let email=auth_();return lock_(()=>{let c=requireChar_(email),group=id_();if(kind==='mission'){let m=owned_('Missoes',id,email);if(!m.ativo)throw new Error('Arquivada');instance_(group,c,m.id,null,0,1,now_(),missionSnapshot_(m));}else if(kind==='campaign'){let camp=owned_('Campanhas',id,email);if(!camp.ativo)throw new Error('Arquivada');let missions=json_(camp.missoes_json).map(x=>owned_('Missoes',x,email));if(missions.some(m=>!m.ativo))throw new Error('Missão arquivada na campanha.');let batch=missions.map(m=>({id:m.id,snapshot:missionSnapshot_(m)}));let cfg={id:camp.id,title:camp.titulo,type:camp.tipo,interval:camp.intervalo_dias,measurements:json_(camp.medicoes_json),group,batch};if(batch.some(m=>JSON.stringify({...m.snapshot,campaign:cfg}).length>45000))throw new Error('Campanha longa demais. Divida em campanhas menores.');batch.forEach((m,i)=>instance_(group+':1:'+i,c,m.id,camp,i,1,now_(),{...m.snapshot,campaign:cfg}));}else throw new Error('Tipo inválido');return group;});}
+function start(kind,id){let email=auth_();return lock_(()=>{let c=requireChar_(email),group=id_();if(kind==='mission'){let m=owned_('Missoes',id,email);if(!m.ativo)throw new Error('Arquivada');let st=stateFor_(c),pending=st.instances.find(r=>r.missao_id===m.id&&!r.campanha_id&&!r.snapshot.campaign&&!st.done.has(r.id));if(pending)return pending.id;instance_(group,c,m.id,null,0,1,now_(),missionSnapshot_(m));}else if(kind==='campaign'){let camp=owned_('Campanhas',id,email);if(!camp.ativo)throw new Error('Arquivada');let missions=json_(camp.missoes_json).map(x=>owned_('Missoes',x,email));if(missions.some(m=>!m.ativo))throw new Error('Missão arquivada na campanha.');let batch=missions.map(m=>({id:m.id,snapshot:missionSnapshot_(m)}));let cfg={id:camp.id,title:camp.titulo,type:camp.tipo,interval:camp.intervalo_dias,measurements:json_(camp.medicoes_json),group,batch};if(batch.some(m=>JSON.stringify({...m.snapshot,campaign:cfg}).length>45000))throw new Error('Campanha longa demais. Divida em campanhas menores.');batch.forEach((m,i)=>instance_(group+':1:'+i,c,m.id,camp,i,1,now_(),{...m.snapshot,campaign:cfg}));}else throw new Error('Tipo inválido');return group;});}
 function eventRows_(c){return table_('Eventos').filter(e=>e.personagem_id===c.id).map(e=>({...e,payload:json_(e.payload_json)}));}
-function stateFor_(c){let events=eventRows_(c);let instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));let done=new Set(events.filter(e=>e.payload.missionDone).map(e=>e.instancia_id));
-for(let r of instances){let a=r.snapshot.campaign;if(!a||a.type!=='open'||r.ordem!==0||!by_('Campanhas',a.id)?.ativo)continue;let last=instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo);if(last.length!==a.batch.length||!last.every(x=>done.has(x.id)))continue;let end=events.filter(e=>last.some(x=>x.id===e.instancia_id)&&e.payload.missionDone).map(e=>e.data_hora).sort().pop();let due=new Date(new Date(end).getTime()+a.interval*86400000).toISOString();a.batch.forEach((m,i)=>instance_(a.group+':'+(r.ciclo+1)+':'+i,c,m.id,a,i,r.ciclo+1,due,{...m.snapshot,campaign:a}));}
-instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));return {events,instances,done};}
+// Durable cancellation without deleting snapshots, task records or XP.
+function cancellationMap_(events){
+ const rows=new Map(),groups=new Set();
+ for(const e of events){if(e.tipo!=='cancel')continue;if(e.payload.campaignGroup)groups.add(e.payload.campaignGroup);
+  for(const id of (e.payload.instanceIds||[e.instancia_id]))rows.set(id,e.data_hora);
+ }
+ return {rows,groups};
+}
+function stateFor_(c){let events=eventRows_(c);const cancelled=cancellationMap_(events);let instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));let done=new Set(events.filter(e=>e.payload.missionDone).map(e=>e.instancia_id));
+for(let r of instances){let a=r.snapshot.campaign;if(!a||a.type!=='open'||r.ordem!==0||cancelled.groups.has(a.group)||!by_('Campanhas',a.id)?.ativo)continue;let last=instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo);if(last.length!==a.batch.length||!last.every(x=>done.has(x.id)))continue;let end=events.filter(e=>last.some(x=>x.id===e.instancia_id)&&e.payload.missionDone).map(e=>e.data_hora).sort().pop();let due=new Date(new Date(end).getTime()+a.interval*86400000).toISOString();a.batch.forEach((m,i)=>instance_(a.group+':'+(r.ciclo+1)+':'+i,c,m.id,a,i,r.ciclo+1,due,{...m.snapshot,campaign:a}));}
+instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));const cancelledInstances=instances.filter(r=>!done.has(r.id)&&cancelled.rows.has(r.id)).map(r=>({...r,cancelled_em:cancelled.rows.get(r.id)}));
+return {events,instances:instances.filter(r=>done.has(r.id)||!cancelled.rows.has(r.id)),done,cancelledInstances,cancelled:cancelled.rows};}
+function cancelMission(instanceId,scope='mission'){
+ const email=auth_();return lock_(()=>{
+  const c=requireChar_(email),st=stateFor_(c),r=st.instances.find(x=>x.id===instanceId)||st.cancelledInstances.find(x=>x.id===instanceId);
+  if(!r)throw Error('Missão indisponível.');
+  if(st.done.has(r.id))throw Error('Missão já concluída; o histórico não pode ser cancelado.');
+  const group=r.snapshot.campaign?.group||'';
+  if(group&&scope!=='campaign')throw Error('Esta missão pertence a uma campanha. Confirme o cancelamento da execução da campanha.');
+  if(!group&&scope!=='mission')throw Error('Escopo de cancelamento inválido.');
+  const targets=group?st.instances.filter(x=>x.snapshot.campaign?.group===group&&!st.done.has(x.id)):[r].filter(x=>!st.cancelled.has(x.id));
+  if(targets.length){write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'cancel',alvo_id:'',data_hora:now_(),payload_json:JSON.stringify({instanceIds:targets.map(x=>x.id),campaignGroup:group})});SpreadsheetApp.flush();}
+  const ids=new Set([...targets.map(x=>x.id),...st.cancelledInstances.filter(x=>group?x.snapshot.campaign?.group===group:x.id===r.id).map(x=>x.id)]);
+  let sync='off';try{sync=cancelledPlans_(c,ids);}catch(e){sync='error';console.warn('AvatarUpgrade: cancelamento registrado; agenda pendente.');}
+  return {status:'cancelled',count:targets.length,sync};
+ });
+}
 function measurementValues_(ids,values,scope){let catalog=table_('Caracteristicas');return ids.map(id=>{let m=catalog.find(x=>x.id===id);if(!m)throw new Error('Medição não localizada.');let v=values?.[id];if(m.tipo==='pressure'){const setting=v?.setting,device=v?.device,arm=v?.arm;if(!['home','professional'].includes(setting))throw new Error('Selecione o tipo de aferição da pressão arterial.');if(!['wrist_electronic','arm_electronic','arm_manual'].includes(device))throw new Error('Selecione o aparelho de aferição da pressão arterial.');if(!['left','right'].includes(arm))throw new Error('Selecione o braço utilizado na aferição.');v={systolic:num_(v?.systolic,1,500),diastolic:num_(v?.diastolic,1,500),setting,device,arm};}else if(m.tipo==='number')v=num_(v,0,1e9);else if(m.tipo==='date'){v=str_(v,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw new Error('Data inválida.');}else v=str_(v,500);return {id,value:v,unit:m.unidade,scope,at:now_()};});}
 function complete(instanceId,taskId,input){let email=auth_();return lock_(()=>{let c=requireChar_(email),s=stateFor_(c),r=s.instances.find(x=>x.id===instanceId);if(!r)throw new Error('Instância inválida.');let a=r.snapshot.campaign;if(new Date(r.disponivel_em)>new Date())throw new Error('Missão agendada.');if(a?.type==='closed'&&s.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.ordem<r.ordem&&!s.done.has(x.id)))throw new Error('Conclua a missão anterior.');let t=r.snapshot.tasks.find(x=>x.id===taskId);if(!t)throw new Error('Tarefa inválida.');if(t.domain==='physical'&&input.confirmPhysical!==true)throw new Error('Confirme que a atividade é adequada à sua condição ou pause a missão.');if(s.events.some(e=>e.instancia_id===r.id&&e.alvo_id===t.id&&e.tipo==='task'))return 'Já registrada';let prior=s.events.filter(e=>e.instancia_id===r.id&&e.tipo==='task');let missionDone=prior.length+1===r.snapshot.tasks.length;let campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));let conf=config_();let xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));let measures=measurementValues_(t.measurements,input.taskMeasurements,'task');if(missionDone)measures.push(...measurementValues_(r.snapshot.measurements,input.missionMeasurements,'mission'));if(campaignDone)measures.push(...measurementValues_(a.measurements,input.campaignMeasurements,'campaign'));let sets=[];if(t.sets){if(!Array.isArray(input.sets)||input.sets.length!==t.sets)throw new Error('Registre todas as séries.');sets=input.sets.map(x=>({reps:Math.floor(num_(x.reps,0,10000)),load:x.load===''?null:num_(x.load,0,100000)}));}write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title,mentor:missionDone?mentorFor_(r.snapshot,true):null})});if(missionDone)planningComplete_(c,r);return 'XP registrado';});}
 function measure(id,value){let e=auth_();return lock_(()=>{let c=requireChar_(e),measures=measurementValues_([id],{[id]:value},'manual');write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:'',tipo:'measurement',alvo_id:id,data_hora:now_(),payload_json:JSON.stringify({measures})});return true;});}
-function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set()};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_(),starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
+function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set(),cancelledInstances:[]};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}};s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,cancelledInstances:s.cancelledInstances||[],events:s.events,done:[...s.done],xp,goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config:config_(),starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
 
 function socialSheet_(){
   const ss=db_(),name='Interacoes',headers=SEED[name][0];
@@ -1018,11 +1042,11 @@ function socialState_(c,email){
   socialSheet_();
   let peers=socialPeers_(email), permitted=new Set([c.id,...peers.map(p=>p.id)]);
   let rows=table_('Interacoes').filter(r=>(r.remetente_id===c.id||r.destinatario_id===c.id)&&permitted.has(r.remetente_id)&&permitted.has(r.destinatario_id));
-  let completed=new Map(table_('Eventos').filter(e=>e.tipo==='task'&&json_(e.payload_json).missionDone).map(e=>[e.personagem_id+'|'+e.instancia_id,e.data_hora]));
+  let events=table_('Eventos'),completed=new Map(events.filter(e=>e.tipo==='task'&&json_(e.payload_json).missionDone).map(e=>[e.personagem_id+'|'+e.instancia_id,e.data_hora])),cancelled=new Set(events.filter(e=>e.tipo==='cancel').flatMap(e=>(json_(e.payload_json).instanceIds||[e.instancia_id]).map(id=>e.personagem_id+'|'+id)));
   let timeline=rows.map(r=>{
     let snap=r.snapshot_json?JSON.parse(r.snapshot_json):null;
     let completedAt=r.tipo==='challenge'&&r.status==='accepted'?completed.get(r.destinatario_id+'|'+r.instancia_id)||'':'';
-    return {id:r.id,sender:r.remetente_id,recipient:r.destinatario_id,type:r.tipo,message:r.mensagem,status:completedAt?'completed':r.status,created:r.criado_em,responded:r.respondido_em,completed:completedAt,instanceId:r.destinatario_id===c.id?r.instancia_id:'',mission:snap?{title:snap.title,attribute:snap.attribute,tasks:snap.tasks?.map(t=>({title:t.title}))||[]}:null};
+    return {id:r.id,sender:r.remetente_id,recipient:r.destinatario_id,type:r.tipo,message:r.mensagem,status:completedAt?'completed':r.tipo==='challenge'&&r.status==='accepted'&&cancelled.has(r.destinatario_id+'|'+r.instancia_id)?'cancelled':r.status,created:r.criado_em,responded:r.respondido_em,completed:completedAt,instanceId:r.destinatario_id===c.id?r.instancia_id:'',mission:snap?{title:snap.title,attribute:snap.attribute,tasks:snap.tasks?.map(t=>({title:t.title}))||[]}:null};
   }).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
   return {peers:peers.map(publicCharacter_),timeline,activity:sharedActivity_(permitted),emailEnabled:socialEmailEnabled_(c)};
 }
@@ -2055,7 +2079,7 @@ function mentorFor_(snapshot,full){
 }
 function pauseMission(instanceId){
  const email=auth_();return lock_(()=>{let c=requireChar_(email),r=by_('Instancias',instanceId);if(!r||r.personagem_id!==c.id||new Date(r.disponivel_em)>new Date())throw new Error('Missão indisponível.');
- let snap=JSON.parse(r.snapshot_json),ev=eventRows_(c).filter(e=>e.instancia_id===r.id),count=ev.filter(e=>e.tipo==='task').length;if(count>=snap.tasks.length)return 'Já concluída';
+ let allEvents=eventRows_(c);if(cancellationMap_(allEvents).rows.has(r.id))throw Error('Missão cancelada.');let snap=JSON.parse(r.snapshot_json),ev=allEvents.filter(e=>e.instancia_id===r.id),count=ev.filter(e=>e.tipo==='task').length;if(count>=snap.tasks.length)return 'Já concluída';
  if(snap.campaign?.type==='closed'&&snap.campaign&&r.ordem>0){let all=table_('Instancias').filter(x=>x.personagem_id===c.id&&x.ciclo===r.ciclo&&x.ordem<r.ordem&&JSON.parse(x.snapshot_json).campaign?.group===snap.campaign.group);let done=new Set(eventRows_(c).filter(e=>e.payload.missionDone).map(e=>e.instancia_id));if(all.some(x=>!done.has(x.id)))throw new Error('Missão ainda bloqueada.');}
  if(ev.some(e=>e.tipo==='attempt'&&e.payload.count===count))return 'Pausa já registrada';
  write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'attempt',alvo_id:'',data_hora:now_(),payload_json:JSON.stringify({count,total:snap.tasks.length,mentor:mentorFor_(snap,false)})});return 'Pausa registrada; retome quando quiser.';
@@ -2091,7 +2115,16 @@ function planRows_(c){planningSheet_();return table_('Agendamentos').filter(r=>r
 function planMinute_(v){if(v===''||v===null||v===undefined)return '';let n=Number(v);if(!Number.isInteger(n)||n<0||n>40320)throw Error('Antecedência: 0 a 40320 minutos (28 dias).');return n;}
 function planDate_(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\.000Z$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw Error('Data/hora inválida.');return v;}
 function planPrefs_(){let p=PropertiesService.getUserProperties();return {emailEnabled:p.getProperty('plan_email_enabled')==='1'};}
-function planningState_(c,st){return {rows:planRows_(c).map(p=>{let r=st.instances.find(x=>x.id===p.instancia_id);return {...p,title:r?.snapshot.title||'Missão indisponível',attribute:r?.snapshot.attribute||'',complete:st.done.has(p.instancia_id)};}),...planPrefs_()};}
+function planningState_(c,st){return {rows:planRows_(c).map(p=>{let r=st.instances.find(x=>x.id===p.instancia_id)||st.cancelledInstances?.find(x=>x.id===p.instancia_id),cancelled=st.cancelled?.has(p.instancia_id)&&!st.done.has(p.instancia_id);return {...p,...(cancelled?{status:'cancelled',agenda:false,sync:p.status!=='cancelled'?'error':p.sync}:{}),title:r?.snapshot.title||'Missão indisponível',attribute:r?.snapshot.attribute||'',complete:st.done.has(p.instancia_id)};}),...planPrefs_()};}
+function cancelledPlans_(c,ids){
+ let sync='off';
+ for(const p of planRows_(c).filter(x=>ids.has(x.instancia_id))){
+  if(p.status!=='cancelled'||p.agenda){planUpdate_(p,{status:'cancelled',agenda:false,sync:p.event_id?'pending':'off'});}
+  if(p.event_id)syncPlan_(p,null,false);
+  if(p.sync==='error'||p.sync==='pending')sync='error';
+ }
+ return sync;
+}
 function planCalendar_(){
  const p=PropertiesService.getUserProperties();let id=p.getProperty('plan_calendar_id');
  if(!id){let cal=Calendar.Calendars.insert({summary:'AvatarUpgrade',timeZone:PLAN_TZ,description:'Compromissos pessoais do AvatarUpgrade'});id=cal.id;p.setProperty('plan_calendar_id',id);}
@@ -2136,10 +2169,11 @@ function savePlanning(input){
   if(agenda&&popup!==''&&popup<0)throw Error('Lembrete inválido.');
   let instanceId=old?.instancia_id||String(input.instanceId||'');
   let inst=st.instances.find(r=>r.id===instanceId);
+  if(st.cancelled.has(instanceId))throw Error('Missão cancelada. Inicie uma nova execução.');
   if(old&&!inst)throw Error('Missão indisponível.');
   if(!old&&!inst&&input.missionId){
    const m=owned_('Missoes',String(input.missionId),email);if(!m.ativo)throw Error('Missão arquivada.');
-   instanceId='plan:'+id;const existing=by_('Instancias',instanceId);if(existing&&existing.personagem_id!==c.id)throw Error('Missão indisponível.');
+   instanceId='plan:'+id;if(st.cancelled.has(instanceId))throw Error('Missão cancelada. Crie outro compromisso.');const existing=by_('Instancias',instanceId);if(existing&&existing.personagem_id!==c.id)throw Error('Missão indisponível.');
    instance_(instanceId,c,m.id,null,0,1,now_(),missionSnapshot_(m));inst={id:instanceId,snapshot:missionSnapshot_(m)};
   }
   if(!inst||st.done.has(instanceId))throw Error('Selecione uma missão pendente.');
@@ -2161,7 +2195,7 @@ function cancelPlanning(id){
  });
 }
 function retryPlanning(){
- const email=auth_();return lock_(()=>{let c=requireChar_(email),st=stateFor_(c),rows=planRows_(c);for(let p of rows){let done=st.done.has(p.instancia_id);if(['pending','error'].includes(p.sync)||(p.agenda&&done&&p.sync!=='complete'))syncPlan_(p,st.instances.find(x=>x.id===p.instancia_id),done);}return true;});
+ const email=auth_();return lock_(()=>{let c=requireChar_(email),st=stateFor_(c);cancelledPlans_(c,new Set(st.cancelledInstances.map(x=>x.id)));let rows=planRows_(c);for(let p of rows){let done=st.done.has(p.instancia_id);if(['pending','error'].includes(p.sync)||(p.agenda&&done&&p.sync!=='complete'))syncPlan_(p,st.instances.find(x=>x.id===p.instancia_id),done);}return true;});
 }
 function planningComplete_(c,inst){
  // XP already committed; external failures must not roll it back.
@@ -2199,8 +2233,8 @@ function planningTick_(){
  return lock_(()=>{let c=char_(email);if(!c)return;let rows=planRows_(c),now=Date.now();
  const relevant=rows.filter(p=>['pending','error'].includes(p.sync)||(p.status==='active'&&p.email_min!==''&&p.mail_key!==planMailKey_(p)&&now>=Date.parse(p.inicio)-Number(p.email_min)*60000&&now<Date.parse(p.fim)&&now-(Date.parse(p.inicio)-Number(p.email_min)*60000)<=15*60000));
  if(!relevant.length)return;
- const events=eventRows_(c),st={events,done:new Set(events.filter(e=>e.payload.missionDone).map(e=>e.instancia_id)),instances:table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}))};
- let quota=MailApp.getRemainingDailyQuota();rows=relevant;
+ const st=stateFor_(c);cancelledPlans_(c,new Set(st.cancelledInstances.map(x=>x.id)));
+ let quota=MailApp.getRemainingDailyQuota();const relevantIds=new Set(relevant.map(p=>p.id));rows=planRows_(c).filter(p=>relevantIds.has(p.id));
  for(let p of rows){let inst=st.instances.find(x=>x.id===p.instancia_id),done=st.done.has(p.instancia_id);
   if(['pending','error'].includes(p.sync)||(p.agenda&&done&&p.sync!=='complete'))syncPlan_(p,inst,done);
   if(quota<=0||!planEligible_(p,inst,st,now))continue;

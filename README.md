@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.0
+# AvatarUpgrade · v1.1.2
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -7,6 +7,8 @@ O AvatarUpgrade transforma atividades reais de aprendizagem, cuidado, trabalho c
 A versão 1.0.0 consolida a base da 0.9.5 e acrescenta a biblioteca de produção criativa: 18 missões, 3 campanhas opcionais e 14 habilidades disponíveis por importação. O foco permanece planejar, executar atividades reais dentro ou fora do app e registrar o progresso, sem transformar o jogo em plataforma de cursos. A promoção foi aprovada pelo mantenedor; a publicação do Apps Script e a homologação real permanecem etapas operacionais.
 
 A v1.1 acrescenta o **Avatar Forge**, estúdio de sete famílias artísticas com prévias reais, editor por peças, cores personalizadas e preservação das aparências por estilo. Veja o [manual de Avatar Forge](docs/avatar-forge.md).
+
+A v1.1.2 permite cancelar execuções de missões e campanhas, reagendar sem duplicar e consultar cancelamentos no histórico. O cancelamento preserva XP de tarefas já concluídas, não concede bônus de conclusão e encerra agendamentos e lembretes vinculados. O modelo da biblioteca permanece disponível. Em campanhas, a confirmação encerra o grupo em andamento, inclusive suas recorrências futuras.
 
 ## Acessos
 

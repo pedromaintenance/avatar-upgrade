@@ -2,6 +2,17 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.2] — 2026-12-29
+
+- Cancelamento de execuções individuais e de campanhas em andamento, com confirmação e histórico separado de conclusões.
+- Reagendamento da mesma execução pela ficha, biblioteca e planejamento; iniciar uma missão avulsa já aberta retorna a execução existente.
+- Preserve tarefas concluídas e XP já ganho; não conceda conclusão, remova pendências e encerre eventos de agenda e lembretes vinculados.
+- Testes de regressão de cancelamento, autorização, XP, duplicatas, reagendamento e campanhas.
+
+## [1.1.1] — 2026-12-29
+
+- Ajuste de proporções do Avatar Forge para ampliar o espaço das opções.
+
 ## [1.1.0] — 2026-12-29
 
 ### Avatar Forge
