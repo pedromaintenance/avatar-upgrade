@@ -28,7 +28,7 @@ A agenda do dia é recolhida por padrão e continua acessível acima do conteúd
 
 ## 3. Como XP funciona
 
-Cada missão é um modelo; iniciar cria instância com snapshot imutável da definição naquele momento. Conclua subitens registrando o que realizou. Valores padrão configuráveis no banco:
+Cada missão é um modelo; iniciar cria instância com snapshot imutável da definição naquele momento. Conclua subitens registrando o que realizou. Desde a v1.1.4, o botão **Concluir** nos cartões de missões ativas e **Concluir todas** na missão aberta registram todos os subitens ainda pendentes em uma única operação. Confirme que foram realizados; se houver medições ou séries, preencha o formulário único. Ações de conclusão não aparecem para execuções concluídas, canceladas ou bloqueadas. O registro individual continua disponível. Valores padrão configuráveis no banco:
 
 | Dificuldade | Multiplicador | XP específico por efeito com base 20 |
 |---|---:|---:|

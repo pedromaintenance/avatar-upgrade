@@ -2,6 +2,12 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.4] — 2026-12-30
+
+- Conclusão rápida em cartões de missões ativas, agenda, planejamento, biblioteca e lembretes; ação **Concluir todas** na missão expandida, mantendo a conclusão por tarefa.
+- Validação de todas as tarefas antes da gravação em lote. Formulário único para séries e medições obrigatórias, confirmação física, preservação do progresso anterior, bônus único, bloqueios de campanha, privacidade e encerramento dos lembretes.
+- Testes de regressão do processamento em lote, agenda e ficha.
+
 ## [1.1.3] — 2026-12-30
 
 - Curva de progressão exponencial: +35% no custo por avanço de nível, arredondado para cima. Aplicada ao nível geral, atributos e habilidades, com XP e recompensas existentes preservados.

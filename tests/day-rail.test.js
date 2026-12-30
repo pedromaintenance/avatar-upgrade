@@ -6,7 +6,7 @@ const source = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].m
 new Function(source); // Full frontend syntax check.
 const planning = source.slice(source.indexOf('let planView='), source.indexOf('function planRange(){'));
 const editor = source.slice(source.indexOf('function planEditor('), source.indexOf('function planSaveForm(){'));
-const test = new Function('assert', planning + editor + `
+const test = new Function('assert', planning + editor + source.slice(source.indexOf('function missionCanComplete('),source.indexOf('function render(){')) + `
  const RealDate = globalThis.Date;
  let fixed = '2026-12-28T17:35:00Z';
  function current() { return new RealDate(fixed); }
@@ -22,7 +22,7 @@ const test = new Function('assert', planning + editor + `
   row('tomorrow','2026-12-29T03:00:00Z','2026-12-29T04:00:00Z'),
   row('carryover','2026-12-28T02:00:00Z','2026-12-28T04:00:00Z')
  ];
- const s={character:{id:'c'},instances:[],done:[],missions:[{id:'m1',titulo:'Nova missão',ativo:true}],planning:{rows}};
+ const s={character:{id:'c'},instances:[{id:'ioverdue',snapshot:{title:'Missão pendente'},disponivel_em:'2026-12-28T10:00:00Z'}],done:[],missions:[{id:'m1',titulo:'Nova missão',ativo:true}],planning:{rows}};
  const rail={hidden:true,innerHTML:'',scrollTop:0,contains:()=>false,querySelectorAll:()=>[]};
  const nodes={dayRail:rail,workspace:{classList:{toggle(){}}}};
  const $=id=>nodes[id];
@@ -54,7 +54,7 @@ const test = new Function('assert', planning + editor + `
  assert.equal((rail.innerHTML.match(/class="day-rail-block /g)||[]).length,6);
  assert.match(rail.innerHTML,/Períodos anteriores · 3/);
  assert.match(rail.innerHTML,/id="day-rail-items-past" hidden/);
- assert.match(rail.innerHTML,/&lt;Caminhada&gt;/);
+ assert.match(rail.innerHTML,/&lt;Caminhada&gt;/);assert.match(rail.innerHTML,/data-action="completeAll" data-id="ioverdue"/);
  assert.doesNotMatch(rail.innerHTML,/Cancelada|data-id="cancel"/);
  dayRailOpen.add('8');renderDayRail(current());assert.doesNotMatch(rail.innerHTML,/id="day-rail-items-8" hidden/);
  // Actual editor reuses the chosen date and hour; current slot cannot prefill elapsed time.

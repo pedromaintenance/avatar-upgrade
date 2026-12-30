@@ -85,7 +85,7 @@ assert.match(out,/Missões em andamento \\(4\\)/);
 assert.match(out,/&lt;Caminhada&gt;/);
 assert.match(out,/Hoje · 16:00/);
 assert.match(out,/data-action="planEdit" data-id="p1"/);
-assert.match(out,/data-action="planGo" data-id="scheduled"/);
+assert.match(out,/data-action="planGo" data-id="scheduled"/);assert.match(out,/data-action="completeAll" data-id="scheduled"/);assert.doesNotMatch(out,/data-action="completeAll" data-id="future"/);
 assert.ok(out.includes('Bloqueada / agendada'));
 assert.match(out,/data-action="homeMissions"/);
 assert.doesNotMatch(out,/<Caminhada>/);
