@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.6
+# AvatarUpgrade · v1.1.7
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 

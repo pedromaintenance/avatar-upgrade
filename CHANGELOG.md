@@ -2,6 +2,12 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.7]
+
+- Corrige a abertura de Companhia quando a linha do tempo inclui desafios ou conquistas com tarefas; remove a referência indevida ao painel de repetições privado.
+- Exibe estado de erro com opção de tentar novamente caso a renderização de Companhia falhe, em vez de manter a aba anterior visível.
+- Adiciona teste de regressão de interface para desafios, conquistas e linha do tempo vazia.
+
 ## [1.1.6]
 
 - Inserção individual e persistente de séries, sem concluir o exercício, com repetições reais, carga opcional e esforço.
