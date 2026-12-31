@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.4.0
+# AvatarUpgrade · v1.4.1
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -149,3 +149,8 @@ A aba Conquistas abre na galeria, com 67 medalhas (as 24 originais, 35 novas, in
 - Segredos só revelam nome, descrição, raridade e requisitos quando desbloqueados. Descobertas e selos geram notificações e aparecem na linha do tempo conforme preferências.
 - Mantém os IDs, datas de reconhecimento e títulos anteriores; novos desbloqueios são reconhecidos retroativamente com a data da primeira consulta que os identifica. Não altera XP.
 - Sem migração manual: o campo featured é adicionado ao JSON ProgressaoRPG quando necessário. Testes: node tests/rpg.test.js e node tests/rpg-gallery.test.js, além das suítes anteriores.
+
+
+### Fila de missões (v1.4.1)
+
+A Ficha e a aba Missões separam as execuções pendentes em **Em andamento** (agendadas para hoje e avulsas/sem horário já disponíveis) e **Planejadas** (amanhã, restante da semana, restante do mês, posteriores e atrasadas). A classificação usa o calendário de Brasília, se atualiza na virada do dia e mantém os compromissos, histórico e XP intactos. A pesquisa e os filtros por período permitem localizar as futuras sem poluir a fila atual. Atrasadas ficam em um grupo próprio, com acesso pela Ficha, e podem ser reagendadas.

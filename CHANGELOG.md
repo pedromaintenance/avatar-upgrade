@@ -2,6 +2,13 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.4.1] — 31/12/2026
+
+- Fila de missões: hoje e avulsas em andamento, demais em Planejadas, agrupadas por período, com busca e filtros.
+- Agendamentos futuros não ocupam os cards de missões em andamento; atrasadas têm grupo próprio e atalho.
+- Continuar uma missão da biblioteca prioriza o compromisso de hoje ou uma execução avulsa, sem abrir uma ocorrência futura por engano.
+- Teste de regressão com 121 execuções e classificação na virada do dia; sem alteração de XP ou exclusão de agendamentos.
+
 ## [1.4.0] — 31/12/2026
 
 - Salão da Glória: 67 medalhas em oito coleções, três segredos e oito selos lendários de conclusão.

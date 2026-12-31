@@ -32,6 +32,7 @@ let payload2={...payload,id:'p000000000002'};failInsert=true;assert(savePlanning
 cancelPlanning(payload2.id);assert(!events[cid][p2.event_id]&&counts.deletes===1,'cancel removes event');planningTick_();assert(sent.length===1,'cancel no mail');
 let payload3={...payload,id:'p000000000003',agenda:false};savePlanning(payload3);assert(counts.inserts===2,'email only no calendar');setPlanningEmail(false);planningTick_();assert(sent.length===1&&triggers[email].length===0,'off stops mail');setPlanningEmail(true);planningTick_();assert(sent.length===2,'independent email');
 let invalid=false;try{savePlanning({...payload,id:'p000000000004',email_min:40321})}catch(e){invalid=true}assert(invalid,'range validation');
+let fresh=save('mission',{titulo:'Avulsa de teste',atributo:'INT',tasks:[{title:'Fazer'}]});const tomorrow=new Date(Math.floor(Date.now()/60000)*60000+36*3600000);savePlanning({id:'pqueue000000001',missionId:fresh,inicio:tomorrow.toISOString(),fim:new Date(+tomorrow+3600000).toISOString(),agenda:false});const futureId=getState().planning.rows.find(p=>p.id==='pqueue000000001').instancia_id;const standalone=start('mission',fresh);assert(standalone!==futureId,'future schedule does not hijack standalone start');assert(start('mission',fresh)===standalone,'standalone idempotent');
 console.log('PASS: planning, calendar insert/patch/cancel/retry, native reminder, email idempotency, completion, consent and ownership');
 `;
 new Function(mock+'\n'+source+'\n'+test)();
