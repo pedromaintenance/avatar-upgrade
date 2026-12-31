@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.3.0
+# AvatarUpgrade · v1.4.0
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -137,3 +137,15 @@ Consulte o [roadmap pós-v1](ROADMAP.md) para o que ainda não está implementad
 - Sino global: interações recebidas, respostas a desafios, convites de rotina pendentes, conquistas, especializações e compromissos próximos. Notificações são consultadas ao recarregar os dados, sem serviço de push; o sino lista até 80 registros, e permite abrir a aba correspondente ou marcar os itens como lidos. O status da Companhia é manual, não presença online em tempo real.
 - Migração automática e não destrutiva na aba ProgressaoRPG (preferências, desbloqueios e leitura de notificações). Não requer edição manual das abas antigas. Presentes são simbólicos, não integram inventário nem economia. Campanhas cooperativas, artefatos e bônus de classe não fazem parte desta entrega.
 - Testes: node tests/rpg.test.js (classes bloqueadas e desbloqueáveis, preservação de XP, medalhas, isolamento e compartilhamento, presentes e leitura). Os testes de engine, planning, routines, day-rail e home-dashboard permanecem válidos.
+
+## Salão da Glória (v1.4.0)
+
+A aba Conquistas abre na galeria, com 67 medalhas (as 24 originais, 35 novas, incluindo três secretas, e oito selos de conclusão de coleção). Os oito conjuntos são Crônica do Aventureiro, Ritual da Constância, Biblioteca dos Eruditos, Forja dos Criadores, Grimório Arcano, Os Seis Caminhos, Laços da Companhia e Domínio do Tempo. A conclusão de todas as medalhas não secretas de uma coleção desbloqueia seu selo lendário equipável; segredos não são obrigatórios para o selo.
+
+- Progresso, busca, filtros de coleção, raridade, situação e segredos; ordenação por proximidade, reconhecimento recente, raridade e nome.
+- A Forja considera os efeitos de XP de habilidades: IDs do ramo de produção de software (incluindo programação), categoria Jogos e categoria Arte. Cada tarefa concluída conta uma vez por área, mesmo com vários efeitos naquela área. Não exige programação manual. A classificação usa o catálogo atual de habilidades.
+- O Domínio do Tempo conta instâncias concluídas com agendamento não cancelado, sem impor pontualidade ou duração. Laços da Companhia conta desafios recebidos e concluídos, não o número de mensagens enviadas. Não há metas de perda de peso, intensidade de treino ou dias consecutivos obrigatórios.
+- Vitrine: fixe até três medalhas conquistadas ou use a seleção automática das três últimas reconhecidas. A vitrine de outra pessoa só aparece com o compartilhamento de medalhas ativado. Selos também podem ser equipados como títulos.
+- Segredos só revelam nome, descrição, raridade e requisitos quando desbloqueados. Descobertas e selos geram notificações e aparecem na linha do tempo conforme preferências.
+- Mantém os IDs, datas de reconhecimento e títulos anteriores; novos desbloqueios são reconhecidos retroativamente com a data da primeira consulta que os identifica. Não altera XP.
+- Sem migração manual: o campo featured é adicionado ao JSON ProgressaoRPG quando necessário. Testes: node tests/rpg.test.js e node tests/rpg-gallery.test.js, além das suítes anteriores.

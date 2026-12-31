@@ -2,6 +2,13 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.4.0] — 31/12/2026
+
+- Salão da Glória: 67 medalhas em oito coleções, três segredos e oito selos lendários de conclusão.
+- Vitrine de até três medalhas fixadas; filtros, pesquisa, ordenação e indicadores responsivos.
+- Critérios para produção de software, jogos, arte, desafios concluídos e agenda; reconhecimento retroativo sem XP adicional.
+- Preserva IDs e desbloqueios existentes, títulos equipáveis, privacidade e leitura de notificações; testes de galeria, coleção e isolamento.
+
 ## [1.3.0] — 31/12/2026
 
 - Salão da Companhia responsivo com avatares, classe, disponibilidade manual, presentes simbólicos, convite de rotina e filtros de timeline.

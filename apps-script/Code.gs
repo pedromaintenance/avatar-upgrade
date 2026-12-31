@@ -2577,27 +2577,91 @@ const RPG_BADGES=[
  ['level5','Despertar','level',5,'Incomum','Alcance o nível geral 5','DES'],
  ['level10','Ascensão','level',10,'Rara','Alcance o nível geral 10','FOR'],
  ['level20','Transcendência','level',20,'Lendária','Alcance o nível geral 20','SAB'],
- ['balance','Seis Caminhos','attributes',6,'Rara','Desenvolva todos os seis atributos','CAR']
+ ['balance','Seis Caminhos','attributes',6,'Rara','Desenvolva todos os seis atributos','CAR'],
+ ['missions25','Cartógrafo da Jornada','missions',25,'Incomum','Conclua 25 missões','DES'],
+ ['missions250','Nome na História','missions',250,'Épica','Conclua 250 missões','SAB'],
+ ['tasks1000','Mil Pequenos Passos','tasks',1000,'Lendária','Realize 1.000 tarefas','FOR'],
+ ['level15','Horizonte Aberto','level',15,'Épica','Alcance o nível geral 15','SAB'],
+ ['days3','Ritual de Partida','days',3,'Comum','Registre atividades em 3 dias distintos','CON'],
+ ['days60','Caminho Constante','days',60,'Rara','Registre atividades em 60 dias distintos','CON'],
+ ['days365','Ano de Jornada','days',365,'Lendária','Registre atividades em 365 dias distintos','CON'],
+ ['resume5','Recomeços','resumed',5,'Rara','Conclua 5 missões que você havia pausado','CON'],
+ ['study5','Aprendiz','study',5,'Comum','Realize 5 tarefas de estudo','INT'],
+ ['study100','Bibliotecário','study',100,'Rara','Realize 100 tarefas de estudo','INT'],
+ ['study250','Arquivista','study',250,'Épica','Realize 250 tarefas de estudo','INT'],
+ ['skills10','Multipotencial','skills',10,'Incomum','Desenvolva 10 habilidades','INT'],
+ ['software5','Primeira Forja','software',5,'Comum','Realize 5 tarefas com efeitos em habilidades de produção de software','INT'],
+ ['software25','Hefesto','software',25,'Rara','Realize 25 tarefas com efeitos em habilidades de produção de software','INT'],
+ ['software100','Arquiteto de Sistemas','software',100,'Épica','Realize 100 tarefas com efeitos em habilidades de produção de software','INT'],
+ ['games5','Criador de Mundos','games',5,'Comum','Realize 5 tarefas com efeitos em habilidades de jogos','INT'],
+ ['games25','Senhor dos Mundos','games',25,'Rara','Realize 25 tarefas com efeitos em habilidades de jogos','INT'],
+ ['games100','Cosmogonia','games',100,'Épica','Realize 100 tarefas com efeitos em habilidades de jogos','INT'],
+ ['art5','Primeiro Traço','art',5,'Comum','Realize 5 tarefas com efeitos em habilidades de arte','DES'],
+ ['art25','Oficina das Artes','art',25,'Rara','Realize 25 tarefas com efeitos em habilidades de arte','DES'],
+ ['art100','Mestre das Artes','art',100,'Épica','Realize 100 tarefas com efeitos em habilidades de arte','CAR'],
+ ['magic5','Centelha','magic',5,'Comum','Realize 5 tarefas de magia','SAB'],
+ ['magic250','Grimório Vivo','magic',250,'Lendária','Realize 250 tarefas de magia','SAB'],
+ ['attr3','Três Caminhos','attributes',3,'Comum','Desenvolva ao menos 3 atributos','CAR'],
+ ['balance2','Harmonia','attrLevel2',6,'Épica','Alcance nível 2 em todos os seis atributos','CAR'],
+ ['challenge1','Chamado da Companhia','challenges',1,'Comum','Conclua um desafio recebido','CAR'],
+ ['challenge5','Laços de Aventura','challenges',5,'Rara','Conclua 5 desafios recebidos','CAR'],
+ ['challenge20','Companheiro Lendário','challenges',20,'Épica','Conclua 20 desafios recebidos','CAR'],
+ ['plan5','Senhor da Agenda','scheduled',5,'Comum','Conclua 5 missões com agendamento','DES'],
+ ['plan25','Guardião do Tempo','scheduled',25,'Rara','Conclua 25 missões com agendamento','DES'],
+ ['plan100','Cronomante','scheduled',100,'Épica','Conclua 100 missões com agendamento','SAB'],
+ ['camp3','Arquiteto de Jornadas','campaigns',3,'Rara','Conclua 3 campanhas','INT'],
+ ['mystery-01','Três Forges','creativeTrio',3,'Épica','Realize tarefas nas três áreas: software, jogos e arte','INT'],
+ ['mystery-02','O Retorno do Viajante','resumed',10,'Lendária','Conclua 10 missões que você havia pausado','CON'],
+ ['mystery-03','Alquimia do Tempo','scheduled',50,'Épica','Conclua 50 missões com agendamento','SAB']
 ];
+
+const RPG_COLLECTIONS=[
+ {id:'journey',name:'Crônica do Aventureiro',icon:'FOR',description:'Missões, tarefas e níveis do personagem.',keys:['missions','tasks','level'],seal:'Cronista Lendário'},
+ {id:'discipline',name:'Ritual da Constância',icon:'CON',description:'Dias de atividade e recomeços, sem exigir dias consecutivos.',keys:['days','resumed'],seal:'Guardião da Constância'},
+ {id:'knowledge',name:'Biblioteca dos Eruditos',icon:'INT',description:'Estudo e diversidade de habilidades.',keys:['study','skills'],seal:'Guardião da Biblioteca'},
+ {id:'forge',name:'Forja dos Criadores',icon:'INT',description:'Software, jogos e artes; cada tarefa conta uma vez por área.',keys:['software','games','art','creativeTrio'],seal:'Mestre das Três Forjas'},
+ {id:'arcane',name:'Grimório Arcano',icon:'SAB',description:'Práticas e tarefas de magia registradas.',keys:['magic'],seal:'Arquimago'},
+ {id:'balance',name:'Os Seis Caminhos',icon:'CAR',description:'Desenvolvimento equilibrado dos atributos.',keys:['attributes','attrLevel2'],seal:'Harmonia dos Seis'},
+ {id:'company',name:'Laços da Companhia',icon:'CAR',description:'Desafios recebidos e efetivamente concluídos.',keys:['challenges'],seal:'Coração da Companhia'},
+ {id:'time',name:'Domínio do Tempo',icon:'DES',description:'Missões agendadas e campanhas concluídas.',keys:['scheduled','campaigns'],seal:'Senhor das Eras'}
+];
+function rpgCollectionFor_(key){return RPG_COLLECTIONS.find(x=>x.keys.includes(key));}
+function rpgSecret_(id){return id.startsWith('mystery-');}
+function rpgCatalog_(){return [...RPG_BADGES,...RPG_COLLECTIONS.map(x=>['seal-'+x.id,x.seal,'collection:'+x.id,1,'Lendária','Complete todas as medalhas públicas da coleção '+x.name,x.icon])];}
 function rpgSheet_(){
  const ss=db_(),h=SEED.ProgressaoRPG[0];let sh=ss.getSheetByName('ProgressaoRPG');if(!sh)sh=ss.insertSheet('ProgressaoRPG');
  if(!sh.getLastRow()){sh.getRange(1,1,1,h.length).setValues([h]);sh.setFrozenRows(1);}
  else if(sh.getRange(1,1,1,h.length).getValues()[0].join('|')!==h.join('|'))throw Error('Cabeçalhos incompatíveis: ProgressaoRPG');
 }
 function rpgRows_(){rpgSheet_();return table_('ProgressaoRPG');}
-function rpgData_(row){return {classId:'',titleId:'',status:'',share:false,earned:{},classes:{},read:[],...(row?JSON.parse(row.dados_json):{})};}
+function rpgData_(row){return {classId:'',titleId:'',status:'',share:false,earned:{},classes:{},read:[],featured:[],...(row?JSON.parse(row.dados_json):{})};}
 function rpgWrite_(c,d,row){write_('ProgressaoRPG',{personagem_id:c.id,dados_json:JSON.stringify(d)},row);}
-function rpgModel_(st,xp,conf){
+function rpgModel_(st,xp,conf,c){
  const levels=xpLevels_(xp,conf),tasks=st.events.filter(e=>e.tipo==='task'),snapshots=new Map(st.instances.map(r=>[r.id,r.snapshot])),paused=new Set(st.events.filter(e=>e.tipo==='attempt').map(e=>e.instancia_id));
  const stats={missions:st.done.size,tasks:tasks.length,days:new Set(tasks.map(e=>new Date(Date.parse(e.data_hora)-3*3600000).toISOString().slice(0,10))).size,skills:Object.values(xp.skill).filter(x=>x>0).length,attributes:Object.values(xp.attribute).filter(x=>x>0).length,campaigns:tasks.filter(e=>e.payload.campaignDone).length,study:0,magic:0,resumed:[...st.done].filter(id=>paused.has(id)).length,level:levels.general.level};
- for(const e of tasks){const domain=snapshots.get(e.instancia_id)?.tasks?.find(t=>t.id===e.alvo_id)?.domain;if(domain==='study'||domain==='magic')stats[domain]++;}
- const badges=RPG_BADGES.map(([id,name,key,target,rarity,description,icon])=>({id,name,key,target,rarity,description,icon,value:stats[key]}));
+
+ const skillRows=table_('Habilidades'),skills=new Map(skillRows.map(h=>[h.id,h.categoria]));
+ const softwareIds=new Set(['producao-software','arquitetura-software','qualidade-software','documentacao-software','programacao','producao-ia']);
+ const softwareTree=new Set(skillRows.filter(h=>h.pai_id==='producao-software').map(h=>h.id));
+ Object.assign(stats,{software:0,games:0,art:0,attrLevel2:Object.values(levels.attribute).filter(x=>x.level>=2).length,challenges:[...st.done].filter(id=>String(id).startsWith('challenge:')).length,scheduled:c?new Set(planRows_(c).filter(p=>p.status!=='cancelled'&&st.done.has(p.instancia_id)).map(p=>p.instancia_id)).size:0});
+ for(const e of tasks){
+  const domain=snapshots.get(e.instancia_id)?.tasks?.find(t=>t.id===e.alvo_id)?.domain;if(domain==='study'||domain==='magic')stats[domain]++;
+  const ids=(e.payload.xp||[]).filter(x=>x.type==='skill'&&x.xp>0).map(x=>x.id);
+  if(ids.some(id=>softwareIds.has(id)||softwareTree.has(id)))stats.software++;
+  if(ids.some(id=>skills.get(id)==='Jogos'))stats.games++;
+  if(ids.some(id=>skills.get(id)==='Arte'))stats.art++;
+ }
+ stats.creativeTrio=['software','games','art'].filter(k=>stats[k]>0).length;
+ const badges=RPG_BADGES.map(([id,name,key,target,rarity,description,icon])=>({id,name,key,target,rarity,description,icon,value:stats[key]||0,collection:rpgCollectionFor_(key)?.id||'',secret:rpgSecret_(id)}));
+ const collections=RPG_COLLECTIONS.map(({id,name,icon,description,seal})=>({id,name,icon,description,seal,sealId:'seal-'+id}));
+ for(const col of collections){const core=badges.filter(b=>b.collection===col.id&&!b.secret);badges.push({id:col.sealId,name:col.seal,key:'collection:'+col.id,target:core.length,rarity:'Lendária',description:'Complete todas as medalhas públicas da coleção '+col.name,icon:col.icon,value:core.filter(b=>b.value>=b.target).length,collection:col.id,seal:true});}
+
  const classes=RPG_CLASSES.map(([id,name,icon,parent,attr,target,description])=>({id,name,icon,parent,attr,target,description,value:levels.attribute[attr]?.level||1,mastery:levels.attribute[icon]?.level||1}));
- return {stats,badges,classes};
+ return {stats,badges,classes,collections};
 }
 function rpgProgress_(c,st,xp,conf,rows){
- const row=rows.find(r=>r.personagem_id===c.id),d=rpgData_(row),before=JSON.stringify(d),m=rpgModel_(st,xp,conf),now=now_();
- for(const b of m.badges)if(b.value>=b.target&&!d.earned[b.id])d.earned[b.id]=now;
+ const row=rows.find(r=>r.personagem_id===c.id),d=rpgData_(row),before=JSON.stringify(d),m=rpgModel_(st,xp,conf,c),now=now_();
+ for(const b of m.badges){if(b.seal)b.value=m.badges.filter(x=>x.collection===b.collection&&!x.secret&&!x.seal&&d.earned[x.id]).length;if(b.value>=b.target&&!d.earned[b.id])d.earned[b.id]=now;}
  for(const cl of m.classes)if(cl.value>=cl.target&&!d.classes[cl.id])d.classes[cl.id]=now;
  if(before!==JSON.stringify(d))rpgWrite_(c,d,row);
  return {d,row,model:m};
@@ -2617,17 +2681,18 @@ function rpgNotices_(c,d,model,social,routine,planning){
  return out.sort((a,b)=>Number(a.read)-Number(b.read)||String(b.at).localeCompare(String(a.at))).slice(0,80);
 }
 function rpgPublic_(p,rows){
- const d=rpgData_(rows.find(r=>r.personagem_id===p.id)),cl=RPG_CLASSES.find(x=>x[0]===d.classId),title=RPG_BADGES.find(x=>x[0]===d.titleId);
- return {id:p.id,className:cl?.[1]||'',title:d.share&&title?title[1]:'',status:d.status||'',badges:d.share?RPG_BADGES.filter(x=>d.earned[x[0]]).map(x=>({id:x[0],name:x[1],rarity:x[4],icon:x[6],earned:d.earned[x[0]]})):[]};
+ const d=rpgData_(rows.find(r=>r.personagem_id===p.id)),cl=RPG_CLASSES.find(x=>x[0]===d.classId),title=rpgCatalog_().find(x=>x[0]===d.titleId);
+ return {id:p.id,className:cl?.[1]||'',title:d.share&&title?title[1]:'',status:d.status||'',featured:d.share?(d.featured||[]):[],badges:d.share?rpgCatalog_().filter(x=>d.earned[x[0]]).map(x=>({id:x[0],name:x[1],rarity:x[4],icon:x[6],earned:d.earned[x[0]]})):[]};
 }
 function rpgState_(c,st,xp,conf,social,routine,planning){
  const rows=rpgRows_(),{d,model}=rpgProgress_(c,st,xp,conf,rows);
- return {classId:d.classId,titleId:d.titleId,status:d.status,share:d.share,classes:model.classes.map(x=>({...x,unlocked:!!d.classes[x.id]})),badges:model.badges.map(x=>({...x,earned:d.earned[x.id]||''})),stats:model.stats,peers:social.peers.map(p=>rpgPublic_(p,rows)),notices:rpgNotices_(c,d,model,social,routine,planning)};
+ return {classId:d.classId,titleId:d.titleId,status:d.status,share:d.share,classes:model.classes.map(x=>({...x,unlocked:!!d.classes[x.id]})),featured:d.featured||[],collections:model.collections.map(col=>{const core=model.badges.filter(x=>x.collection===col.id&&!x.secret&&!x.seal);return {...col,total:core.length,earned:core.filter(x=>d.earned[x.id]).length,complete:!!d.earned[col.sealId]};}),badges:model.badges.map(x=>x.secret&&!d.earned[x.id]?{id:x.id,name:'Conquista secreta',description:'Descubra durante sua jornada.',icon:'SAB',collection:x.collection,secret:true,rarity:'',target:1,value:0,earned:''}:{...x,value:d.earned[x.id]?Math.max(x.target,x.value):x.value,earned:d.earned[x.id]||''}),stats:model.stats,peers:social.peers.map(p=>rpgPublic_(p,rows)),notices:rpgNotices_(c,d,model,social,routine,planning)};
 }
 function updateRpg(input){
  const email=auth_();return lock_(()=>{const c=requireChar_(email),st=stateFor_(c),rows=rpgRows_(),row=rows.find(r=>r.personagem_id===c.id),{d}=rpgProgress_(c,st,rpgXp_(st),config_(),rows);
  if(input.classId!==undefined){if(input.classId!==''&&(!RPG_CLASSES.some(x=>x[0]===input.classId)||!d.classes[input.classId]))throw Error('Classe não desbloqueada.');d.classId=input.classId;}
- if(input.titleId!==undefined){if(input.titleId!==''&&(!RPG_BADGES.some(x=>x[0]===input.titleId)||!d.earned[input.titleId]))throw Error('Título não desbloqueado.');d.titleId=input.titleId;}
+ if(input.titleId!==undefined){if(input.titleId!==''&&(!rpgCatalog_().some(x=>x[0]===input.titleId)||!d.earned[input.titleId]))throw Error('Título não desbloqueado.');d.titleId=input.titleId;}
+ if(input.featured!==undefined){if(!Array.isArray(input.featured)||input.featured.length>3||new Set(input.featured).size!==input.featured.length||input.featured.some(id=>!rpgCatalog_().some(x=>x[0]===id)||!d.earned[id]))throw Error('Escolha até três medalhas desbloqueadas.');d.featured=input.featured.slice();}
  if(input.status!==undefined){if(!['','available','busy','away'].includes(input.status))throw Error('Estado inválido.');d.status=input.status;}
  if(input.share!==undefined){if(typeof input.share!=='boolean')throw Error('Preferência inválida.');d.share=input.share;}
  // rpgProgress_ can have created the record during this request.
