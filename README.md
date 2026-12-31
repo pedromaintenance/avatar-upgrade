@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.2.0
+# AvatarUpgrade · v1.3.0
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -128,3 +128,12 @@ Consulte o [roadmap pós-v1](ROADMAP.md) para o que ainda não está implementad
 - Lembretes de 0 e 5 minutos disponíveis. O canal e-mail exige autorização e gatilho ativo; o disparo é verificado em intervalos de cinco minutos.
 - Limite de 120 compromissos por operação, com até 40 sincronizações de calendário imediatas; use nova operação para ampliar o horizonte e a opção de sincronizar pendências para o restante. Não são regras infinitas de calendário: as ocorrências possuem identidade independente para conclusão/cancelamento e não são renovadas automaticamente.
 - A aba `Rotinas` é inicializada automaticamente pelo backend para preferências e convites. Não há mudança nos registros de XP existentes. Testes: `node tests/routines.test.js`, além de `planning`, `engine`, `day-rail` e `home-dashboard`.
+
+## Salão da Companhia e Caminhos (v1.3.0)
+
+- A aba Companhia torna-se um lobby com os avatares reais, classe equipada, status manual, medalhas compartilhadas voluntariamente, ações sociais existentes, presentes simbólicos e convite de rotina. A linha do tempo possui filtros para interações, desafios pendentes e atividade; inclui conquistas próprias e as medalhas que a Companhia escolheu compartilhar.
+- A aba **Conquistas** contém duas seções: Caminhos de classe e Conquistas. Sete classes básicas (Guerreiro, Explorador, Guardião, Erudito, Mago, Emissário, Artífice) podem ser equipadas livremente. Cada uma oferece duas especializações, desbloqueadas pelo nível 3 e 5 do atributo associado. A maestria acompanha o nível desse atributo. Trocar classe não altera XP, efeitos de missões nem a identidade livre existente.
+- 24 medalhas de cinco raridades, com critérios verificáveis: missões concluídas, tarefas, dias ativos distintos, habilidades, campanhas, estudo, magia, retomada de missão e níveis. Progresso retroativo é reconhecido ao carregar a ficha; a data de desbloqueio corresponde ao reconhecimento pelo sistema, não à data histórica original. Nenhum XP adicional é concedido. Uma medalha desbloqueada pode ser equipada como título; as de outros jogadores ficam privadas por padrão.
+- Sino global: interações recebidas, respostas a desafios, convites de rotina pendentes, conquistas, especializações e compromissos próximos. Notificações são consultadas ao recarregar os dados, sem serviço de push; o sino lista até 80 registros, e permite abrir a aba correspondente ou marcar os itens como lidos. O status da Companhia é manual, não presença online em tempo real.
+- Migração automática e não destrutiva na aba ProgressaoRPG (preferências, desbloqueios e leitura de notificações). Não requer edição manual das abas antigas. Presentes são simbólicos, não integram inventário nem economia. Campanhas cooperativas, artefatos e bônus de classe não fazem parte desta entrega.
+- Testes: node tests/rpg.test.js (classes bloqueadas e desbloqueáveis, preservação de XP, medalhas, isolamento e compartilhamento, presentes e leitura). Os testes de engine, planning, routines, day-rail e home-dashboard permanecem válidos.

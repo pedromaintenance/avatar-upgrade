@@ -1136,7 +1136,7 @@ function completeMission(instanceId,input){
  });
 }
 function measure(id,value){let e=auth_();return lock_(()=>{let c=requireChar_(e),measures=measurementValues_([id],{[id]:value},'manual');write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:'',tipo:'measurement',alvo_id:id,data_hora:now_(),payload_json:JSON.stringify({measures})});return true;});}
-function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set(),cancelledInstances:[]};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}},config=config_();s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {routine:c?routineState_(email,c):{prefs:{},invites:[]},planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,cancelledInstances:s.cancelledInstances||[],events:s.events,done:[...s.done],xp,levels:xpLevels_(xp,config),goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config,starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
+function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set(),cancelledInstances:[]};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}},config=config_();s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});const routine=c?routineState_(email,c):{prefs:{},invites:[]},planning=c?planningState_(c,s):{rows:[],emailEnabled:false},social=c?socialState_(c,email):{peers:[],timeline:[],activity:[]};return {rpg:c?rpgState_(c,s,xp,config,social,routine,planning):null,routine,planning,character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,cancelledInstances:s.cancelledInstances||[],events:s.events,done:[...s.done],xp,levels:xpLevels_(xp,config),goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config,starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social};});}
 
 function socialSheet_(){
   const ss=db_(),name='Interacoes',headers=SEED[name][0];
@@ -1173,7 +1173,7 @@ function setSocialEmail(enabled){
 }
 function socialNotify_(sender,recipient,type){
   try{
-    const labels={kiss:'enviou um beijo',hug:'enviou um abraço',cheer:'enviou um incentivo',message:'enviou uma mensagem',challenge:'enviou um desafio',achievement:'compartilhou uma conquista',accepted:'aceitou seu desafio',declined:'recusou seu desafio',routine:'enviou um convite de rotina'};
+    const labels={kiss:'enviou um beijo',hug:'enviou um abraço',cheer:'enviou um incentivo',message:'enviou uma mensagem',challenge:'enviou um desafio',achievement:'compartilhou uma conquista',accepted:'aceitou seu desafio',declined:'recusou seu desafio',routine:'enviou um convite de rotina',gift:'enviou um presente simbólico'};
     const to=String(recipient.email||'').trim().toLowerCase();
     const allow=(PropertiesService.getScriptProperties().getProperty('ALLOWED_EMAILS')||'').toLowerCase().split(',').map(x=>x.trim());
     if(!labels[type]||!to||!allow.includes(to)||recipient.ativo!==true||to===String(sender.email).toLowerCase()||!socialEmailEnabled_(recipient))return 'skipped';
@@ -1188,7 +1188,7 @@ function sendInteraction(input){
   const result=lock_(()=>{
     const c=requireChar_(email),recipient=socialPeers_(email).find(p=>p.id===input.recipient);
     if(!recipient)throw new Error('Personagem indisponível.');
-    socialSheet_();const types=['kiss','hug','cheer','message','challenge','achievement'];
+    socialSheet_();const types=['kiss','hug','cheer','message','challenge','achievement','gift'];
     if(!types.includes(input.type))throw new Error('Interação inválida.');
     const message=String(input.message??'').trim();if(message.length>500)throw new Error('Mensagem muito longa.');if(input.type==='message'&&!message)throw new Error('Escreva uma mensagem.');
     let snap=null;
@@ -2375,7 +2375,7 @@ function routineState_(email,c){
  const missions=table_('Missoes').filter(m=>m.owner===email),camps=table_('Campanhas').filter(m=>m.owner===email);
  for(const camp of camps){const key='campaign:'+camp.id,preset=routinePreset_(camp,missions.filter(m=>json_(camp.missoes_json).includes(m.id)));if(Object.keys(preset).length)prefs[key]={...preset,...(prefs[key]||{})};}
  const peers=new Map(socialPeers_(email).map(p=>[p.email,p.nome]));
- const invites=rows.filter(r=>r.kind==='invite'&&(r.owner===email||r.recipient===email)).map(r=>({id:r.id,incoming:r.recipient===email,peer:peers.get(r.recipient===email?r.owner:r.recipient)||'Companhia',status:r.status,...JSON.parse(r.data)}));
+ const invites=rows.filter(r=>r.kind==='invite'&&(r.owner===email||r.recipient===email)).map(r=>({id:r.id,incoming:r.recipient===email,peer:peers.get(r.recipient===email?r.owner:r.recipient)||'Companhia',status:r.status,created:r.created,...JSON.parse(r.data)}));
  return {prefs,invites};
 }
 function routineDate_(d){d=String(d||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d)throw Error('Data inválida.');return d;}
@@ -2525,4 +2525,116 @@ function planningTick_(){
   try{MailApp.sendEmail(planEmail_(p,inst,email,st.events));planUpdate_(p,{mail_status:'sent'});}catch(e){planUpdate_(p,{mail_status:'error'});}
  }
  });
+}
+
+
+/* v1.3 — Companhia, conquistas e caminhos. No XP is awarded by this layer. */
+SEED.ProgressaoRPG=[['personagem_id','dados_json']];
+const RPG_CLASSES=[
+ ['warrior','Guerreiro','FOR','','',0,'Força e domínio das técnicas.'],
+ ['wanderer','Explorador','DES','','',0,'Mobilidade, exploração e prática.'],
+ ['guardian','Guardião','CON','','',0,'Constância e cuidado.'],
+ ['scholar','Erudito','INT','','',0,'Conhecimento e raciocínio.'],
+ ['mage','Mago','SAB','','',0,'Reflexão, criatividade simbólica e magia.'],
+ ['envoy','Emissário','CAR','','',0,'Comunicação e vínculos.'],
+ ['artisan','Artífice','INT','','',0,'Criação de sistemas, ferramentas e obras.'],
+ ['champion','Campeão','FOR','warrior','FOR',3,'Aprofundamento em força.'],
+ ['vanguard','Vanguarda','FOR','warrior','FOR',5,'Domínio avançado da força.'],
+ ['scout','Batedor','DES','wanderer','DES',3,'Domínio de destreza.'],
+ ['ranger','Patrulheiro','DES','wanderer','DES',5,'Exploração avançada.'],
+ ['sentinel','Sentinela','CON','guardian','CON',3,'Constância desenvolvida.'],
+ ['warden','Protetor','CON','guardian','CON',5,'Caminho avançado do guardião.'],
+ ['researcher','Pesquisador','INT','scholar','INT',3,'Aprendizagem aprofundada.'],
+ ['sage','Sábio','INT','scholar','INT',5,'Conhecimento avançado.'],
+ ['illusionist','Ilusionista','SAB','mage','SAB',3,'Caminho da imaginação.'],
+ ['chaosmage','Mago do Caos','SAB','mage','SAB',5,'Domínio simbólico avançado.'],
+ ['diplomat','Diplomata','CAR','envoy','CAR',3,'Comunicação desenvolvida.'],
+ ['herald','Arauto','CAR','envoy','CAR',5,'Expressão avançada.'],
+ ['maker','Forjador','INT','artisan','INT',3,'Produção e construção de projetos.'],
+ ['architect','Arquiteto','INT','artisan','INT',5,'Arquitetura de soluções.']
+];
+const RPG_BADGES=[
+ ['first','Primeiro Passo','missions',1,'Comum','Conclua sua primeira missão','SAB'],
+ ['missions10','Aventureiro','missions',10,'Incomum','Conclua 10 missões','DES'],
+ ['missions50','Veterano','missions',50,'Rara','Conclua 50 missões','FOR'],
+ ['missions100','Lenda em Construção','missions',100,'Épica','Conclua 100 missões','FOR'],
+ ['missions500','Crônica Viva','missions',500,'Lendária','Conclua 500 missões','SAB'],
+ ['tasks25','Passo a Passo','tasks',25,'Comum','Realize 25 tarefas','DES'],
+ ['tasks100','Mãos à Obra','tasks',100,'Incomum','Realize 100 tarefas','FOR'],
+ ['tasks500','Obra Monumental','tasks',500,'Épica','Realize 500 tarefas','FOR'],
+ ['days7','Disciplina','days',7,'Comum','Registre atividades em 7 dias distintos','CON'],
+ ['days30','Constância','days',30,'Rara','Registre atividades em 30 dias distintos','CON'],
+ ['days100','Jornada Longa','days',100,'Épica','Registre atividades em 100 dias distintos','CON'],
+ ['skills5','Curiosidade','skills',5,'Comum','Desenvolva 5 habilidades','INT'],
+ ['skills20','Polímata','skills',20,'Rara','Desenvolva 20 habilidades','INT'],
+ ['skills50','Enciclopédia Viva','skills',50,'Lendária','Desenvolva 50 habilidades','INT'],
+ ['camp1','Obra-Prima','campaigns',1,'Incomum','Conclua uma campanha','INT'],
+ ['camp10','Construtor de Mundos','campaigns',10,'Épica','Conclua 10 campanhas','INT'],
+ ['study25','Erudito','study',25,'Incomum','Realize 25 tarefas de estudo','INT'],
+ ['magic25','Aprendiz Arcano','magic',25,'Incomum','Realize 25 tarefas de magia','SAB'],
+ ['magic100','Mestre Arcano','magic',100,'Épica','Realize 100 tarefas de magia','SAB'],
+ ['resume','Perseverança','resumed',1,'Incomum','Retome e conclua uma missão pausada','CON'],
+ ['level5','Despertar','level',5,'Incomum','Alcance o nível geral 5','DES'],
+ ['level10','Ascensão','level',10,'Rara','Alcance o nível geral 10','FOR'],
+ ['level20','Transcendência','level',20,'Lendária','Alcance o nível geral 20','SAB'],
+ ['balance','Seis Caminhos','attributes',6,'Rara','Desenvolva todos os seis atributos','CAR']
+];
+function rpgSheet_(){
+ const ss=db_(),h=SEED.ProgressaoRPG[0];let sh=ss.getSheetByName('ProgressaoRPG');if(!sh)sh=ss.insertSheet('ProgressaoRPG');
+ if(!sh.getLastRow()){sh.getRange(1,1,1,h.length).setValues([h]);sh.setFrozenRows(1);}
+ else if(sh.getRange(1,1,1,h.length).getValues()[0].join('|')!==h.join('|'))throw Error('Cabeçalhos incompatíveis: ProgressaoRPG');
+}
+function rpgRows_(){rpgSheet_();return table_('ProgressaoRPG');}
+function rpgData_(row){return {classId:'',titleId:'',status:'',share:false,earned:{},classes:{},read:[],...(row?JSON.parse(row.dados_json):{})};}
+function rpgWrite_(c,d,row){write_('ProgressaoRPG',{personagem_id:c.id,dados_json:JSON.stringify(d)},row);}
+function rpgModel_(st,xp,conf){
+ const levels=xpLevels_(xp,conf),tasks=st.events.filter(e=>e.tipo==='task'),snapshots=new Map(st.instances.map(r=>[r.id,r.snapshot])),paused=new Set(st.events.filter(e=>e.tipo==='attempt').map(e=>e.instancia_id));
+ const stats={missions:st.done.size,tasks:tasks.length,days:new Set(tasks.map(e=>new Date(Date.parse(e.data_hora)-3*3600000).toISOString().slice(0,10))).size,skills:Object.values(xp.skill).filter(x=>x>0).length,attributes:Object.values(xp.attribute).filter(x=>x>0).length,campaigns:tasks.filter(e=>e.payload.campaignDone).length,study:0,magic:0,resumed:[...st.done].filter(id=>paused.has(id)).length,level:levels.general.level};
+ for(const e of tasks){const domain=snapshots.get(e.instancia_id)?.tasks?.find(t=>t.id===e.alvo_id)?.domain;if(domain==='study'||domain==='magic')stats[domain]++;}
+ const badges=RPG_BADGES.map(([id,name,key,target,rarity,description,icon])=>({id,name,key,target,rarity,description,icon,value:stats[key]}));
+ const classes=RPG_CLASSES.map(([id,name,icon,parent,attr,target,description])=>({id,name,icon,parent,attr,target,description,value:levels.attribute[attr]?.level||1,mastery:levels.attribute[icon]?.level||1}));
+ return {stats,badges,classes};
+}
+function rpgProgress_(c,st,xp,conf,rows){
+ const row=rows.find(r=>r.personagem_id===c.id),d=rpgData_(row),before=JSON.stringify(d),m=rpgModel_(st,xp,conf),now=now_();
+ for(const b of m.badges)if(b.value>=b.target&&!d.earned[b.id])d.earned[b.id]=now;
+ for(const cl of m.classes)if(cl.value>=cl.target&&!d.classes[cl.id])d.classes[cl.id]=now;
+ if(before!==JSON.stringify(d))rpgWrite_(c,d,row);
+ return {d,row,model:m};
+}
+function rpgXp_(st){const xp={general:0,attribute:{},skill:{}};for(const e of st.events){xp.general+=e.payload.general||0;for(const x of e.payload.xp||[])if(xp[x.type])xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;}return xp;}
+function rpgNotices_(c,d,model,social,routine,planning){
+ const out=[],names=Object.fromEntries(social.peers.map(p=>[p.id,p.nome])),add=(id,kind,title,at,dest)=>out.push({id,kind,title,at,dest,read:d.read.includes(id)});
+ const labels={kiss:'enviou um beijo',hug:'enviou um abraço',cheer:'enviou um incentivo',message:'enviou uma mensagem',challenge:'enviou um desafio',achievement:'compartilhou uma conquista',gift:'enviou um presente'};
+ for(const r of social.timeline){
+  if(r.recipient===c.id)add('social:'+r.id,'Companhia',(names[r.sender]||'Companhia')+' '+(labels[r.type]||'interagiu'),r.created,'Companhia');
+  if(r.sender===c.id&&r.responded)add('response:'+r.id,'Companhia',(names[r.recipient]||'Companhia')+' respondeu ao seu desafio',r.responded,'Companhia');
+ }
+ for(const r of routine.invites)if(r.incoming&&r.status==='pending')add('routine:'+r.id,'Convite',r.peer+' convidou você para uma rotina',r.created||d.earned.first||c.criado_em,'Companhia');
+ for(const b of model.badges)if(d.earned[b.id])add('badge:'+b.id,'Conquista',b.name,d.earned[b.id],'Conquistas');
+ for(const cl of model.classes)if(cl.parent&&d.classes[cl.id])add('class:'+cl.id,'Especialização',cl.name+' desbloqueada',d.classes[cl.id],'Conquistas');
+ const now=Date.now();for(const p of planning.rows){const at=Date.parse(p.inicio);if(p.status==='active'&&!p.complete&&at>=now-3600000&&at<=now+86400000)add('plan:'+p.id+':'+p.inicio,'Agenda',p.title+' · '+routineLocal_(p.inicio).slice(11),p.inicio,'Planejamento');}
+ return out.sort((a,b)=>Number(a.read)-Number(b.read)||String(b.at).localeCompare(String(a.at))).slice(0,80);
+}
+function rpgPublic_(p,rows){
+ const d=rpgData_(rows.find(r=>r.personagem_id===p.id)),cl=RPG_CLASSES.find(x=>x[0]===d.classId),title=RPG_BADGES.find(x=>x[0]===d.titleId);
+ return {id:p.id,className:cl?.[1]||'',title:d.share&&title?title[1]:'',status:d.status||'',badges:d.share?RPG_BADGES.filter(x=>d.earned[x[0]]).map(x=>({id:x[0],name:x[1],rarity:x[4],icon:x[6],earned:d.earned[x[0]]})):[]};
+}
+function rpgState_(c,st,xp,conf,social,routine,planning){
+ const rows=rpgRows_(),{d,model}=rpgProgress_(c,st,xp,conf,rows);
+ return {classId:d.classId,titleId:d.titleId,status:d.status,share:d.share,classes:model.classes.map(x=>({...x,unlocked:!!d.classes[x.id]})),badges:model.badges.map(x=>({...x,earned:d.earned[x.id]||''})),stats:model.stats,peers:social.peers.map(p=>rpgPublic_(p,rows)),notices:rpgNotices_(c,d,model,social,routine,planning)};
+}
+function updateRpg(input){
+ const email=auth_();return lock_(()=>{const c=requireChar_(email),st=stateFor_(c),rows=rpgRows_(),row=rows.find(r=>r.personagem_id===c.id),{d}=rpgProgress_(c,st,rpgXp_(st),config_(),rows);
+ if(input.classId!==undefined){if(input.classId!==''&&(!RPG_CLASSES.some(x=>x[0]===input.classId)||!d.classes[input.classId]))throw Error('Classe não desbloqueada.');d.classId=input.classId;}
+ if(input.titleId!==undefined){if(input.titleId!==''&&(!RPG_BADGES.some(x=>x[0]===input.titleId)||!d.earned[input.titleId]))throw Error('Título não desbloqueado.');d.titleId=input.titleId;}
+ if(input.status!==undefined){if(!['','available','busy','away'].includes(input.status))throw Error('Estado inválido.');d.status=input.status;}
+ if(input.share!==undefined){if(typeof input.share!=='boolean')throw Error('Preferência inválida.');d.share=input.share;}
+ // rpgProgress_ can have created the record during this request.
+ rpgWrite_(c,d,rpgRows_().find(r=>r.personagem_id===c.id));return true;});
+}
+function readRpgNotices(ids){
+ const email=auth_();return lock_(()=>{const c=requireChar_(email),rows=rpgRows_(),row=rows.find(r=>r.personagem_id===c.id),d=rpgData_(row);
+ if(!Array.isArray(ids)||ids.length>80||ids.some(x=>typeof x!=='string'||x.length>160))throw Error('Notificações inválidas.');
+ d.read=[...new Set([...d.read,...ids])].slice(-240);rpgWrite_(c,d,row);return true;});
 }

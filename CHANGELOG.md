@@ -2,6 +2,14 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.3.0] — 31/12/2026
+
+- Salão da Companhia responsivo com avatares, classe, disponibilidade manual, presentes simbólicos, convite de rotina e filtros de timeline.
+- Sete classes básicas e 14 especializações desbloqueadas por níveis de atributo, sem modificar XP/identidade livre.
+- 24 conquistas retroativas em cinco raridades, progressão, títulos equipáveis, compartilhamento voluntário.
+- Central de notificações com leitura persistida e navegação aos módulos; nova aba ProgressaoRPG criada automaticamente.
+- Testes de progressão, privacidade e regressão.
+
 ## [1.2.0] — 30/12/2026
 
 - Agendamento em lote de campanhas, missões recorrentes, cópia de dia/semana/mês e convites de rotina com aceite e importação isolada de modelos e campanhas.
