@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.7
+# AvatarUpgrade · v1.2.0
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -117,3 +117,14 @@ A release foi verificada com 16 arquivos de testes automatizados e dois verifica
 O app executa como o usuário autenticado e valida `ALLOWED_EMAILS` no servidor. Registros privados são filtrados por personagem; os catálogos de habilidades e características são compartilhados. **Quem tem acesso direto à planilha pode ver e modificar todos os dados nela.** Não é um prontuário, nem um sistema de isolamento forte entre usuários da mesma planilha. Não publique e-mails, tokens, IDs de planilhas ou dados pessoais no repositório. Medições e XP não são avaliações clínicas ou recomendações de saúde.
 
 Consulte o [roadmap pós-v1](ROADMAP.md) para o que ainda não está implementado.
+
+## Planejamento de rotinas (v1.2.0)
+
+- **Campanhas → Agendar:** configure início, duração, Google Agenda e canais de lembrete de cada missão; escolha data, frequência diária/semanal/mensal, intervalo e número de ocorrências. Os horários da campanha substituem as preferências independentes da missão.
+- **Missões → Tornar recorrente:** agende execuções independentes; em edição, salve duração padrão e horário ideal. O seletor Cardápio permite pesquisar e navegar por categoria.
+- **Planejamento → Replicar dia/semana/mês:** selecione o período de origem, confira a prévia e escolha a primeira data de destino e repetições. A cópia preserva horas, durações, lembretes e vínculos de campanha; exclui cancelados e não transporta XP, medições ou conclusões. Duplicatas exatas são ignoradas; sobreposições são contabilizadas. Ao copiar mês inteiro, dias excedentes ao mês de destino são ignorados. Para recorrência mensal de um dia isolado, o último dia válido é usado.
+- **Convidar companhia:** a pessoa recebe um convite na Companhia/Planejamento, pode recusar ou escolher a data inicial e aceitar. São importados modelos e campanhas vinculados, inclusive as demais missões da campanha, sem sobrescrever modelos já importados. As novas execuções pertencem exclusivamente à conta destinatária. E-mails respeitam as configurações de Companhia do destinatário.
+- **Exercícios Diários:** modelo reconhecido pelo título; na ausência de ajustes próprios, Mobilidade 18:00 (15 min, e-mail 30 min antes), Aeróbica 18:15 (15 min), Força 18:30 (30 min); nenhuma das duas últimas tem lembrete. Todos com sincronização Google Agenda. Confirme no assistente para criar os compromissos.
+- Lembretes de 0 e 5 minutos disponíveis. O canal e-mail exige autorização e gatilho ativo; o disparo é verificado em intervalos de cinco minutos.
+- Limite de 120 compromissos por operação, com até 40 sincronizações de calendário imediatas; use nova operação para ampliar o horizonte e a opção de sincronizar pendências para o restante. Não são regras infinitas de calendário: as ocorrências possuem identidade independente para conclusão/cancelamento e não são renovadas automaticamente.
+- A aba `Rotinas` é inicializada automaticamente pelo backend para preferências e convites. Não há mudança nos registros de XP existentes. Testes: `node tests/routines.test.js`, além de `planning`, `engine`, `day-rail` e `home-dashboard`.

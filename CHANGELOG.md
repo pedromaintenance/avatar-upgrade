@@ -2,6 +2,13 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.2.0] — 30/12/2026
+
+- Agendamento em lote de campanhas, missões recorrentes, cópia de dia/semana/mês e convites de rotina com aceite e importação isolada de modelos e campanhas.
+- Preferências de duração e horário por missão e por campanha; pré-configuração Exercícios Diários das 18h às 19h, somente Mobilidade com e-mail 30 min antes.
+- Cardápio pesquisável nos seletores de missão; lembretes na hora e 5 min antes; prévia, prevenção de duplicatas e contagem de conflitos.
+- Execuções independentes, recorrência finita de até 120 compromissos por operação, persistência dedicada na aba Rotinas, testes de isolamento e idempotência.
+
 ## [1.1.7]
 
 - Corrige a abertura de Companhia quando a linha do tempo inclui desafios ou conquistas com tarefas; remove a referência indevida ao painel de repetições privado.

@@ -30,6 +30,7 @@ const test = new Function('assert', planning + editor + source.slice(source.inde
  let desktop=true;const matchMedia=()=>({matches:desktop});
  const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const button=(text,action,id='',extra='')=>'<button data-action="'+action+'" data-id="'+id+'" '+extra+'>'+esc(text)+'</button>';
+ const routinePref=()=>({});const missionPicker=(name,options,value)=>'<input name="'+name+'" value="'+value+'">';
  const planDateLabel=d=>d;
  const active=o=>o.ativo;
  const planId=()=> 'new-id';

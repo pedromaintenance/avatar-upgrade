@@ -1010,12 +1010,12 @@ function normalizeForge_(value){
 function save(kind,input){const email=auth_();return lock_(()=>{let old,record;const now=now_();if(kind==='character'){old=char_(email);record={id:old?.id||id_(),email,nome:str_(input.nome),classe:String(input.classe||'').slice(0,100),avatar:normalizeAvatar_(input.avatar??old?.avatar),criado_em:old?.criado_em||now,ativo:true};write_('Personagens',record,old);}
 else if(kind==='skill'){old=input.id?by_('Habilidades',input.id):null;if(input.id&&!old)throw new Error('Habilidade não localizada.');let parent=input.pai_id||'';if(parent&&(!by_('Habilidades',parent)||parent===input.id))throw new Error('Habilidade pai inválida.');for(let p=parent,visited=new Set();p;){if(p===input.id||visited.has(p))throw new Error('Ciclo na árvore.');visited.add(p);p=by_('Habilidades',p)?.pai_id||'';}record={id:old?.id||id_(),nome:str_(input.nome),categoria:str_(input.categoria||'Geral'),atributo_sugerido:attr_(input.atributo_sugerido),pai_id:parent,descricao:String(input.descricao||'').slice(0,1000),ativo:input.ativo!==false};write_('Habilidades',record,old);}
 else if(kind==='metric'){old=input.id?by_('Caracteristicas',input.id):null;if(input.id&&!old)throw new Error('Característica não localizada.');if(!['number','pressure','date','text'].includes(input.tipo))throw new Error('Tipo inválido.');if(old&&old.tipo!==input.tipo)throw new Error('Crie outra característica para mudar o tipo.');record={id:old?.id||id_(),nome:str_(input.nome),unidade:String(input.unidade||'').slice(0,30),tipo:input.tipo,privacidade:'privado',ativo:input.ativo!==false};write_('Caracteristicas',record,old);}
-else if(kind==='mission'){old=input.id?owned_('Missoes',input.id,email):null;const a=attr_(input.atributo);record={id:old?.id||id_(),owner:email,titulo:str_(input.titulo),descricao:String(input.descricao||'').slice(0,3000),atributo:a,tarefas_json:JSON.stringify(cleanTasks_(input.tasks,a)),medicoes_json:JSON.stringify(listMeasurements_(input.measurements)),referencias:String(input.referencias||'').slice(0,3000),ativo:input.ativo!==false,atualizado_em:now};write_('Missoes',record,old);}
-else if(kind==='campaign'){old=input.id?owned_('Campanhas',input.id,email):null;let missions=input.missions||[];if(!missions.length||missions.length>30||new Set(missions).size!==missions.length)throw new Error('Selecione missões distintas.');missions.forEach(id=>{if(!owned_('Missoes',id,email).ativo)throw new Error('Missão arquivada.');});if(!['open','closed'].includes(input.tipo))throw new Error('Tipo inválido.');record={id:old?.id||id_(),owner:email,titulo:str_(input.titulo),descricao:String(input.descricao||'').slice(0,3000),atributo:attr_(input.atributo),tipo:input.tipo,intervalo_dias:input.tipo==='open'?Math.floor(num_(input.intervalo_dias,1,365)):0,missoes_json:JSON.stringify(missions),medicoes_json:JSON.stringify(listMeasurements_(input.measurements)),ativo:input.ativo!==false,atualizado_em:now};write_('Campanhas',record,old);}
+else if(kind==='mission'){old=input.id?owned_('Missoes',input.id,email):null;const a=attr_(input.atributo);record={id:old?.id||id_(),owner:email,titulo:str_(input.titulo),descricao:String(input.descricao||'').slice(0,3000),atributo:a,tarefas_json:JSON.stringify(cleanTasks_(input.tasks,a)),medicoes_json:JSON.stringify(listMeasurements_(input.measurements)),referencias:String(input.referencias||'').slice(0,3000),ativo:input.ativo!==false,atualizado_em:now};const pref=input.schedule!==undefined?routinePref_(input.schedule):null;write_('Missoes',record,old);if(pref)routineSavePref_(email,'mission',record.id,pref);}
+else if(kind==='campaign'){old=input.id?owned_('Campanhas',input.id,email):null;let missions=input.missions||[];if(!missions.length||missions.length>30||new Set(missions).size!==missions.length)throw new Error('Selecione missões distintas.');missions.forEach(id=>{if(!owned_('Missoes',id,email).ativo)throw new Error('Missão arquivada.');});if(!['open','closed'].includes(input.tipo))throw new Error('Tipo inválido.');record={id:old?.id||id_(),owner:email,titulo:str_(input.titulo),descricao:String(input.descricao||'').slice(0,3000),atributo:attr_(input.atributo),tipo:input.tipo,intervalo_dias:input.tipo==='open'?Math.floor(num_(input.intervalo_dias,1,365)):0,missoes_json:JSON.stringify(missions),medicoes_json:JSON.stringify(listMeasurements_(input.measurements)),ativo:input.ativo!==false,atualizado_em:now};const pref=input.schedules!==undefined?routineCampaignPrefs_(input.schedules,missions):null;write_('Campanhas',record,old);if(pref)routineSavePref_(email,'campaign',record.id,pref);}
 else if(kind==='goal'){let c=requireChar_(email);let m=by_('Caracteristicas',input.caracteristica_id);if(!m||m.tipo!=='number'||!m.ativo)throw new Error('Meta numérica inválida.');old=table_('Metas').find(r=>r.personagem_id===c.id&&r.caracteristica_id===m.id);record={id:old?.id||id_(),personagem_id:c.id,caracteristica_id:m.id,valor_alvo:num_(input.valor_alvo,0,1e9),unidade:m.unidade,atualizado_em:now};write_('Metas',record,old);}else throw new Error('Tipo inválido.');const actor=kind==='character'?record:char_(email);if(actor){const changed=!old||Object.keys(record).some(k=>!['atualizado_em','criado_em'].includes(k)&&String(old[k]??'')!==String(record[k]??''));if(changed)activityLog_(actor,kind,!!old,record.id);}return record.id;});}
 function missionSnapshot_(m){return {title:m.titulo,description:m.descricao,attribute:m.atributo,tasks:json_(m.tarefas_json),measurements:json_(m.medicoes_json),references:m.referencias,shareTitle:json_(m.tarefas_json).every(t=>t.shareTitle===true)};}
 function instance_(id,c,m,camp,order,cycle,due,snap){if(by_('Instancias',id))return;write_('Instancias',{id,personagem_id:c.id,campanha_id:camp?.id||'',missao_id:m,ordem:order,ciclo:cycle,disponivel_em:due,snapshot_json:JSON.stringify(snap),criado_em:now_()});}
-function start(kind,id){let email=auth_();return lock_(()=>{let c=requireChar_(email),group=id_();if(kind==='mission'){let m=owned_('Missoes',id,email);if(!m.ativo)throw new Error('Arquivada');let st=stateFor_(c),pending=st.instances.find(r=>r.missao_id===m.id&&!r.campanha_id&&!r.snapshot.campaign&&!st.done.has(r.id));if(pending)return pending.id;instance_(group,c,m.id,null,0,1,now_(),missionSnapshot_(m));}else if(kind==='campaign'){let camp=owned_('Campanhas',id,email);if(!camp.ativo)throw new Error('Arquivada');let missions=json_(camp.missoes_json).map(x=>owned_('Missoes',x,email));if(missions.some(m=>!m.ativo))throw new Error('Missão arquivada na campanha.');let batch=missions.map(m=>({id:m.id,snapshot:missionSnapshot_(m)}));let cfg={id:camp.id,title:camp.titulo,type:camp.tipo,interval:camp.intervalo_dias,measurements:json_(camp.medicoes_json),group,batch};if(batch.some(m=>JSON.stringify({...m.snapshot,campaign:cfg}).length>45000))throw new Error('Campanha longa demais. Divida em campanhas menores.');batch.forEach((m,i)=>instance_(group+':1:'+i,c,m.id,camp,i,1,now_(),{...m.snapshot,campaign:cfg}));}else throw new Error('Tipo inválido');return group;});}
+function start(kind,id){let email=auth_();return lock_(()=>{let c=requireChar_(email),group=id_();if(kind==='mission'){let m=owned_('Missoes',id,email);if(!m.ativo)throw new Error('Arquivada');let st=stateFor_(c),pending=st.instances.find(r=>r.missao_id===m.id&&!r.campanha_id&&!r.snapshot.campaign&&!st.done.has(r.id)&&new Date(r.disponivel_em)<=new Date());if(pending)return pending.id;instance_(group,c,m.id,null,0,1,now_(),missionSnapshot_(m));}else if(kind==='campaign'){let camp=owned_('Campanhas',id,email);if(!camp.ativo)throw new Error('Arquivada');let missions=json_(camp.missoes_json).map(x=>owned_('Missoes',x,email));if(missions.some(m=>!m.ativo))throw new Error('Missão arquivada na campanha.');let batch=missions.map(m=>({id:m.id,snapshot:missionSnapshot_(m)}));let cfg={id:camp.id,title:camp.titulo,type:camp.tipo,interval:camp.intervalo_dias,measurements:json_(camp.medicoes_json),group,batch};if(batch.some(m=>JSON.stringify({...m.snapshot,campaign:cfg}).length>45000))throw new Error('Campanha longa demais. Divida em campanhas menores.');batch.forEach((m,i)=>instance_(group+':1:'+i,c,m.id,camp,i,1,now_(),{...m.snapshot,campaign:cfg}));}else throw new Error('Tipo inválido');return group;});}
 function eventRows_(c){return table_('Eventos').filter(e=>e.personagem_id===c.id).map(e=>({...e,payload:json_(e.payload_json)}));}
 // Durable cancellation without deleting snapshots, task records or XP.
 function cancellationMap_(events){
@@ -1026,7 +1026,7 @@ function cancellationMap_(events){
  return {rows,groups};
 }
 function stateFor_(c){let events=eventRows_(c);const cancelled=cancellationMap_(events);let instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));let done=new Set(events.filter(e=>e.payload.missionDone).map(e=>e.instancia_id));
-for(let r of instances){let a=r.snapshot.campaign;if(!a||a.type!=='open'||r.ordem!==0||cancelled.groups.has(a.group)||!by_('Campanhas',a.id)?.ativo)continue;let last=instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo);if(last.length!==a.batch.length||!last.every(x=>done.has(x.id)))continue;let end=events.filter(e=>last.some(x=>x.id===e.instancia_id)&&e.payload.missionDone).map(e=>e.data_hora).sort().pop();let due=new Date(new Date(end).getTime()+a.interval*86400000).toISOString();a.batch.forEach((m,i)=>instance_(a.group+':'+(r.ciclo+1)+':'+i,c,m.id,a,i,r.ciclo+1,due,{...m.snapshot,campaign:a}));}
+for(let r of instances){let a=r.snapshot.campaign;if(!a||a.type!=='open'||a.calendarManaged||r.ordem!==0||cancelled.groups.has(a.group)||!by_('Campanhas',a.id)?.ativo)continue;let last=instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo);if(last.length!==a.batch.length||!last.every(x=>done.has(x.id)))continue;let end=events.filter(e=>last.some(x=>x.id===e.instancia_id)&&e.payload.missionDone).map(e=>e.data_hora).sort().pop();let due=new Date(new Date(end).getTime()+a.interval*86400000).toISOString();a.batch.forEach((m,i)=>instance_(a.group+':'+(r.ciclo+1)+':'+i,c,m.id,a,i,r.ciclo+1,due,{...m.snapshot,campaign:a}));}
 instances=table_('Instancias').filter(r=>r.personagem_id===c.id).map(r=>({...r,snapshot:JSON.parse(r.snapshot_json)}));const cancelledInstances=instances.filter(r=>!done.has(r.id)&&cancelled.rows.has(r.id)).map(r=>({...r,cancelled_em:cancelled.rows.get(r.id)}));
 return {events,instances:instances.filter(r=>done.has(r.id)||!cancelled.rows.has(r.id)),done,cancelledInstances,cancelled:cancelled.rows};}
 function cancelMission(instanceId,scope='mission'){
@@ -1077,7 +1077,7 @@ function recordSeries(instanceId,taskId,input){
 function completionEvent_(ctx,t,input,missionDone,conf){
  const {c,s,r,a}=ctx;
  if(t.domain==='physical'&&input.confirmPhysical!==true)throw new Error('Confirme que a atividade é adequada à sua condição ou pause a missão.');
- const campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));
+ const campaignDone=missionDone&&a&&!a.partial&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));
  const xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));
  const recorded=recordedSeries_(s.events,r.id,t.id),mode=repetitionMode(t);
  const total=recorded.reduce((n,e)=>n+e.payload.reps,0);
@@ -1136,7 +1136,7 @@ function completeMission(instanceId,input){
  });
 }
 function measure(id,value){let e=auth_();return lock_(()=>{let c=requireChar_(e),measures=measurementValues_([id],{[id]:value},'manual');write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:'',tipo:'measurement',alvo_id:id,data_hora:now_(),payload_json:JSON.stringify({measures})});return true;});}
-function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set(),cancelledInstances:[]};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}},config=config_();s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,cancelledInstances:s.cancelledInstances||[],events:s.events,done:[...s.done],xp,levels:xpLevels_(xp,config),goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config,starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
+function getState(){let email=auth_();return lock_(()=>{let c=char_(email),s=c?stateFor_(c):{events:[],instances:[],done:new Set(),cancelledInstances:[]};let myMissions=table_('Missoes').filter(r=>r.owner===email),myCampaigns=table_('Campanhas').filter(r=>r.owner===email);let xp={general:0,attribute:{},skill:{}},config=config_();s.events.forEach(e=>{xp.general+=e.payload.general||0;(e.payload.xp||[]).forEach(x=>{xp[x.type][x.id]=(xp[x.type][x.id]||0)+x.xp;});});return {routine:c?routineState_(email,c):{prefs:{},invites:[]},planning:c?planningState_(c,s):{rows:[],emailEnabled:false},character:c||null,attributes:SEED.Atributos.slice(1).map(r=>({id:r[0],nome:r[1],icone:r[2]})),difficulties:SEED.Dificuldades.slice(1).map(r=>({id:r[0],nome:r[1],multiplicador:r[2]})),skills:table_('Habilidades'),metrics:table_('Caracteristicas'),missions:myMissions,campaigns:myCampaigns,instances:s.instances,cancelledInstances:s.cancelledInstances||[],events:s.events,done:[...s.done],xp,levels:xpLevels_(xp,config),goals:c?table_('Metas').filter(r=>r.personagem_id===c.id):[],config,starter:STARTER_MISSIONS.map(m=>({id:m.id,titulo:m.titulo,descricao:m.descricao,physical:m.tasks.some(t=>t.domain==='physical'),count:m.tasks.length,school:m.school||'Introdução',installed:!!c&&myMissions.some(x=>x.id==='starter:'+c.id+':'+m.id)})),starterCampaigns:STARTER_CAMPAIGNS.map(camp=>({id:camp.id,titulo:camp.titulo,descricao:camp.descricao,tipo:camp.tipo,intervalo:camp.intervalo_dias,count:camp.missions.length,installed:!!c&&myCampaigns.some(x=>x.id==='starter-campaign:'+c.id+':'+camp.id)})),social:c?socialState_(c,email):{peers:[],timeline:[],activity:[]}};});}
 
 function socialSheet_(){
   const ss=db_(),name='Interacoes',headers=SEED[name][0];
@@ -1173,7 +1173,7 @@ function setSocialEmail(enabled){
 }
 function socialNotify_(sender,recipient,type){
   try{
-    const labels={kiss:'enviou um beijo',hug:'enviou um abraço',cheer:'enviou um incentivo',message:'enviou uma mensagem',challenge:'enviou um desafio',achievement:'compartilhou uma conquista',accepted:'aceitou seu desafio',declined:'recusou seu desafio'};
+    const labels={kiss:'enviou um beijo',hug:'enviou um abraço',cheer:'enviou um incentivo',message:'enviou uma mensagem',challenge:'enviou um desafio',achievement:'compartilhou uma conquista',accepted:'aceitou seu desafio',declined:'recusou seu desafio',routine:'enviou um convite de rotina'};
     const to=String(recipient.email||'').trim().toLowerCase();
     const allow=(PropertiesService.getScriptProperties().getProperty('ALLOWED_EMAILS')||'').toLowerCase().split(',').map(x=>x.trim());
     if(!labels[type]||!to||!allow.includes(to)||recipient.ativo!==true||to===String(sender.email).toLowerCase()||!socialEmailEnabled_(recipient))return 'skipped';
@@ -2338,6 +2338,176 @@ function planEligible_(p,inst,st,now){
  if(a?.type==='closed'&&st.instances.some(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===inst.ciclo&&x.ordem<inst.ordem&&!st.done.has(x.id)))return false;
  return true;
 }
+
+/* v1.2 — reusable calendar routines. Existing sheet headers remain unchanged. */
+SEED.Rotinas=[['id','owner','kind','recipient','status','data','created']];
+function routineSheet_(){
+ const ss=db_(),h=SEED.Rotinas[0];let sh=ss.getSheetByName('Rotinas');if(!sh)sh=ss.insertSheet('Rotinas');
+ if(!sh.getLastRow()){sh.getRange(1,1,1,h.length).setValues([h]);sh.setFrozenRows(1);}
+ else if(sh.getRange(1,1,1,h.length).getValues()[0].join('|')!==h.join('|'))throw Error('Cabeçalhos incompatíveis: Rotinas');
+ return sh;
+}
+function routineRows_(){routineSheet_();return table_('Rotinas');}
+function routinePref_(p){
+ p=p||{};const duration=p.duration===''||p.duration==null?'':Number(p.duration),time=String(p.time||'');
+ if(duration!==''&&(!Number.isInteger(duration)||duration<1||duration>1440))throw Error('Duração de 1 a 1440 minutos.');
+ if(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('Horário ideal inválido.');
+ return {duration,time,...(p.agenda!==undefined?{agenda:p.agenda===true,popup:planMinute_(p.popup),email_min:planMinute_(p.email_min)}:{})};
+}
+function routineCampaignPrefs_(input,ids){
+ const out={};for(const id of ids)if(input?.[id])out[id]=routinePref_(input[id]);return out;
+}
+function routineSavePref_(email,kind,id,data){
+ const key='pref:'+kind+':'+id,old=routineRows_().find(r=>r.id===key&&r.owner===email);
+ write_('Rotinas',{id:key,owner:email,kind:'pref',recipient:'',status:'active',data:JSON.stringify(data),created:now_()},old);
+}
+function routineNorm_(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function routinePreset_(camp,missions){
+ if(routineNorm_(camp.titulo).trim()!=='exercicios diarios')return {};
+ const out={};for(const m of missions){const n=routineNorm_(m.titulo);
+ if(n.startsWith('mobilidade'))out[m.id]={duration:15,time:'18:00',agenda:true,popup:'',email_min:30};
+ else if(n.startsWith('aerobica'))out[m.id]={duration:15,time:'18:15',agenda:true,popup:'',email_min:''};
+ else if(n.startsWith('forca'))out[m.id]={duration:30,time:'18:30',agenda:true,popup:'',email_min:''};
+ }return out;
+}
+function routineState_(email,c){
+ const rows=routineRows_(),prefs={};for(const r of rows)if(r.kind==='pref'&&r.owner===email)prefs[r.id.slice(5)]=JSON.parse(r.data);
+ const missions=table_('Missoes').filter(m=>m.owner===email),camps=table_('Campanhas').filter(m=>m.owner===email);
+ for(const camp of camps){const key='campaign:'+camp.id,preset=routinePreset_(camp,missions.filter(m=>json_(camp.missoes_json).includes(m.id)));if(Object.keys(preset).length)prefs[key]={...preset,...(prefs[key]||{})};}
+ const peers=new Map(socialPeers_(email).map(p=>[p.email,p.nome]));
+ const invites=rows.filter(r=>r.kind==='invite'&&(r.owner===email||r.recipient===email)).map(r=>({id:r.id,incoming:r.recipient===email,peer:peers.get(r.recipient===email?r.owner:r.recipient)||'Companhia',status:r.status,...JSON.parse(r.data)}));
+ return {prefs,invites};
+}
+function routineDate_(d){d=String(d||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d)throw Error('Data inválida.');return d;}
+function routineShift_(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);}
+function routineLocal_(iso){return new Date(Date.parse(iso)-3*3600000).toISOString().slice(0,16);}
+function routineIso_(d,time){return planDate_(new Date(d+'T'+time+':00-03:00').toISOString());}
+function routineRepeat_(unit){if(!['day','week','month'].includes(unit))throw Error('Recorrência inválida.');return unit;}
+function routineCount_(n,max){n=Number(n);if(!Number.isInteger(n)||n<1||n>max)throw Error('Quantidade de repetições: 1 a '+max+'.');return n;}
+function routineStep_(date,unit,n){
+ if(unit!=='month')return routineShift_(date,n*(unit==='week'?7:1));
+ const d=new Date(date.slice(0,7)+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);
+ const month=d.toISOString().slice(0,7),day=Number(date.slice(8)),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+ return month+'-'+String(Math.min(day,last)).padStart(2,'0');
+}
+function routineId_(input){const id=String(input.requestId||'');if(!/^p[a-z0-9-]{12,80}$/.test(id))throw Error('Identificador de rotina inválido.');return id;}
+function routineDefinition_(m){return {id:m.id,titulo:m.titulo,descricao:m.descricao,atributo:m.atributo,tarefas_json:m.tarefas_json,medicoes_json:m.medicoes_json,referencias:m.referencias,ativo:true};}
+function routinePack_(email,c,from,to,onlyId=''){
+ from=routineDate_(from);to=routineDate_(to);if(to<=from||Date.parse(to)-Date.parse(from)>32*86400000)throw Error('Selecione até um mês.');
+ const st=stateFor_(c),instances=new Map([...st.instances,...st.cancelledInstances].map(r=>[r.id,r])),missions={},campaigns={},prefs=routineState_(email,c).prefs;
+ const allM=new Map(table_('Missoes').filter(m=>m.owner===email).map(m=>[m.id,m])),allC=new Map(table_('Campanhas').filter(m=>m.owner===email).map(m=>[m.id,m]));
+ const takeMission=(id,snap)=>{if(missions[id])return;const m=allM.get(id);if(m)missions[id]=routineDefinition_(m);
+ else if(snap)missions[id]={id,titulo:snap.title,descricao:snap.description||'',atributo:snap.attribute,tarefas_json:JSON.stringify(snap.tasks),medicoes_json:JSON.stringify(snap.measurements||[]),referencias:snap.references||'',ativo:true};else throw Error('Modelo de missão indisponível.');};
+ const items=[];
+ for(const p of planRows_(c)){if(p.status==='cancelled'||(onlyId&&p.id!==onlyId))continue;const start=routineLocal_(p.inicio);if(start.slice(0,10)<from||start.slice(0,10)>=to)continue;
+  const r=instances.get(p.instancia_id);if(!r||r.cancelled_em)continue;
+  takeMission(r.missao_id,r.snapshot);const camp=r.snapshot.campaign,def=camp&&allC.get(camp.id);
+  if(def&&!campaigns[def.id]){const ids=json_(def.missoes_json);ids.forEach(id=>takeMission(id,camp.batch?.find(x=>x.id===id)?.snapshot));
+   campaigns[def.id]={id:def.id,titulo:def.titulo,descricao:def.descricao,atributo:def.atributo,tipo:def.tipo,intervalo_dias:def.intervalo_dias,missoes_json:def.missoes_json,medicoes_json:def.medicoes_json,ativo:true};}
+  items.push({missionId:r.missao_id,campaignId:def?.id||'',group:camp&&def?camp.group:'',order:r.ordem||0,start,duration:Math.round((Date.parse(p.fim)-Date.parse(p.inicio))/60000),agenda:p.agenda===true,popup:p.popup,email_min:p.email_min});
+ }
+ if(!items.length)throw Error('Nenhum compromisso neste período.');
+ const selectedPrefs=Object.fromEntries(Object.entries(prefs).filter(([key])=>key.startsWith('mission:')?Object.prototype.hasOwnProperty.call(missions,key.slice(8)):key.startsWith('campaign:')&&Object.prototype.hasOwnProperty.call(campaigns,key.slice(9))));
+ return {from,to,missions,campaigns,prefs:selectedPrefs,items:items.sort((a,b)=>a.start.localeCompare(b.start))};
+}
+function routineImport_(email,c,pack){
+ const mapM={},mapC={},allM=table_('Missoes'),allC=table_('Campanhas');
+ for(const m of Object.values(pack.missions)){const id='shared:'+c.id+':'+m.id;mapM[m.id]=id;const old=allM.find(x=>x.id===id);
+  if(!old){const tasks=json_(m.tarefas_json).map(t=>({...t,shareTitle:false}));write_('Missoes',{...m,id,owner:email,tarefas_json:JSON.stringify(tasks),atualizado_em:now_()});const p=pack.prefs['mission:'+m.id];if(p)routineSavePref_(email,'mission',id,routinePref_(p));}
+  else if(old.owner!==email)throw Error('Modelo indisponível.');
+ }
+ for(const ca of Object.values(pack.campaigns)){const id='shared:'+c.id+':'+ca.id;mapC[ca.id]=id;const old=allC.find(x=>x.id===id);
+  if(!old){const members=json_(ca.missoes_json).map(mid=>mapM[mid]);write_('Campanhas',{...ca,id,owner:email,missoes_json:JSON.stringify(members),atualizado_em:now_()});const p=pack.prefs['campaign:'+ca.id];if(p)routineSavePref_(email,'campaign',id,Object.fromEntries(Object.entries(p).filter(([mid])=>mapM[mid]).map(([mid,v])=>[mapM[mid],routinePref_(v)])));}
+  else if(old.owner!==email)throw Error('Campanha indisponível.');
+ }
+ return {mapM,mapC};
+}
+function routineSchedule_(email,c,pack,input,mappings=null){
+ const request=routineId_(input),target=routineDate_(input.target),unit=routineRepeat_(input.unit||'day'),every=routineCount_(input.every||1,365),count=routineCount_(input.count||1,120);
+ if(pack.items.length*count>120)throw Error('Até 120 compromissos por operação. Reduza o número de repetições.');
+ const maps=mappings||{mapM:Object.fromEntries(Object.keys(pack.missions).map(id=>[id,id])),mapC:Object.fromEntries(Object.keys(pack.campaigns).map(id=>[id,id]))};
+ const models=new Map(table_('Missoes').filter(m=>m.owner===email).map(m=>[m.id,m])),camps=new Map(table_('Campanhas').filter(m=>m.owner===email).map(m=>[m.id,m]));
+ const st=stateFor_(c),instById=new Map([...st.instances,...st.cancelledInstances].map(r=>[r.id,r])),plans=planRows_(c),allPlanIds=new Set(table_('Agendamentos').map(p=>p.id));
+ let created=0,skipped=0,conflicts=0,pending=0;const work=[];
+ for(let k=0;k<count;k++){
+  const anchor=routineStep_(target,unit,k*every),groupMap=new Map();
+  for(let i=0;i<pack.items.length;i++){const q=pack.items[i],offset=Math.round((Date.parse(q.start.slice(0,10))-Date.parse(pack.from))/86400000),day=routineShift_(anchor,offset);
+   if(input.period==='month'&&day.slice(0,7)!==anchor.slice(0,7)){skipped++;continue;}
+   const mid=maps.mapM[q.missionId],cid=maps.mapC[q.campaignId],m=models.get(mid),camp=camps.get(cid);
+   if(!m)throw Error('Modelo indisponível: '+q.missionId);
+   const inicio=routineIso_(day,q.start.slice(11)),duration=routineCount_(q.duration,1440),fim=new Date(Date.parse(inicio)+duration*60000).toISOString(),id=request+'-'+k+'-'+i,instId='routine:'+id;
+   if(allPlanIds.has(id)){const existing=plans.find(p=>p.id===id);if(!existing)throw Error('Identificador de rotina indisponível.');skipped++;continue;}
+   if(plans.some(p=>p.status!=='cancelled'&&p.inicio===inicio&&instById.get(p.instancia_id)?.missao_id===mid)){skipped++;continue;}
+   if(plans.some(p=>p.status!=='cancelled'&&p.inicio<fim&&p.fim>inicio))conflicts++;
+   let cfg=null;
+   if(camp&&q.group){
+    if(!groupMap.has(q.group)){
+     const group='routine:'+request+':'+k+':'+pack.items.findIndex(x=>x.group===q.group),selected=pack.items.filter(x=>x.group===q.group),ids=json_(camp.missoes_json),batch=selected.map(x=>{let mm=models.get(maps.mapM[x.missionId]);return {id:mm.id,snapshot:missionSnapshot_(mm)};});
+     cfg={id:camp.id,title:camp.titulo,type:camp.tipo,interval:camp.intervalo_dias,measurements:json_(camp.medicoes_json),group,batch,calendarManaged:true,partial:ids.length!==batch.length};
+     groupMap.set(q.group,cfg);
+    }else cfg=groupMap.get(q.group);
+   }
+   const snap={...missionSnapshot_(m),...(cfg?{campaign:cfg}:{})};if(JSON.stringify(snap).length>45000)throw Error('Campanha longa demais. Divida em campanhas menores.');
+   const due=routineIso_(day,'00:00'),agenda=q.agenda===true,popup=planMinute_(q.popup),email_min=planMinute_(q.email_min);
+   const p={id,personagem_id:c.id,instancia_id:instId,inicio,fim,agenda,popup,email_min,status:'active',event_id:'',sync:agenda?'pending':'off',mail_key:'',mail_status:'',atualizado_em:now_()};
+   const inst={id:instId,personagem_id:c.id,missao_id:mid,campanha_id:cfg?.id||'',ordem:q.order,ciclo:1,disponivel_em:due,snapshot:snap};
+   work.push({p,inst,cfg});plans.push(p);instById.set(instId,inst);allPlanIds.add(id);
+  }
+ }
+ for(const {cfg} of work)if(cfg&&work.filter(w=>w.cfg===cfg).length!==cfg.batch.length)cfg.partial=true;
+ // Validation is complete before any appointment is created. Stable IDs make retries safe.
+ for(const {p,inst,cfg} of work){instance_(inst.id,c,inst.missao_id,cfg,inst.ordem,1,inst.disponivel_em,inst.snapshot);write_('Agendamentos',p);created++;}
+ SpreadsheetApp.flush();const saved=new Map(planRows_(c).map(p=>[p.id,p]));let syncCount=0;
+ for(const {p,inst} of work)if(p.agenda){const row=saved.get(p.id);if(syncCount++<40)syncPlan_(row,inst,false);if(row.sync!=='ok')pending++;}
+ return {created,skipped,conflicts,pending,sync:pending?'error':'ok'};
+}
+function replicateRoutine(input){
+ const email=auth_();return lock_(()=>{const c=requireChar_(email),pack=routinePack_(email,c,input.from,input.to,input.onlyId);return routineSchedule_(email,c,pack,input);});
+}
+function scheduleMissionRoutine(input){
+ const email=auth_();return lock_(()=>{
+  const c=requireChar_(email),m=owned_('Missoes',input.missionId,email);if(!m.ativo)throw Error('Missão arquivada.');
+  const p=routinePref_(input.schedule),from=routineDate_(input.target);if(!p.time||!p.duration)throw Error('Informe horário e duração.');
+  return routineSchedule_(email,c,{from,to:routineShift_(from,1),items:[{missionId:m.id,start:from+'T'+p.time,duration:p.duration,agenda:p.agenda,popup:p.popup,email_min:p.email_min,order:0}],missions:{[m.id]:routineDefinition_(m)},campaigns:{}},input);
+ });
+}
+function scheduleCampaign(input){
+ const email=auth_();return lock_(()=>{
+  const c=requireChar_(email),camp=owned_('Campanhas',input.campaignId,email);if(!camp.ativo)throw Error('Campanha arquivada.');
+  const ids=json_(camp.missoes_json),ms=ids.map(id=>owned_('Missoes',id,email));if(ms.some(m=>!m.ativo))throw Error('Missão arquivada.');const pref=routineCampaignPrefs_(input.schedules,ids);
+  const from=routineDate_(input.target),items=ids.map((id,order)=>{const p=pref[id];if(!p||!p.time||!p.duration)throw Error('Configure todas as missões.');return {missionId:id,campaignId:camp.id,group:camp.id,order,start:from+'T'+p.time,duration:p.duration,agenda:p.agenda===true,popup:p.popup??'',email_min:p.email_min??''};});
+  const sorted=items.slice().sort((a,b)=>a.start.localeCompare(b.start));for(let i=1;i<sorted.length;i++)if(Date.parse(sorted[i-1].start+':00Z')+sorted[i-1].duration*60000>Date.parse(sorted[i].start+':00Z'))throw Error('As missões da campanha têm horários sobrepostos.');
+  if(camp.tipo==='closed'&&items.some((x,i)=>i&&x.start<items[i-1].start))throw Error('A campanha fechada precisa seguir a ordem das missões.');
+  const pack={from,to:routineShift_(from,1),items,missions:Object.fromEntries(ms.map(m=>[m.id,routineDefinition_(m)])),campaigns:{[camp.id]:camp}};
+  const result=routineSchedule_(email,c,pack,input);routineSavePref_(email,'campaign',camp.id,pref);return result;
+ });
+}
+function inviteRoutine(input){
+ const email=auth_();let notify;
+ const result=lock_(()=>{
+  const c=requireChar_(email),peer=socialPeers_(email).find(p=>p.id===input.recipient);if(!peer)throw Error('Companhia indisponível.');
+  const id='invite:'+routineId_(input),rows=routineRows_();const old=rows.find(r=>r.id===id);if(old){if(old.owner!==email||old.recipient!==peer.email)throw Error('Convite indisponível.');return {id};}
+  const pack=routinePack_(email,c,input.from,input.to,input.onlyId),unit=routineRepeat_(input.unit||'day'),period=routineRepeat_(input.period||unit),count=routineCount_(input.count||1,120),every=routineCount_(input.every||1,365),target=routineDate_(input.target);
+  if(pack.items.length*count>120)throw Error('Até 120 compromissos por convite.');
+  const raw=JSON.stringify(pack),chunks=Math.ceil(raw.length/25000);if(chunks>80)throw Error('Rotina grande demais; compartilhe períodos menores.');
+  for(let i=0;i<chunks;i++){const key=id+':'+i,existing=rows.find(r=>r.id===key);if(existing&&existing.owner!==email)throw Error('Convite indisponível.');write_('Rotinas',{id:key,owner:email,kind:'chunk',recipient:peer.email,status:'active',data:raw.slice(i*25000,(i+1)*25000),created:now_()},existing);}
+  write_('Rotinas',{id,owner:email,kind:'invite',recipient:peer.email,status:'pending',data:JSON.stringify({from:pack.from,to:pack.to,target,unit,period,count,every,items:pack.items.length,titles:[...new Set(pack.items.map(x=>pack.missions[x.missionId].titulo))].slice(0,40),chunks}),created:now_()});
+  notify={c,peer};return {id};
+ });
+ if(notify)socialNotify_(notify.c,notify.peer,'routine');return result;
+}
+function respondRoutine(input){
+ const email=auth_();return lock_(()=>{
+  const c=requireChar_(email),rows=routineRows_(),r=rows.find(x=>x.id===input.id&&x.kind==='invite'&&x.recipient===email);if(!r||!socialPeers_(email).some(p=>p.email===r.owner))throw Error('Convite indisponível.');
+  if(r.status!=='pending')return {status:r.status};
+  if(input.accept!==true){write_('Rotinas',{...r,status:'declined'},r);return {status:'declined'};}
+  const cfg=JSON.parse(r.data),parts=Array.from({length:cfg.chunks},(_,i)=>rows.find(x=>x.id===r.id+':'+i&&x.owner===r.owner&&x.recipient===email)?.data);if(parts.some(x=>typeof x!=='string'))throw Error('Convite incompleto.');
+  const pack=JSON.parse(parts.join('')),target=routineDate_(input.target||cfg.target),maps=routineImport_(email,c,pack);
+  const result=routineSchedule_(email,c,pack,{...cfg,target,requestId:'p'+r.id.slice(8)+'-'+c.id.replace(/[^a-z0-9-]/gi,'').toLowerCase()},maps);
+  write_('Rotinas',{...r,status:'accepted'},r);return {...result,status:'accepted'};
+ });
+}
+
 function planningTick_(){
  // Installable triggers run as their creator; never accept a recipient from the client.
  let email=Session.getEffectiveUser().getEmail().toLowerCase(),allow=(PropertiesService.getScriptProperties().getProperty('ALLOWED_EMAILS')||'').toLowerCase().split(',').map(x=>x.trim());
