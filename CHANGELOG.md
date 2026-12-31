@@ -2,6 +2,10 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.5.1] — 31/12/2026
+
+- Corrige conflito de nome-base no Google Apps Script: backend da sala passa a `CommunalRoomBackend.gs`, mantendo `CommunalRoom.html`.
+
 ## [1.5.0] — 31/12/2026
 
 - Sala comunal interativa via Companhia, usando pacote privado do RPG Map Maker, entrada definida no mapa e controles por teclado, toque e botões.

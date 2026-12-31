@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'apps-script/CommunalRoom.html'),'utf8');
-const backend=fs.readFileSync(path.join(root,'apps-script/CommunalRoom.gs'),'utf8');
+const backend=fs.readFileSync(path.join(root,'apps-script/CommunalRoomBackend.gs'),'utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(js);new Function(backend);
 const png='data:image/png;base64,AAAA';
