@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.1.5
+# AvatarUpgrade · v1.1.6
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -15,6 +15,8 @@ A v1.1.3 rebalanceia os níveis geral, de atributos e de habilidades com uma cur
 A v1.1.5 registra progressão de repetições por personagem, missão, movimento e carga: média de conforto, último recorde e próximo patamar opcional. Informe as repetições reais e classifique a sessão como confortável ou exigente no formulário de conclusão. A média usa até cinco sessões confortáveis recentes; o patamar só é exibido após três dias distintos com registros confortáveis recentes, usando a menor referência recente arredondada para baixo + 1. Séries são comparadas por série e medições/repetições livres por sessão; registros antigos contribuem para o recorde, não para uma estimativa de conforto. Não há meta obrigatória ou aumento automático do esforço, nem mudança de XP. Para movimentos sem séries fixas, habilite **Registrar repetições livres** na edição do subitem se ainda não aparecer.
 
 A v1.1.4 oferece conclusão rápida de missões ativas na ficha, agenda, planejamento (inclusive sem horário), lembretes e biblioteca. **Concluir todas** registra as tarefas ainda pendentes de uma vez. Se houver medições ou séries, um formulário único reúne os dados exigidos. A confirmação de atividades físicas continua obrigatória. Cada tarefa conserva seu evento e XP; a conclusão geral é concedida uma única vez.
+
+A v1.1.6 acrescenta **Inserir série** nos exercícios com repetições. Cada série é persistida imediatamente, com repetições, carga opcional e classificação de esforço. O exercício permanece aberto até a conclusão explícita; não se exige atingir a quantidade de séries do modelo quando já há registros individuais. Métricas de repetições da tarefa são somadas automaticamente; XP é atribuído somente na conclusão. O histórico por série é separado de totais antigos por sessão e não é duplicado na conclusão.
 
 ## Acessos
 

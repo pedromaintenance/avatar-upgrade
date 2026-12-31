@@ -1056,25 +1056,48 @@ function completionContext_(instanceId,email){
  return {c,s,r,a,done,pending};
 }
 function repetitionInteger_(v){const n=num_(v,0,10000);if(!Number.isInteger(n))throw Error('Informe repetições inteiras.');return n;}
+function recordedSeries_(events,rid,tid){return events.filter(e=>e.tipo==='series'&&e.instancia_id===rid&&e.alvo_id===tid);}
+function recordSeries(instanceId,taskId,input){
+ const email=auth_();return lock_(()=>{
+  const ctx=completionContext_(instanceId,email),{c,s,r,done}=ctx,t=r.snapshot.tasks.find(x=>x.id===taskId);
+  if(!t||!repetitionMode(t))throw Error('Esta tarefa não registra séries.');
+  const requestId=String(input?.requestId||'');
+  if(!/^[a-zA-Z0-9-]{12,100}$/.test(requestId))throw Error('Identificador de série inválido.');
+  const previous=recordedSeries_(s.events,r.id,t.id);
+  if(previous.some(e=>e.payload.requestId===requestId))return {count:previous.length,alreadySaved:true};
+  if(done.has(t.id))throw Error('Tarefa já concluída.');
+  if(t.domain==='physical'&&input.confirmPhysical!==true)throw Error('Confirme que a atividade foi realizada em condições adequadas.');
+  const reps=repetitionInteger_(input.reps),load=input.load===''||input.load==null?null:num_(input.load,0,100000),effort=input.effort||'';
+  if(!['','comfortable','challenging'].includes(effort))throw Error('Esforço inválido.');
+  if(previous.length>=1000)throw Error('Limite de registros nesta execução atingido.');
+  write_('Eventos',{id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'series',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({requestId,reps,load,repEffort:effort,taskTitle:t.title,missionTitle:r.snapshot.title})});
+  return {count:previous.length+1,alreadySaved:false};
+ });
+}
 function completionEvent_(ctx,t,input,missionDone,conf){
  const {c,s,r,a}=ctx;
  if(t.domain==='physical'&&input.confirmPhysical!==true)throw new Error('Confirme que a atividade é adequada à sua condição ou pause a missão.');
  const campaignDone=missionDone&&a&&s.instances.filter(x=>x.snapshot.campaign?.group===a.group&&x.ciclo===r.ciclo&&x.id!==r.id).every(x=>s.done.has(x.id));
  const xp=t.effects.map(e=>({...e,xp:num_(conf.xp_especifico,0,100000)*DIFF[e.difficulty]}));
- const measures=measurementValues_(t.measurements,input.taskMeasurements,'task');
+ const recorded=recordedSeries_(s.events,r.id,t.id),mode=repetitionMode(t);
+ const total=recorded.reduce((n,e)=>n+e.payload.reps,0);
+ const taskMeasurements={...(input.taskMeasurements||{})};
+ if(recorded.length)for(const id of t.measurements||[])if(['reps','reps-realizadas'].includes(id))taskMeasurements[id]=total;
+ const measures=measurementValues_(t.measurements,taskMeasurements,'task');
  if(missionDone)measures.push(...measurementValues_(r.snapshot.measurements,input.missionMeasurements,'mission'));
  if(campaignDone)measures.push(...measurementValues_(a.measurements,input.campaignMeasurements,'campaign'));
  let sets=[];
- if(t.sets){
+ if(t.sets&&!recorded.length){
   if(!Array.isArray(input.sets)||input.sets.length!==t.sets)throw new Error('Registre todas as séries.');
   sets=input.sets.map(x=>({reps:repetitionInteger_(x.reps),load:x.load===''||x.load==null?null:num_(x.load,0,100000)}));
  }
- const mode=repetitionMode(t),repEffort=input.repEffort||'';
+ const repEffort=input.repEffort||'';
  if(!['','comfortable','challenging'].includes(repEffort))throw Error('Esforço inválido.');
  let actualReps=null,actualLoad=null;
- if(mode==='free'&&input.actualReps!==''&&input.actualReps!=null){actualReps=repetitionInteger_(input.actualReps);if(input.actualLoad!==''&&input.actualLoad!=null)actualLoad=num_(input.actualLoad,0,100000);}
- if(mode==='reps'||mode==='reps-realizadas'){const m=measures.find(x=>x.scope==='task'&&x.id===mode);if(m)repetitionInteger_(m.value);}
- return {id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({...(mode?{repEffort,actualReps,actualLoad}:{}),missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title,mentor:missionDone?mentorFor_(r.snapshot,true):null})};
+ if(mode==='free'&&recorded.length)actualReps=total;
+ else if(mode==='free'&&input.actualReps!==''&&input.actualReps!=null){actualReps=repetitionInteger_(input.actualReps);if(input.actualLoad!==''&&input.actualLoad!=null)actualLoad=num_(input.actualLoad,0,100000);}
+ if((mode==='reps'||mode==='reps-realizadas')&&!recorded.length){const m=measures.find(x=>x.scope==='task'&&x.id===mode);if(m)repetitionInteger_(m.value);}
+ return {id:id_(),personagem_id:c.id,instancia_id:r.id,tipo:'task',alvo_id:t.id,data_hora:now_(),payload_json:JSON.stringify({...(mode?{repEffort,actualReps,actualLoad,seriesCount:recorded.length}:{}),missionDone,campaignDone:!!campaignDone,general:missionDone?num_(conf.xp_geral,0,100000):0,xp,measures,sets,taskTitle:t.title,missionTitle:r.snapshot.title,mentor:missionDone?mentorFor_(r.snapshot,true):null})};
 }
 function complete(instanceId,taskId,input){
  const email=auth_();return lock_(()=>{

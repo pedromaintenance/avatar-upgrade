@@ -2,6 +2,13 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.1.6]
+
+- Inserção individual e persistente de séries, sem concluir o exercício, com repetições reais, carga opcional e esforço.
+- Conclusão individual ou em lote reaproveita as séries já registradas e soma as medições de repetições; XP só na conclusão e sem duplicação.
+- Estatísticas por série e histórico da execução, preservados até em missões canceladas; totais legados por sessão separados.
+- Testes de registro, idempotência, autorização, cancelamento, conclusão e interface.
+
 ## [1.1.5] — 2026-12-30
 
 - Progressão individual de repetições nas fichas da biblioteca e da execução, bem como nos formulários de conclusão individual e em lote. Registros reais de séries, medições de repetições e repetições livres; carga externa opcional e classificação de conforto.
