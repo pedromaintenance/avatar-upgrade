@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'apps-script/CommunalRoom.html'),'utf8');
+const backend=fs.readFileSync(path.join(root,'apps-script/CommunalRoom.gs'),'utf8');
+const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new Function(js);new Function(backend);
+const png='data:image/png;base64,AAAA';
+const makeChar=(id)=>({id,name:id,profile:'rm2003',image:png,characters:Array.from({length:8},(_,slot)=>({slot,name:String(slot)}))});
+const makeNpc=(name,x,y,charset)=>({id:name,name,x,y,graphic:{charset,slot:1,direction:'down',frame:1,animateIdle:true,frameMs:150},movement:{type:'wander',radius:3,stepMs:600}});
+const bundle={format:'avatar-upgrade-room',version:1,name:'Sala',width:24,height:18,tileWidth:16,tileHeight:16,background:png,blocked:[15*24+10],events:[{id:'spawn',name:'Entrada',x:11,y:17,data:{action:'spawn'}},makeNpc('Jude',9,14,'jude'),makeNpc('Casal',17,8,'default')],charsets:['jude','default','pedro','cacau'].map(makeChar)};
+const runtime=new Function(js.slice(0,js.indexOf('const roomUI='))+';return {communalFrame,communalChoice,communalPeerGraphic,communalCanWalk,communalWander,communalPath}')();
+assert.deepEqual(runtime.communalFrame(7,'left',2),{x:264,y:224,w:24,h:32});
+assert.equal(runtime.communalPeerGraphic(bundle,null,bundle.events[2]).charset,'default');
+assert.equal(runtime.communalPeerGraphic(bundle,{sprite:{charset:'cacau',slot:4}},bundle.events[2]).charset,'cacau');
+assert.equal(runtime.communalPeerGraphic(bundle,{sprite:{charset:'pedro',slot:6}},bundle.events[2]).slot,6);
+assert.equal(runtime.communalPeerGraphic(bundle,{sprite:{charset:'bad',slot:0}},bundle.events[2]).charset,'default');
+assert.equal(runtime.communalCanWalk(bundle,10,15),false);
+assert.equal(runtime.communalPath(bundle,{x:11,y:17},{x:9,y:14}).length,5);
+const n=runtime.communalWander(bundle,{event:bundle.events[1],x:9,y:14},()=>0);assert.notDeepEqual([n.x,n.y],[9,14]);
+for(let i=0,actor={event:bundle.events[1],x:9,y:14};i<100;i++){Object.assign(actor,runtime.communalWander(bundle,actor)||{});assert.ok(Math.abs(actor.x-9)+Math.abs(actor.y-14)<=3);assert.ok(runtime.communalCanWalk(bundle,actor.x,actor.y))}
+const f=new Function('bundle','assert',backend+`
+const users=[{id:'p',nome:'Pedro',email:'p'},{id:'c',nome:'Cacau',email:'c'}],props=new Map();
+let user='p',data=[],sheet=null;
+const auth_=()=>user,requireChar_=e=>users.find(c=>c.email===e),socialPeers_=e=>users.filter(c=>c.email!==e),lock_=f=>f();
+const PropertiesService={getScriptProperties:()=>({getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v)})};
+const sh={getLastRow:()=>data.length,getRange:(r,c,n,m)=>({setValues:v=>{data=v},getValues:()=>data.slice(r-1,r-1+n)}),setFrozenRows:()=>{}};
+const db_=()=>({getSheetByName:()=>sheet,insertSheet:()=>sheet=sh});
+assert.equal(getCommunalRoom().bundle,null);
+assert.throws(()=>installCommunalRoom('{}'),/inválido/);
+installCommunalRoom(JSON.stringify(bundle));
+assert.throws(()=>installCommunalRoom(JSON.stringify(bundle)),/instalada/);
+assert.deepEqual(getCommunalRoom().bundle,bundle);
+assert.equal(getCommunalRoomRoster().mine,null);
+assert.throws(()=>saveCommunalSprite({charset:'bad',slot:1}),/inválido/);
+saveCommunalSprite({charset:'pedro',slot:2});
+assert.equal(getCommunalRoomRoster().peer.sprite,null);
+user='c';assert.equal(getCommunalRoomRoster().mine,null);assert.equal(getCommunalRoomRoster().peer.sprite.charset,'pedro');
+saveCommunalSprite({charset:'cacau',slot:3});
+user='p';assert.equal(getCommunalRoomRoster().mine.charset,'pedro');assert.equal(getCommunalRoomRoster().peer.sprite.charset,'cacau');
+user='c';assert.equal(getCommunalRoomRoster().peer.sprite.slot,2);
+`);f(bundle,assert);
+const privatePath=process.argv[2];if(privatePath){const real=JSON.parse(fs.readFileSync(privatePath,'utf8'));new Function(backend+';return roomValidate_')()(real);assert.equal(real.events.find(e=>e.data?.action==='spawn').y,17);assert.equal(real.charsets.length,15);assert.equal(real.events.find(e=>e.name==='Jude').graphic.slot,1);assert.ok(runtime.communalWander(real,{event:real.events.find(e=>e.name==='Jude'),x:9,y:14}));const at=real.events.find(e=>e.name==='Casal');assert.ok(runtime.communalPath(real,{x:11,y:17},{x:at.x,y:at.y}).length)}
+assert.match(fs.readFileSync(path.join(root,'apps-script/Index.html'),'utf8'),/Entrar na sala comunal/);
+console.log('PASS: sprite slicing, private bundle, spawn, NPC radius, fallback, selection isolation and reciprocal visibility');

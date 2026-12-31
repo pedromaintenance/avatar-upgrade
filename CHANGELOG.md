@@ -2,6 +2,13 @@
 
 Registro de releases e mudanças por entrega. Versões intermediárias sem numeração oficial confirmada são consolidadas na 0.9.5; não atribuímos retroativamente números diferentes aos commits. A versão de schema do banco é independente da versão do produto.
 
+## [1.5.0] — 31/12/2026
+
+- Sala comunal interativa via Companhia, usando pacote privado do RPG Map Maker, entrada definida no mapa e controles por teclado, toque e botões.
+- Escolha de sprite persistida por perfil, com biblioteca pesquisável, evento Casal recíproco e fallback do mapa.
+- Jude e Casal animados conforme os movimentos do mapa; atalhos dos eventos para as telas existentes.
+- Arquivo de ativos separado do GitHub público; testes de coordenadas, movimento, persistência, autorização por perfil e fallback.
+
 ## [1.4.1] — 31/12/2026
 
 - Fila de missões: hoje e avulsas em andamento, demais em Planejadas, agrupadas por período, com busca e filtros.

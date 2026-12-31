@@ -1,0 +1,136 @@
+<style>
+#communalRoom{width:min(1050px,96vw);max-width:96vw;max-height:94vh;background:var(--panel,var(--bg));color:var(--ink);border:1px solid var(--line);padding:13px;overflow:auto}
+#communalRoom::backdrop{background:#000a}#communalRoom h2{margin:0;font-size:21px}#communalRoom h3{margin:0 0 6px}
+.room-board{display:grid;grid-template-columns:minmax(0,3fr) minmax(185px,1fr);gap:10px;align-items:start}
+.room-stage{background:#121c22;border:1px solid var(--line);position:relative}.room-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;outline-offset:2px}
+.room-side{display:grid;gap:8px}.room-side .card{padding:8px}.room-dpad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,34px);gap:3px;justify-content:center}.room-dpad button{padding:0}.room-dpad button:first-child{grid-column:2}.room-dpad button:nth-child(2){grid-row:2;grid-column:1}.room-dpad button:nth-child(3){grid-row:2;grid-column:2}.room-dpad button:nth-child(4){grid-row:2;grid-column:3}
+.room-select{display:grid;grid-template-columns:repeat(auto-fill,minmax(87px,1fr));gap:5px;max-height:54vh;overflow:auto;padding:3px}.room-select button{display:grid;justify-items:center;gap:4px;padding:5px;font-size:10px;word-break:break-word}.room-select canvas{width:48px;height:64px;image-rendering:pixelated}.room-select button[aria-pressed=true]{border-color:var(--accent);outline:1px solid var(--accent)}.room-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.room-legend span{padding:3px 5px;border:1px solid var(--line)}.room-text{min-height:1.4em;display:block}
+@media(max-width:640px){#communalRoom{padding:7px;width:98vw;max-width:98vw;max-height:95vh}.room-board{grid-template-columns:1fr}.room-side{grid-template-columns:1fr 1fr}.room-side .room-actions{grid-column:1/-1}.room-select{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}.room-dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,38px)}}
+</style>
+<dialog id="communalRoom" aria-labelledby="roomTitle"><div class="row between"><h2 id="roomTitle">Sala comunal</h2><button data-room="exit">Sair</button></div><div id="roomContent"></div></dialog>
+<script>
+/* Pixel room runtime: RPG Map Maker coordinates and RM2003 4x2 charset layout. */
+const ROOM_DIRS=['up','right','down','left'];
+const ROOM_DELTAS=[[0,-1],[1,0],[0,1],[-1,0]];
+function communalFrame(slot,dir,frame){return {x:slot%4*72+frame*24,y:Math.floor(slot/4)*128+ROOM_DIRS.indexOf(dir)*32,w:24,h:32}}
+function communalChoice(bundle,pick){return pick&&Number.isInteger(pick.slot)&&pick.slot>=0&&pick.slot<8&&bundle.charsets.some(c=>c.id===pick.charset)?{charset:pick.charset,slot:pick.slot}:null}
+function communalPeerGraphic(bundle,peer,event){return {...event.graphic,...(communalChoice(bundle,peer?.sprite)||{})}}
+function communalCanWalk(bundle,x,y){return x>=0&&x<bundle.width&&y>=0&&y<bundle.height&&!bundle.blocked.includes(y*bundle.width+x)}
+function communalPath(bundle,from,to){
+ const key=(x,y)=>y*bundle.width+x,start=key(from.x,from.y),target=key(to.x,to.y);
+ if(!communalCanWalk(bundle,to.x,to.y))return [];
+ const prev=new Map([[start,null]]),queue=[start];
+ for(let k=0;k<queue.length;k++){const p=queue[k];if(p===target)break;for(const [dx,dy] of ROOM_DELTAS){const x=p%bundle.width+dx,y=Math.floor(p/bundle.width)+dy,n=key(x,y);if(communalCanWalk(bundle,x,y)&&!prev.has(n)){prev.set(n,p);queue.push(n)}}}
+ if(!prev.has(target))return [];
+ const path=[];for(let p=target;p!==start;p=prev.get(p))path.unshift({x:p%bundle.width,y:Math.floor(p/bundle.width)});return path;
+}
+function communalWander(bundle,actor,random=Math.random){
+ const radius=Math.max(0,Math.min(12,Number(actor.event.movement?.radius)||0)),o=actor.event;
+ const opts=ROOM_DELTAS.map(([dx,dy],i)=>({x:actor.x+dx,y:actor.y+dy,dir:ROOM_DIRS[i]})).filter(p=>Math.abs(p.x-o.x)+Math.abs(p.y-o.y)<=radius&&communalCanWalk(bundle,p.x,p.y));
+ return opts.length?opts[Math.min(opts.length-1,Math.floor(random()*opts.length))]:null;
+}
+const roomUI={epoch:0,assets:null,roster:null,images:new Map(),player:null,npcs:[],raf:0,poll:0,keys:new Set(),path:[],next:0,selected:null,pending:false};
+const roomDialog=document.getElementById('communalRoom'),roomContent=document.getElementById('roomContent');
+function communalStop(){roomUI.epoch++;cancelAnimationFrame(roomUI.raf);clearInterval(roomUI.poll);roomUI.keys.clear();roomUI.path=[];roomUI.pending=false;roomUI.assets=null;roomUI.images.clear();roomUI.player=null;roomUI.npcs=[];roomUI.roster=null}
+roomDialog.addEventListener('close',()=>{if(!roomDialog.open)communalStop()});
+function communalStatus(msg){const n=document.getElementById('roomStatus');if(n)n.textContent=msg}
+function communalLoadImage(data,w,h){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>im.naturalWidth===w&&im.naturalHeight===h?resolve(im):reject(Error('Dimensão de imagem incompatível.'));im.onerror=()=>reject(Error('Imagem da sala inválida.'));im.src=data})}
+async function communalOpen(){
+ if(roomDialog.open)return;communalStop();const epoch=roomUI.epoch;roomDialog.showModal();roomContent.textContent='Carregando sala…';
+ try {
+  const r=await call('getCommunalRoom');if(epoch!==roomUI.epoch||!roomDialog.open)return;
+  if(!r.bundle){communalInstallView();return}
+  roomUI.assets=r.bundle;roomUI.roster=r;
+  const entries=await Promise.all([communalLoadImage(r.bundle.background,r.bundle.width*16,r.bundle.height*16).then(im=>['background',im]),...r.bundle.charsets.map(c=>communalLoadImage(c.image,288,256).then(im=>[c.id,im]))]);
+  if(epoch!==roomUI.epoch||!roomDialog.open)return;
+  roomUI.images=new Map(entries);
+  if(!communalChoice(r.bundle,r.mine))communalPicker();else communalStart();
+ }catch(e){if(epoch===roomUI.epoch)roomContent.textContent=e.message||String(e)}
+}
+function communalInstallView(){
+ roomContent.innerHTML='<div class="card"><h3>Instalar sala comunal</h3><p>Importe o pacote privado Sala_Comunal_AvatarUpgrade.json preparado a partir do mapa e dos bancos. É necessário apenas uma vez para a Companhia.</p><input id="roomFile" type="file" accept=".json,application/json"><button data-room="install" class="primary">Instalar</button><small id="roomStatus" role="status"></small></div>';
+}
+function communalDrawSprite(ctx,g,x,y,frame,dir){
+ const im=roomUI.images.get(g?.charset);if(!im)return;const f=communalFrame(g.slot,dir||g.direction||'down',frame);ctx.drawImage(im,f.x,f.y,f.w,f.h,x,y,24,32);
+}
+function communalPicker(){
+ cancelAnimationFrame(roomUI.raf);clearInterval(roomUI.poll);roomUI.keys.clear();roomUI.path=[];
+ const b=roomUI.assets;roomUI.selected=communalChoice(b,roomUI.roster.mine);
+ roomContent.innerHTML='<h3>Escolha seu personagem da sala</h3><p>Seu sprite fica vinculado ao seu perfil. A outra pessoa verá a sua escolha no evento Casal.</p><div class="row"><label>Biblioteca <select id="roomCategory"><option value="">Todos</option>'+b.charsets.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select></label><input id="roomSearch" placeholder="Pesquisar personagem" aria-label="Pesquisar personagem"></div><div id="roomSprites" class="room-select"></div><div class="row"><button data-room="save" class="primary" '+(roomUI.selected?'':'disabled')+'>Confirmar personagem</button>'+(roomUI.player?'<button data-room="resume">Voltar à sala</button>':'')+'<small id="roomStatus" role="status"></small></div>';
+ document.getElementById('roomCategory').addEventListener('change',communalRenderPicker);document.getElementById('roomSearch').addEventListener('input',communalRenderPicker);communalRenderPicker();
+}
+function communalRenderPicker(){
+ const b=roomUI.assets,category=document.getElementById('roomCategory').value,q=document.getElementById('roomSearch').value.toLowerCase().trim(),box=document.getElementById('roomSprites');box.replaceChildren();
+ for(const c of b.charsets){if(category&&category!==c.id)continue;for(const p of c.characters){if(q&&!(c.name+' '+p.name).toLowerCase().includes(q))continue;const button=document.createElement('button');button.dataset.room='pick';button.dataset.charset=c.id;button.dataset.slot=p.slot;button.setAttribute('aria-pressed',String(roomUI.selected?.charset===c.id&&roomUI.selected?.slot===p.slot));const cv=document.createElement('canvas');cv.width=24;cv.height=32;cv.getContext('2d').imageSmoothingEnabled=false;communalDrawSprite(cv.getContext('2d'),{charset:c.id,slot:p.slot},0,0,1,'down');const name=document.createElement('span');name.textContent=p.name;button.append(cv,name);box.append(button);}}
+}
+function communalStart(){
+ const b=roomUI.assets,spawn=b.events.find(e=>e.data?.action==='spawn');if(!communalChoice(b,roomUI.roster.mine)){communalPicker();return}
+ if(!roomUI.player){roomUI.player={x:spawn.x,y:spawn.y,dir:'up',moved:0};roomUI.npcs=b.events.filter(e=>e.graphic).map(e=>({event:e,x:e.x,y:e.y,dir:e.graphic.direction,next:performance.now()+Math.max(150,e.movement?.stepMs||600),moved:0}))}
+ const locations=[...new Map(b.events.filter(e=>e.data?.action&&e.data.action!=='spawn').map(e=>[e.data.action,e])).values()];
+ roomContent.innerHTML='<div class="room-board"><section><div class="room-stage"><canvas id="roomCanvas" tabindex="0" aria-label="Mapa da sala, use setas ou toque para andar" width="'+b.width*16+'" height="'+b.height*16+'"></canvas></div><div class="room-legend"><span>Você: '+esc(roomUI.roster.name)+'</span><span>Jude</span><span id="roomPeerLabel"></span></div></section><aside class="room-side"><div class="card"><h3>Movimento</h3><div class="room-dpad"><button data-room="move" data-dir="up" aria-label="Cima">↑</button><button data-room="move" data-dir="left" aria-label="Esquerda">←</button><button data-room="move" data-dir="down" aria-label="Baixo">↓</button><button data-room="move" data-dir="right" aria-label="Direita">→</button></div><button data-room="interact">Interagir (E)</button><small>Setas / WASD, ou toque no mapa.</small></div><div class="card"><h3>Personagem</h3><button data-room="change">Trocar sprite</button><small id="roomStatus" class="room-text" role="status"></small></div><div class="card room-actions"><h3>Locais</h3>'+locations.map(e=>'<button data-room="goto" data-id="'+esc(e.id)+'">'+esc(e.name)+'</button>').join('')+'</div></aside></div>';
+ communalPeerLabel();
+ const cv=document.getElementById('roomCanvas');cv.addEventListener('click',communalClickMap);cv.focus();
+ roomUI.next=performance.now();cancelAnimationFrame(roomUI.raf);roomUI.raf=requestAnimationFrame(communalTick);clearInterval(roomUI.poll);const epoch=roomUI.epoch;
+ roomUI.poll=setInterval(async()=>{try{const roster=await call('getCommunalRoomRoster');if(roomUI.epoch===epoch&&roomDialog.open&&document.getElementById('roomCanvas')){roomUI.roster=roster;communalPeerLabel()}}catch(e){if(roomUI.epoch===epoch)communalStatus('Não foi possível atualizar a Companhia.')}},15000);
+}
+function communalPeerLabel(){const n=document.getElementById('roomPeerLabel');if(n){const p=roomUI.roster.peer;n.textContent=(p?.name||'Casal')+(communalChoice(roomUI.assets,p?.sprite)?' · sprite escolhido':' · sprite padrão')}}
+function communalStep(dir,time=performance.now()){
+ const a=roomUI.player,b=roomUI.assets,i=ROOM_DIRS.indexOf(dir);if(i<0||!a)return false;
+ a.dir=dir;const [dx,dy]=ROOM_DELTAS[i],x=a.x+dx,y=a.y+dy;if(!communalCanWalk(b,x,y))return false;
+ a.x=x;a.y=y;a.moved=time;
+ const e=b.events.find(e=>e.x===x&&e.y===y&&e.trigger==='step'&&e.data?.action!=='spawn');if(e)communalActivate(e);return true;
+}
+function communalTick(time){
+ if(!roomDialog.open||!document.getElementById('roomCanvas'))return;
+ const b=roomUI.assets,p=roomUI.player;
+ if(time>=roomUI.next){roomUI.next=time+125;const key=[...roomUI.keys].pop();if(key){roomUI.path=[];communalStep(key,time)}else if(roomUI.path.length){const to=roomUI.path.shift(),i=ROOM_DELTAS.findIndex(([x,y])=>p.x+x===to.x&&p.y+y===to.y);if(i>=0)communalStep(ROOM_DIRS[i],time);else roomUI.path=[];}}
+ if(!roomDialog.open)return;
+ for(const a of roomUI.npcs){if(a.event.movement?.type==='wander'&&time>=a.next){a.next=time+Math.max(150,Number(a.event.movement.stepMs)||600);const n=communalWander(b,a);if(n){Object.assign(a,n);a.moved=time}}}
+ const ctx=document.getElementById('roomCanvas').getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(roomUI.images.get('background'),0,0);
+ const actors=[...roomUI.npcs.map(a=>({a,label:a.event.name==='Casal'?(roomUI.roster.peer?.name||'Casal'):a.event.name,g:a.event.name==='Casal'?communalPeerGraphic(b,roomUI.roster.peer,a.event):a.event.graphic})),{a:p,label:'Você',g:{...roomUI.roster.mine,frame:1,frameMs:130}}].sort((a,b)=>a.a.y-b.a.y);
+ for(const {a,g} of actors){const frame=g.animateIdle||time-a.moved<200?[0,1,2,1][Math.floor(time/Math.max(50,g.frameMs||150))%4]:g.frame??1;communalDrawSprite(ctx,g,a.x*16-4,a.y*16-16,frame,a.dir)}
+ ctx.font='bold 7px sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';for(const {a,label} of actors){const x=a.x*16+8,y=a.y*16-11;ctx.lineWidth=2;ctx.strokeStyle='#141017';ctx.strokeText(label,x,y);ctx.fillStyle='#fff2dd';ctx.fillText(label,x,y)}
+ roomUI.raf=requestAnimationFrame(communalTick);
+}
+function communalNearest(){
+ const p=roomUI.player,b=roomUI.assets;
+ const candidates=[...b.events.filter(e=>e.data?.action&&e.data.action!=='spawn'&&e.trigger!=='step').map(e=>({e,x:e.x,y:e.y})),...roomUI.npcs.map(a=>({e:a.event,x:a.x,y:a.y}))];
+ return candidates.map(v=>({...v,dist:Math.abs(v.x-p.x)+Math.abs(v.y-p.y)})).filter(v=>v.dist<=1).sort((a,b)=>a.dist-b.dist)[0]?.e;
+}
+function communalActivate(e){
+ if(!e)return communalStatus('Aproxime-se de um personagem ou local.');
+ if(e.name==='Jude')return communalStatus('Jude está passeando pela sala. ♡');
+ if(e.name==='Casal'){const peer=roomUI.roster.peer;if(!peer)return communalStatus('A Companhia ainda não criou seu personagem.');roomDialog.close();socialForm(peer.id+'|message');return}
+ const action=e.data?.action,dest={masters:'Mestres de Estudo',campaigns:'Campanhas',planning:'Planejamento',skills:'Habilidades',achievements:'Conquistas',missions:'Missões',cooperation:'Companhia'}[action];
+ if(dest){roomDialog.close();tab=dest;render();window.scrollTo(0,0)}else if(action==='avatar_forge'){roomDialog.close();edit('character')}
+}
+function communalGoto(e){
+ if(!e)return;const b=roomUI.assets,p=roomUI.player;
+ const points=[{x:e.x,y:e.y},...ROOM_DELTAS.map(([dx,dy])=>({x:e.x+dx,y:e.y+dy}))].filter(v=>communalCanWalk(b,v.x,v.y));
+ const candidates=points.map(v=>({v,path:communalPath(b,p,v)})).filter(o=>o.path.length||o.v.x===p.x&&o.v.y===p.y).sort((a,b)=>a.path.length-b.path.length);
+ if(candidates.length){roomUI.path=candidates[0].path;communalStatus('Destino: '+e.name+' · interaja ao chegar.')}else communalStatus('Local sem caminho acessível.');
+}
+function communalClickMap(e){
+ const cv=e.currentTarget,rect=cv.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*cv.width/rect.width/16),y=Math.floor((e.clientY-rect.top)*cv.height/rect.height/16),p=roomUI.player,b=roomUI.assets;
+ const npc=roomUI.npcs.find(a=>a.x===x&&a.y===y),event=npc?{...npc.event,x,y}:b.events.find(v=>v.x===x&&v.y===y&&v.data?.action!=='spawn');
+ if(event){if(Math.abs(x-p.x)+Math.abs(y-p.y)<=1)return communalActivate(event);return communalGoto(event)}
+ roomUI.path=communalPath(b,p,{x,y});
+}
+function communalKey(e){const key={ArrowUp:'up',ArrowRight:'right',ArrowDown:'down',ArrowLeft:'left',w:'up',d:'right',s:'down',a:'left'}[e.key];return key}
+document.addEventListener('keydown',e=>{if(!roomDialog.open||!document.getElementById('roomCanvas')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=communalKey(e);if(k){e.preventDefault();if(!roomUI.keys.has(k)){roomUI.path=[];communalStep(k);roomUI.next=performance.now()+125}roomUI.keys.add(k)}else if(e.key.toLowerCase()==='e'){e.preventDefault();if(!e.repeat)communalActivate(communalNearest())}});
+document.addEventListener('keyup',e=>{const k=communalKey(e);if(k)roomUI.keys.delete(k)});window.addEventListener('blur',()=>roomUI.keys.clear());
+roomDialog.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-room]');if(!btn||roomUI.pending&&btn.dataset.room!=='exit')return;const action=btn.dataset.room,epoch=roomUI.epoch;
+ try{
+  if(action==='exit'){roomDialog.close();return}
+  if(action==='install'){const file=document.getElementById('roomFile').files[0];if(!file||file.size>2500000)throw Error('Selecione o pacote JSON válido.');roomUI.pending=true;btn.disabled=true;communalStatus('Instalando…');await call('installCommunalRoom',await file.text());if(epoch===roomUI.epoch&&roomDialog.open){roomDialog.close();setTimeout(communalOpen,0)}}
+  else if(action==='pick'){roomUI.selected={charset:btn.dataset.charset,slot:Number(btn.dataset.slot)};roomContent.querySelectorAll('[data-room=pick]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));roomContent.querySelector('[data-room=save]').disabled=false}
+  else if(action==='save'){if(!communalChoice(roomUI.assets,roomUI.selected))return;roomUI.pending=true;btn.disabled=true;communalStatus('Salvando…');const roster=await call('saveCommunalSprite',roomUI.selected);if(epoch===roomUI.epoch&&roomDialog.open){roomUI.roster=roster;communalStart()}}
+  else if(action==='change')communalPicker();else if(action==='resume')communalStart();
+  else if(action==='move'){roomUI.path=[];communalStep(btn.dataset.dir)}
+  else if(action==='interact')communalActivate(communalNearest());
+  else if(action==='goto')communalGoto(roomUI.assets.events.find(x=>x.id===btn.dataset.id));
+ }catch(err){if(epoch===roomUI.epoch)communalStatus(err.message||String(err))}
+ finally{if(epoch===roomUI.epoch){roomUI.pending=false;if(btn.isConnected&&['install','save'].includes(action))btn.disabled=false}}
+});
+</script>

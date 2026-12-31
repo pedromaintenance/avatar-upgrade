@@ -1,4 +1,4 @@
-# AvatarUpgrade · v1.4.1
+# AvatarUpgrade · v1.5.0
 
 **RPG cooperativo de desenvolvimento pessoal** · Avatar Forge · 29/12/2026
 
@@ -154,3 +154,14 @@ A aba Conquistas abre na galeria, com 67 medalhas (as 24 originais, 35 novas, in
 ### Fila de missões (v1.4.1)
 
 A Ficha e a aba Missões separam as execuções pendentes em **Em andamento** (agendadas para hoje e avulsas/sem horário já disponíveis) e **Planejadas** (amanhã, restante da semana, restante do mês, posteriores e atrasadas). A classificação usa o calendário de Brasília, se atualiza na virada do dia e mantém os compromissos, histórico e XP intactos. A pesquisa e os filtros por período permitem localizar as futuras sem poluir a fila atual. Atrasadas ficam em um grupo próprio, com acesso pela Ficha, e podem ser reagendadas.
+
+
+### Sala comunal (v1.5.0)
+
+Na aba Companhia, clique em **Entrar na sala comunal**. Uma única pessoa importa o pacote privado `Sala_Comunal_AvatarUpgrade.json` entregue separadamente. O pacote contém a renderização do mapa criado no RPG Map Maker, os eventos originais e o banco de 15 charsets (120 slots). As artes não são publicadas neste repositório público. O arquivo é armazenado em blocos na aba `SalaComunalAssets` da planilha privada já compartilhada com a Companhia. Não exige novo escopo de OAuth.
+
+Na primeira entrada cada perfil escolhe seu sprite. A seleção é persistida no servidor por ID do personagem e só pode ser alterada pelo próprio perfil; não altera o retrato da Ficha. O evento Casal mostra a seleção do outro perfil, ou o sprite original do mapa enquanto a pessoa não escolher. A cada 15 segundos de sala aberta o sprite do outro perfil é atualizado. Jude e Casal passeiam localmente dentro do raio e ritmo de seus eventos. Não há sincronização de coordenadas em tempo real nesta versão.
+
+Use setas/WASD, botões direcionais ou toque para caminhar; E ou Interagir para acessar os eventos próximos. A entrada sempre usa o evento spawn do mapa. Os locais dão acesso às telas existentes. Para a instalação inicial, basta importar o pacote pelo próprio app, sem executar initDatabase. O pacote deve permanecer privado; use os recursos do RPG Maker conforme a licença aplicável.
+
+Teste: `node tests/communal-room.test.js` (opcionalmente passe o caminho local do pacote privado para validar os eventos reais).
